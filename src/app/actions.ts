@@ -10,6 +10,8 @@ export async function submitApplication(formData: {
   firstName: string;
   lastName: string;
   phone: string;
+  email?: string;
+  language?: string;
   dob: string;
   ssn?: string;
   isCitizen: boolean;

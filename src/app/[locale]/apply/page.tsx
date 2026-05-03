@@ -22,6 +22,8 @@ const applySchema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().min(1, "Last name is required"),
   phone: z.string().min(10, "Valid phone number required"),
+  email: z.string().email("Invalid email").or(z.literal("")).optional(),
+  language: z.string().optional(),
   dob: z.string().min(1, "Date of birth is required"),
   ssn: z.string().optional(),
   isCitizen: z.boolean(),
@@ -40,6 +42,9 @@ const applySchema = z.object({
     ssn: z.string().optional(),
     isCitizen: z.boolean(),
     sex: z.string().min(1, "Required"),
+    pregnant: z.boolean().optional(),
+    student: z.boolean().optional(),
+    maritalStatus: z.string().optional(),
   })).min(1),
   
   // Step 4: Income & Expenses
@@ -75,13 +80,15 @@ export default function ApplyWizard() {
       firstName: "",
       lastName: "",
       phone: "",
+      email: "",
+      language: "",
       dob: "",
       ssn: "",
       isCitizen: true,
       sex: "",
       zipCode: "",
       address: "",
-      householdMembers: [{ firstName: "", lastName: "", relationship: "Self", dob: "", ssn: "", isCitizen: true, sex: "" }],
+      householdMembers: [{ firstName: "", lastName: "", relationship: "Self", dob: "", ssn: "", isCitizen: true, sex: "", pregnant: false, student: false, maritalStatus: "" }],
       hasIncome: false,
       monthlyIncome: "0",
       employerName: "",
@@ -99,7 +106,7 @@ export default function ApplyWizard() {
 
   const triggerValidation = async () => {
     let fieldsToValidate: any[] = [];
-    if (step === 1) fieldsToValidate = ["firstName", "lastName", "phone", "dob", "sex"];
+    if (step === 1) fieldsToValidate = ["firstName", "lastName", "phone", "email", "language", "dob", "sex"];
     if (step === 2) fieldsToValidate = ["zipCode", "address"];
     if (step === 3) fieldsToValidate = ["householdMembers"];
     if (step === 4) fieldsToValidate = ["hasIncome", "monthlyIncome", "rentMortgage", "utilities", "bankBalance"];
@@ -503,6 +510,50 @@ export default function ApplyWizard() {
                             </FormItem>
                           )}
                         />
+                        <FormField
+                          control={form.control}
+                          name={`householdMembers.${index}.pregnant`}
+                          render={({ field }) => (
+                            <FormItem className="flex flex-row items-center space-x-2 space-y-0">
+                              <FormControl>
+                                <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
+                              </FormControl>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Pregnant</FormLabel>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name={`householdMembers.${index}.student`}
+                          render={({ field }) => (
+                            <FormItem className="flex flex-row items-center space-x-2 space-y-0">
+                              <FormControl>
+                                <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
+                              </FormControl>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Full-time Student</FormLabel>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name={`householdMembers.${index}.maritalStatus`}
+                          render={({ field }) => (
+                            <FormItem className="col-span-1 sm:col-span-2">
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Marital Status (Optional)</FormLabel>
+                              <FormControl>
+                                <select className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" {...field}>
+                                  <option value="">Select...</option>
+                                  <option value="Single">Single</option>
+                                  <option value="Married">Married</option>
+                                  <option value="Separated">Separated</option>
+                                  <option value="Divorced">Divorced</option>
+                                  <option value="Widowed">Widowed</option>
+                                </select>
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
                       </div>
                     </div>
                   ))}
@@ -511,7 +562,7 @@ export default function ApplyWizard() {
                     type="button" 
                     variant="outline" 
                     className="w-full h-12 border-dashed border-2 hover:bg-slate-50 text-primary font-bold border-primary/20"
-                    onClick={() => append({ firstName: "", lastName: "", relationship: "Other", dob: "", ssn: "", isCitizen: true, sex: "" })}
+                    onClick={() => append({ firstName: "", lastName: "", relationship: "Other", dob: "", ssn: "", isCitizen: true, sex: "", pregnant: false, student: false, maritalStatus: "" })}
                   >
                     <Plus className="w-4 h-4 mr-2" aria-hidden="true" /> Add someone who lives with you
                   </Button>

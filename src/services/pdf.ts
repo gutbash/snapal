@@ -10,6 +10,8 @@ export async function generateApplicationPDF(data: {
   firstName: string;
   lastName: string;
   phone: string;
+  email?: string;
+  language?: string;
   address: string;
   zipCode: string;
   dob: string;
@@ -71,6 +73,14 @@ export async function generateApplicationPDF(data: {
 
   safeSelectRadio('Person 1 Are you a U.S. citizen or national?', data.isCitizen ? 'Yes' : 'No');
   safeSelectRadio('Person 1 Are you applying for yourself?', 'Yes');
+  
+  // Person 1 Optional fields (from householdMembers[0])
+  const person1Data = data.householdMembers.length > 0 && data.householdMembers[0].relationship === 'Self' ? data.householdMembers[0] : null;
+  if (person1Data) {
+    if (person1Data.pregnant !== undefined) safeSelectRadio('Person 1 Are you pregnant?', person1Data.pregnant ? 'Yes' : 'No');
+    if (person1Data.student !== undefined) safeSelectRadio('Person 1 fulltime student', person1Data.student ? 'Yes' : 'No');
+    if (person1Data.maritalStatus) safeSelectRadio('Person 1 Marital Status', person1Data.maritalStatus.toLowerCase()); // Single, separated, married, divorced, widowed
+  }
 
   // Household Members (starting from Person 2)
   const others = data.householdMembers.filter(m => m.relationship !== 'Self' && (m.firstName || m.lastName));
@@ -86,6 +96,10 @@ export async function generateApplicationPDF(data: {
       
       safeSelectRadio(`Person ${personNum} Are you a U.S. citizen or national?`, member.isCitizen ? 'Yes' : 'No');
       safeSelectRadio(`Person ${personNum} Are you applying for yourself?`, 'Yes');
+      
+      if (member.pregnant !== undefined) safeSelectRadio(`Person ${personNum} Are you pregnant?`, member.pregnant ? 'Yes' : 'No');
+      if (member.student !== undefined) safeSelectRadio(`Person ${personNum} fulltime student`, member.student ? 'Yes' : 'No');
+      if (member.maritalStatus) safeSelectRadio(`Person ${personNum} Marital Status`, member.maritalStatus.toLowerCase());
     }
   });
 
