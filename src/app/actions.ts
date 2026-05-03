@@ -18,8 +18,12 @@ export async function submitApplication(formData: {
   monthlyIncome?: string;
 }) {
   const supabase = await createClient();
-  const householdSize = parseInt(formData.householdSize);
+  const householdSize = parseInt(formData.householdSize) || 1;
   const monthlyIncome = formData.hasIncome ? parseFloat(formData.monthlyIncome || "0") : 0;
+
+  if (isNaN(monthlyIncome)) {
+    return { success: false, error: "Invalid monthly income value" };
+  }
 
   // 1. Calculate Eligibility
   const eligibility = checkSnapEligibility(householdSize, monthlyIncome);

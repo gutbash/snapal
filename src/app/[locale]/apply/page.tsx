@@ -38,8 +38,8 @@ const applySchema = z.object({
   hasIncome: z.boolean(),
   monthlyIncome: z.string().optional(),
   
-  // Step 5: Documents
-  document: z.any().optional(),
+  // Step 5: Documents - Mandatory
+  document: z.any().refine((val) => val && val.length > 0, "ID upload is required"),
 });
 
 type ApplyFormValues = z.infer<typeof applySchema>;
@@ -83,6 +83,7 @@ export default function ApplyWizard() {
     if (step === 2) fieldsToValidate = ["zipCode", "address"];
     if (step === 3) fieldsToValidate = ["householdMembers"];
     if (step === 4) fieldsToValidate = ["hasIncome", "monthlyIncome"];
+    if (step === 5) fieldsToValidate = ["document"];
 
     const isStepValid = await form.trigger(fieldsToValidate);
     if (isStepValid) {
@@ -109,9 +110,13 @@ export default function ApplyWizard() {
 
   const onSubmit = async (data: ApplyFormValues) => {
     setIsSubmitting(true);
-    // Note: We need to update actions.ts to handle the new schema
+    
+    // Remove document from payload as FileList is not serializable for Server Actions
+    // and currently not used in the submitApplication backend logic
+    const { document, ...submitData } = data;
+    
     const result = await submitApplication({
-      ...data,
+      ...submitData,
       householdSize: data.householdMembers.length.toString()
     });
     setIsSubmitting(false);
