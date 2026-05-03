@@ -107,6 +107,23 @@ export default function ApplyWizard() {
 
     const isStepValid = await form.trigger(fieldsToValidate);
     if (isStepValid) {
+      if (step === 1) {
+        const values = form.getValues();
+        const currentMembers = values.householdMembers || [];
+        if (currentMembers.length > 0) {
+          form.setValue("householdMembers.0", {
+            ...currentMembers[0],
+            firstName: values.firstName,
+            lastName: values.lastName,
+            dob: values.dob,
+            sex: values.sex,
+            isCitizen: values.isCitizen,
+            ssn: values.ssn || "",
+            relationship: "Self"
+          });
+        }
+      }
+      
       if (step < totalSteps) {
         setStep(step + 1);
         window.scrollTo(0, 0);
