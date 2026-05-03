@@ -1,8 +1,11 @@
+"use client";
+
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/routing';
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, CheckCircle2, Clock, ShieldCheck, Languages, ChevronDown } from "lucide-react";
+import Image from "next/image";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,27 +40,25 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900">
       <header className="px-4 py-4 border-b bg-white flex items-center justify-between sticky top-0 z-10">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center">
-            <span className="text-white font-bold text-lg">S</span>
-          </div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-800">SNAPAL</h1>
+          <Image src="/logo.svg" alt="SNAPAL Logo" width={32} height={32} />
+          <h1 className="text-xl font-bold tracking-tight text-primary">SNAPAL</h1>
         </div>
         
         <div className="flex items-center gap-1 sm:gap-2">
           <div className="hidden md:flex gap-1">
-            <Link href="/" locale="en" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "font-semibold text-xs")}>
+            <Link href="/" locale="en" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "font-semibold text-xs text-primary")}>
               English
             </Link>
-            <Link href="/" locale="es" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "font-semibold text-xs")}>
+            <Link href="/" locale="es" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "font-semibold text-xs text-primary")}>
               Español
             </Link>
-            <Link href="/" locale="zh" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "font-semibold text-xs")}>
+            <Link href="/" locale="zh" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "font-semibold text-xs text-primary")}>
               中文
             </Link>
           </div>
 
           <DropdownMenu>
-            <DropdownMenuTrigger className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 gap-1 text-xs border-slate-200")}>
+            <DropdownMenuTrigger className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-8 gap-1 text-xs border-slate-200 text-primary")}>
               <Languages className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Other Languages</span>
               <span className="sm:hidden">Lang</span>
@@ -80,13 +81,13 @@ export default function Home() {
         <div className="text-center space-y-6 max-w-2xl mx-auto mb-12">
           <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
             {t('title').split('.')[0]}. <br className="hidden md:block" />
-            <span className="text-blue-600">{t('subtitle')}</span>
+            <span className="text-secondary">{t('subtitle')}</span>
           </h2>
           <p className="text-xl text-slate-600">
             {t('description')}
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/apply" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto text-lg h-14 px-8 bg-blue-600 hover:bg-blue-700")}>
+            <Link href="/apply" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto text-lg h-14 px-8 bg-primary hover:opacity-90")}>
               {t('startButton')} <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
             <p className="text-sm text-slate-500 sm:hidden">{t('timeEstimate')}</p>
@@ -96,7 +97,7 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-6 w-full">
           <Card className="border-0 shadow-sm bg-white">
             <CardHeader>
-              <Clock className="w-8 h-8 text-blue-500 mb-2" />
+              <Clock className="w-8 h-8 text-primary mb-2" />
               <CardTitle>{t('cards.fast.title')}</CardTitle>
             </CardHeader>
             <CardContent className="text-slate-600">
@@ -105,7 +106,7 @@ export default function Home() {
           </Card>
           <Card className="border-0 shadow-sm bg-white">
             <CardHeader>
-              <CheckCircle2 className="w-8 h-8 text-emerald-500 mb-2" />
+              <CheckCircle2 className="w-8 h-8 text-secondary mb-2" />
               <CardTitle>{t('cards.scanner.title')}</CardTitle>
             </CardHeader>
             <CardContent className="text-slate-600">
@@ -114,7 +115,7 @@ export default function Home() {
           </Card>
           <Card className="border-0 shadow-sm bg-white">
             <CardHeader>
-              <ShieldCheck className="w-8 h-8 text-indigo-500 mb-2" />
+              <ShieldCheck className="w-8 h-8 text-primary mb-2" />
               <CardTitle>{t('cards.secure.title')}</CardTitle>
             </CardHeader>
             <CardContent className="text-slate-600">

@@ -1,41 +1,35 @@
-/**
- * Scaffolding for OCR text extraction service.
- * In a real implementation, this would connect to the Gemini Vision API, AWS Textract, or Azure Document Intelligence.
- * 
- * @param imageBuffer The image or document buffer
- * @param mimeType The mime type of the document (e.g., 'image/jpeg', 'application/pdf')
- * @returns Extracted text or key-value pairs
- */
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
 export async function extractTextFromDocument(imageBuffer: Buffer, mimeType: string) {
   try {
-    // Scaffold: Gemini Vision API Integration (mocked)
-    /*
-      const { GoogleGenerativeAI } = require("@google/generative-ai");
-      const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-      const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+    if (!process.env.GEMINI_API_KEY) {
+      console.warn("OCR skipped: GEMINI_API_KEY not set.");
+      return { success: true, mocked: true, data: { rawText: "MOCK OCR TEXT" } };
+    }
 
-      const prompt = "Extract all readable text, focusing on ID details or pay stub numbers.";
-      const imageParts = [
-        {
-          inlineData: {
-            data: imageBuffer.toString("base64"),
-            mimeType
-          }
-        }
-      ];
+    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
-      const result = await model.generateContent([prompt, ...imageParts]);
-      return result.response.text();
-    */
-
-    console.log(`Mocking OCR for document of type ${mimeType}, size ${imageBuffer.length} bytes.`);
+    const prompt = "Please extract all text from this identification document. Provide a structured summary of name, ID number, and expiration date if visible.";
     
-    // Return mock data
+    const result = await model.generateContent([
+      prompt,
+      {
+        inlineData: {
+          data: imageBuffer.toString("base64"),
+          mimeType
+        }
+      }
+    ]);
+
+    const response = await result.response;
+    const text = response.text();
+
     return {
       success: true,
       data: {
-        rawText: "MOCK OCR TEXT - STATE OF PENNSYLVANIA - ID NUMBER 123456",
-        confidence: 0.95
+        rawText: text,
+        confidence: 1.0 // Gemini doesn't return a simple confidence score here
       }
     };
   } catch (error) {

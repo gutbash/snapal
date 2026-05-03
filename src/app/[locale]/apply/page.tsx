@@ -13,8 +13,9 @@ import { useRouter } from "next/navigation";
 import { Camera, FileCheck, HelpCircle, Plus, Trash2, Info } from "lucide-react";
 import { submitApplication } from "@/app/actions";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import Image from "next/image";
+import { Link } from "@/i18n/routing";
 
 const applySchema = z.object({
   // Step 1: Basics
@@ -139,17 +140,11 @@ export default function ApplyWizard() {
         aria-valuemin={1}
         aria-valuemax={totalSteps}
         aria-valuenow={step}
-        aria-label={`Step ${step} of ${totalSteps}: ${
-          step === 1 ? "Basic Information" :
-          step === 2 ? "Home Address" :
-          step === 3 ? "Household Members" :
-          step === 4 ? "Income & Money" :
-          "Verification"
-        }`}
+        aria-label={`Step ${step} of ${totalSteps}`}
       >
         {Array.from({ length: totalSteps }).map((_, i) => (
           <div key={i} className="flex-1 h-2 rounded-full bg-slate-200 overflow-hidden">
-            <div className={`h-full bg-blue-600 transition-all ${step >= i + 1 ? 'w-full' : 'w-0'}`} />
+            <div className={`h-full bg-primary transition-all ${step >= i + 1 ? 'w-full' : 'w-0'}`} />
           </div>
         ))}
       </div>
@@ -157,7 +152,7 @@ export default function ApplyWizard() {
       <Card className="border-0 shadow-lg bg-white ring-1 ring-slate-200 mb-8">
         <CardHeader className="space-y-4">
           <div className="flex justify-between items-start">
-            <CardTitle className="text-3xl font-bold tracking-tight">
+            <CardTitle className="text-3xl font-bold tracking-tight text-primary">
               {step === 1 && "About You"}
               {step === 2 && "Where you live"}
               {step === 3 && "Who lives with you?"}
@@ -192,7 +187,7 @@ export default function ApplyWizard() {
                           <FormControl>
                             <Input 
                               placeholder="e.g. Maria" 
-                              className="h-12 border-slate-300 focus:ring-blue-500" 
+                              className="h-12 border-slate-300 focus:ring-primary" 
                               autoComplete="given-name"
                               {...field} 
                             />
@@ -210,7 +205,7 @@ export default function ApplyWizard() {
                           <FormControl>
                             <Input 
                               placeholder="e.g. Garcia" 
-                              className="h-12 border-slate-300 focus:ring-blue-500" 
+                              className="h-12 border-slate-300 focus:ring-primary" 
                               autoComplete="family-name"
                               {...field} 
                             />
@@ -241,7 +236,7 @@ export default function ApplyWizard() {
                             type="tel" 
                             inputMode="tel"
                             placeholder="(215) 555-0123" 
-                            className="h-12 border-slate-300 focus:ring-blue-500" 
+                            className="h-12 border-slate-300 focus:ring-primary" 
                             autoComplete="tel"
                             {...field} 
                           />
@@ -267,7 +262,7 @@ export default function ApplyWizard() {
                         <FormControl>
                           <Input 
                             placeholder="1234 N Broad St, Apt 2" 
-                            className="h-12 border-slate-300" 
+                            className="h-12 border-slate-300 focus:ring-primary" 
                             autoComplete="street-address"
                             {...field} 
                           />
@@ -287,7 +282,7 @@ export default function ApplyWizard() {
                             placeholder="19122" 
                             maxLength={5} 
                             inputMode="numeric"
-                            className="h-12 border-slate-300" 
+                            className="h-12 border-slate-300 focus:ring-primary" 
                             autoComplete="postal-code"
                             {...field} 
                           />
@@ -333,7 +328,7 @@ export default function ApplyWizard() {
                             <FormItem>
                               <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">First Name (Required)</FormLabel>
                               <FormControl>
-                                <Input placeholder="First Name" className="bg-white" {...field} />
+                                <Input placeholder="First Name" className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -346,58 +341,24 @@ export default function ApplyWizard() {
                             <FormItem>
                               <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Last Name (Required)</FormLabel>
                               <FormControl>
-                                <Input placeholder="Last Name" className="bg-white" {...field} />
+                                <Input placeholder="Last Name" className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
                           )}
                         />
                       </div>
-                      <FormField
-                        control={form.control}
-                        name={`householdMembers.${index}.ssn`}
-                        render={({ field }) => (
-                          <FormItem>
-                            <div className="flex items-center gap-2">
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Social Security Number (If you have one)</FormLabel>
-                              <Tooltip>
-                                <TooltipTrigger type="button" aria-label="Privacy information about Social Security Number">
-                                  <HelpCircle className="w-3 h-3 text-slate-400" />
-                                </TooltipTrigger>
-                                <TooltipContent className="bg-slate-900 text-white p-3 max-w-[280px]">
-                                  If you give us this number, it helps us work faster. You do not need it to apply.
-                                </TooltipContent>
-                              </Tooltip>
-                            </div>
-                            <FormControl>
-                              <Input 
-                                type="password" 
-                                inputMode="numeric"
-                                placeholder="XXX-XX-XXXX" 
-                                className="bg-white" 
-                                {...field} 
-                              />
-                            </FormControl>
-                          </FormItem>
-                        )}
-                      />
                     </div>
                   ))}
                   
                   <Button 
                     type="button" 
                     variant="outline" 
-                    className="w-full h-12 border-dashed border-2 hover:bg-slate-50 text-blue-600 font-bold"
+                    className="w-full h-12 border-dashed border-2 hover:bg-slate-50 text-primary font-bold border-primary/20"
                     onClick={() => append({ firstName: "", lastName: "", relationship: "Other", ssn: "" })}
                   >
                     <Plus className="w-4 h-4 mr-2" aria-hidden="true" /> Add someone who lives with you
                   </Button>
-
-                  <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                    <p className="text-xs text-blue-800 leading-relaxed">
-                      <strong>Who to include?</strong> Include anyone who lives with you and eats food with you. This includes children under 22 living with their parents.
-                    </p>
-                  </div>
                 </div>
               )}
 
@@ -412,16 +373,12 @@ export default function ApplyWizard() {
                           <FormLabel className="text-xl font-bold text-slate-800">
                             Does anyone you live with get money?
                           </FormLabel>
-                          <FormDescription className="text-slate-500">
-                            This includes money from jobs, disability (SSI), or other help.
-                          </FormDescription>
                         </div>
                         <FormControl>
                           <RadioGroup
                             onValueChange={(val) => field.onChange(val === "yes")}
                             value={field.value ? "yes" : "no"}
                             className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2"
-                            aria-label="Does anyone get money?"
                           >
                             <FormItem>
                               <FormControl>
@@ -432,7 +389,7 @@ export default function ApplyWizard() {
                                 className={`
                                   flex items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all h-16
                                   ${field.value === true 
-                                    ? "border-blue-600 bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-600" 
+                                    ? "border-primary bg-primary/5 text-primary shadow-sm ring-1 ring-primary" 
                                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
                                 `}
                               >
@@ -448,7 +405,7 @@ export default function ApplyWizard() {
                                 className={`
                                   flex items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all h-16
                                   ${field.value === false 
-                                    ? "border-blue-600 bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-600" 
+                                    ? "border-primary bg-primary/5 text-primary shadow-sm ring-1 ring-primary" 
                                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
                                 `}
                               >
@@ -457,7 +414,6 @@ export default function ApplyWizard() {
                             </FormItem>
                           </RadioGroup>
                         </FormControl>
-                        <FormMessage />
                       </FormItem>
                     )}
                   />
@@ -476,14 +432,11 @@ export default function ApplyWizard() {
                                 type="number" 
                                 inputMode="numeric"
                                 placeholder="2000" 
-                                className="h-12 pl-8 border-slate-300" 
+                                className="h-12 pl-8 border-slate-300 focus:ring-primary" 
                                 {...field} 
                               />
                             </FormControl>
                           </div>
-                          <FormDescription className="text-slate-500">
-                            How much money did your household get in the last 30 days?
-                          </FormDescription>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -504,7 +457,7 @@ export default function ApplyWizard() {
                           <div className="grid w-full items-center gap-1.5">
                             <label 
                               htmlFor="doc-upload" 
-                              className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-slate-300 rounded-2xl cursor-pointer bg-slate-50 hover:bg-blue-50 hover:border-blue-300 transition-all group"
+                              className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-slate-300 rounded-2xl cursor-pointer bg-slate-50 hover:bg-primary/5 hover:border-primary/30 transition-all group"
                             >
                               <div className="flex flex-col items-center justify-center pt-5 pb-6">
                                 {fileName ? (
@@ -519,8 +472,8 @@ export default function ApplyWizard() {
                                   </>
                                 ) : (
                                   <>
-                                    <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                      <Camera className="w-8 h-8 text-blue-600" aria-hidden="true" />
+                                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                      <Camera className="w-8 h-8 text-primary" aria-hidden="true" />
                                     </div>
                                     <p className="mb-1 text-lg text-slate-700 font-bold">
                                       {isUploading ? "Reading..." : "Tap to open camera"}
@@ -548,13 +501,6 @@ export default function ApplyWizard() {
                       </FormItem>
                     )}
                   />
-                  
-                  <div className="p-4 bg-slate-50 rounded-xl border space-y-3">
-                    <h5 className="font-bold text-sm text-slate-700">Why take a photo now?</h5>
-                    <p className="text-xs text-slate-500 leading-relaxed">
-                      Taking a photo now means you might not have to visit an office. It helps us finish your application faster.
-                    </p>
-                  </div>
                 </div>
               )}
             </CardContent>
@@ -577,7 +523,7 @@ export default function ApplyWizard() {
               <Button 
                 type="button" 
                 size="lg" 
-                className="w-full sm:w-auto h-14 bg-blue-600 hover:bg-blue-700 px-10 text-lg font-bold shadow-md shadow-blue-200" 
+                className="w-full sm:w-auto h-14 bg-primary hover:opacity-90 px-10 text-lg font-bold shadow-md shadow-primary/10" 
                 onClick={triggerValidation}
                 disabled={isUploading || isSubmitting}
                 aria-live="polite"
@@ -588,7 +534,7 @@ export default function ApplyWizard() {
           </form>
         </Form>
       </Card>
-      
+
       <p className="text-center text-xs text-slate-400 px-4">
         Need help? Call the BenePhilly hotline at <strong>(844) 848-4376</strong>
       </p>
