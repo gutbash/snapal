@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/routing";
 import { Camera, FileCheck, HelpCircle, Plus, Trash2, Info } from "lucide-react";
-import { submitApplication } from "@/app/actions";
+import { submitApplication, validateIDDocument } from "@/app/actions";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import Image from "next/image";
@@ -140,15 +140,32 @@ export default function ApplyWizard() {
     }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       const selectedFile = e.target.files[0];
       setFileName(selectedFile.name);
       setIsUploading(true);
-      setTimeout(() => {
+      
+      try {
+        const formData = new FormData();
+        formData.append("document", selectedFile);
+        
+        const result = await validateIDDocument(formData);
+        
+        if (result.success && result.isValidId) {
+          toast.success(`Document ${selectedFile.name} verified as valid ID!`);
+        } else {
+          toast.error(result.error || "Failed to verify ID.");
+          setFileName(null);
+          form.setValue("document", undefined as any);
+        }
+      } catch (err) {
+        toast.error("An error occurred while validating the document.");
+        setFileName(null);
+        form.setValue("document", undefined as any);
+      } finally {
         setIsUploading(false);
-        toast.success(`Document ${selectedFile.name} scanned successfully!`);
-      }, 1500);
+      }
     }
   };
 

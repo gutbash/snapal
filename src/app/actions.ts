@@ -6,6 +6,22 @@ import { checkSnapEligibility } from "@/lib/eligibility";
 import { generateApplicationPDF } from "@/services/pdf";
 import { sendApplicationEmail } from "@/services/email";
 
+import { extractTextFromDocument } from "@/services/ocr";
+
+export async function validateIDDocument(formData: FormData) {
+  const file = formData.get("document") as File;
+  if (!file) {
+    return { success: false, error: "No document provided." };
+  }
+
+  const arrayBuffer = await file.arrayBuffer();
+  const buffer = Buffer.from(arrayBuffer);
+  
+  const result = await extractTextFromDocument(buffer, file.type);
+  
+  return result;
+}
+
 export async function submitApplication(formData: {
   firstName: string;
   lastName: string;
