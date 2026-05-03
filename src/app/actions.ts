@@ -10,12 +10,20 @@ export async function submitApplication(formData: {
   firstName: string;
   lastName: string;
   phone: string;
+  dob: string;
+  ssn?: string;
+  isCitizen: boolean;
+  sex: string;
   zipCode: string;
   address: string;
   householdMembers: any[];
   householdSize: string;
   hasIncome: boolean;
   monthlyIncome?: string;
+  employerName?: string;
+  rentMortgage?: string;
+  utilities?: string;
+  bankBalance?: string;
 }) {
   const supabase = await createClient();
   const householdSize = parseInt(formData.householdSize) || 1;
@@ -59,27 +67,31 @@ export async function submitApplication(formData: {
     isLikelyEligible: eligibility.isLikelyEligible
   });
 
-  // 4. Submit via Email to CAO
-  const emailResult = await sendApplicationEmail(
-    pdfBuffer, 
-    `${formData.firstName} ${formData.lastName}`,
-    formData.zipCode
-  );
+  // 4. Bypass Email (Not officially supported/secure for PA 600)
+  // const emailResult = await sendApplicationEmail(
+  //   pdfBuffer, 
+  //   `${formData.firstName} ${formData.lastName}`,
+  //   formData.zipCode
+  // );
 
   // 5. Trigger SMS notification to Applicant
   if (formData.phone) {
     const message = eligibility.isLikelyEligible 
-      ? `SNAPAL: Success! We sent your form to the state. You might get help! Please answer your phone even if you do not know the number.`
-      : `SNAPAL: We sent your form to the state. They will send you a letter or call you within 30 days.`;
+      ? `SNAPAL: Success! Your form is ready. You MUST download and submit it to the state. We did NOT send it for you.`
+      : `SNAPAL: Your form is ready. You MUST download and submit it to the state. We did NOT send it for you.`;
     
     await sendSMS(formData.phone, message);
   }
+
+  // Convert PDF buffer to base64 for download
+  const pdfBase64 = pdfBuffer.toString("base64");
 
   return { 
     success: true, 
     id: data.id,
     isLikelyEligible: eligibility.isLikelyEligible,
     limit: eligibility.limit,
-    emailed: emailResult.success
+    emailed: false,
+    pdfBase64
   };
 }

@@ -10,17 +10,41 @@ export async function generateApplicationPDF(data: {
   phone: string;
   address: string;
   zipCode: string;
+  dob: string;
+  ssn?: string;
+  isCitizen: boolean;
+  sex: string;
   householdMembers: any[];
   monthlyIncome: number;
+  employerName?: string;
+  rentMortgage?: string;
+  utilities?: string;
+  bankBalance?: string;
   isLikelyEligible: boolean;
 }) {
   const pdfDoc = await PDFDocument.create();
-  const page = pdfDoc.addPage([600, 800]);
+  let page = pdfDoc.addPage([600, 800]);
   const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
   const { width, height } = page.getSize();
   let yOffset = height - 50;
+
+  const drawLine = (y: number) => {
+    page.drawLine({
+      start: { x: 50, y },
+      end: { x: 550, y },
+      thickness: 1,
+      color: rgb(0.8, 0.8, 0.8),
+    });
+  };
+
+  const checkPageBreak = (neededSpace: number) => {
+    if (yOffset - neededSpace < 50) {
+      page = pdfDoc.addPage([600, 800]);
+      yOffset = height - 50;
+    }
+  };
 
   // Header
   page.drawText('PENNSYLVANIA SNAP APPLICATION (SNAPAL)', {
@@ -32,38 +56,74 @@ export async function generateApplicationPDF(data: {
   });
   yOffset -= 30;
 
-  page.drawText(`Date: ${new Date().toLocaleDateString()}`, { x: 50, y: yOffset, size: 10, font });
-  yOffset -= 40;
+  page.drawText(`Date Submitted: ${new Date().toLocaleDateString()}`, { x: 50, y: yOffset, size: 10, font });
+  yOffset -= 30;
+  drawLine(yOffset + 10);
 
   // Primary Applicant
-  page.drawText('PRIMARY APPLICANT', { x: 50, y: yOffset, size: 14, font: boldFont });
+  page.drawText('1. PRIMARY APPLICANT', { x: 50, y: yOffset, size: 14, font: boldFont });
   yOffset -= 20;
   page.drawText(`Name: ${data.firstName} ${data.lastName}`, { x: 50, y: yOffset, size: 12, font });
+  yOffset -= 15;
+  page.drawText(`DOB: ${data.dob}  |  Sex: ${data.sex}  |  SSN: ${data.ssn || 'Not Provided'}`, { x: 50, y: yOffset, size: 12, font });
+  yOffset -= 15;
+  page.drawText(`US Citizen: ${data.isCitizen ? 'Yes' : 'No'}`, { x: 50, y: yOffset, size: 12, font });
   yOffset -= 15;
   page.drawText(`Phone: ${data.phone}`, { x: 50, y: yOffset, size: 12, font });
   yOffset -= 15;
   page.drawText(`Address: ${data.address}, ${data.zipCode}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 40;
+  yOffset -= 30;
+  drawLine(yOffset + 10);
 
   // Household
-  page.drawText('HOUSEHOLD MEMBERS', { x: 50, y: yOffset, size: 14, font: boldFont });
+  checkPageBreak(150);
+  page.drawText('2. HOUSEHOLD MEMBERS', { x: 50, y: yOffset, size: 14, font: boldFont });
   yOffset -= 20;
-  data.householdMembers.forEach((member, i) => {
-    page.drawText(`${i + 1}. ${member.firstName} ${member.lastName} (${member.relationship})`, {
-      x: 60,
-      y: yOffset,
-      size: 11,
-      font
-    });
+  
+  if (data.householdMembers.length === 0) {
+    page.drawText(`No additional household members.`, { x: 60, y: yOffset, size: 11, font });
     yOffset -= 15;
-  });
-  yOffset -= 25;
+  } else {
+    data.householdMembers.forEach((member, i) => {
+      checkPageBreak(50);
+      page.drawText(`Member ${i + 1}: ${member.firstName} ${member.lastName} (${member.relationship})`, { x: 60, y: yOffset, size: 11, font: boldFont });
+      yOffset -= 15;
+      page.drawText(`DOB: ${member.dob || 'N/A'} | Sex: ${member.sex || 'N/A'} | SSN: ${member.ssn || 'N/A'} | Citizen: ${member.isCitizen ? 'Yes' : 'No'}`, { x: 70, y: yOffset, size: 10, font });
+      yOffset -= 20;
+    });
+  }
+  yOffset -= 10;
+  drawLine(yOffset + 10);
 
-  // Financials
-  page.drawText('FINANCIAL SUMMARY', { x: 50, y: yOffset, size: 14, font: boldFont });
+  // Income & Employment
+  checkPageBreak(100);
+  page.drawText('3. INCOME & EMPLOYMENT', { x: 50, y: yOffset, size: 14, font: boldFont });
   yOffset -= 20;
   page.drawText(`Total Monthly Gross Income: $${data.monthlyIncome.toFixed(2)}`, { x: 50, y: yOffset, size: 12, font });
   yOffset -= 15;
+  if (data.employerName) {
+    page.drawText(`Employer: ${data.employerName}`, { x: 50, y: yOffset, size: 12, font });
+    yOffset -= 15;
+  }
+  yOffset -= 15;
+  drawLine(yOffset + 10);
+
+  // Assets & Expenses
+  checkPageBreak(100);
+  page.drawText('4. ASSETS & EXPENSES', { x: 50, y: yOffset, size: 14, font: boldFont });
+  yOffset -= 20;
+  page.drawText(`Bank Balance (Checking/Savings): $${data.bankBalance || '0.00'}`, { x: 50, y: yOffset, size: 12, font });
+  yOffset -= 15;
+  page.drawText(`Monthly Rent/Mortgage: $${data.rentMortgage || '0.00'}`, { x: 50, y: yOffset, size: 12, font });
+  yOffset -= 15;
+  page.drawText(`Monthly Utilities: $${data.utilities || '0.00'}`, { x: 50, y: yOffset, size: 12, font });
+  yOffset -= 30;
+  drawLine(yOffset + 10);
+
+  // Summary
+  checkPageBreak(100);
+  page.drawText('5. PRELIMINARY REVIEW', { x: 50, y: yOffset, size: 14, font: boldFont });
+  yOffset -= 20;
   page.drawText(`Likely Eligible Status: ${data.isLikelyEligible ? 'YES' : 'PENDING REVIEW'}`, { 
     x: 50, 
     y: yOffset, 
@@ -74,6 +134,7 @@ export async function generateApplicationPDF(data: {
 
   // Footer Disclaimer
   yOffset = 50;
+  page.drawText('CERTIFICATION: I certify that the information provided is true and correct to the best of my knowledge.', { x: 50, y: yOffset + 20, size: 8, font: boldFont });
   page.drawText('This document was generated by SNAPAL and is intended for submission to the', { x: 50, y: yOffset, size: 8, font });
   yOffset -= 10;
   page.drawText('Pennsylvania Department of Human Services (DHS) County Assistance Office.', { x: 50, y: yOffset, size: 8, font });

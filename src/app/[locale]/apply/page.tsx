@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { Camera, FileCheck, HelpCircle, Plus, Trash2, Info } from "lucide-react";
 import { submitApplication } from "@/app/actions";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -22,6 +22,10 @@ const applySchema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().min(1, "Last name is required"),
   phone: z.string().min(10, "Valid phone number required"),
+  dob: z.string().min(1, "Date of birth is required"),
+  ssn: z.string().optional(),
+  isCitizen: z.boolean(),
+  sex: z.string().min(1, "Sex is required"),
   
   // Step 2: Location
   zipCode: z.string().length(5, "ZIP code must be exactly 5 digits"),
@@ -32,12 +36,19 @@ const applySchema = z.object({
     firstName: z.string().min(1, "Required"),
     lastName: z.string().min(1, "Required"),
     relationship: z.string().min(1, "Required"),
+    dob: z.string().min(1, "Required"),
     ssn: z.string().optional(),
+    isCitizen: z.boolean(),
+    sex: z.string().min(1, "Required"),
   })).min(1),
   
-  // Step 4: Income
+  // Step 4: Income & Expenses
   hasIncome: z.boolean(),
   monthlyIncome: z.string().optional(),
+  employerName: z.string().optional(),
+  rentMortgage: z.string().optional(),
+  utilities: z.string().optional(),
+  bankBalance: z.string().optional(),
   
   // Step 5: Documents - Mandatory
   document: z.any().refine((val) => val && val.length > 0, "ID upload is required"),
@@ -64,11 +75,19 @@ export default function ApplyWizard() {
       firstName: "",
       lastName: "",
       phone: "",
+      dob: "",
+      ssn: "",
+      isCitizen: true,
+      sex: "",
       zipCode: "",
       address: "",
-      householdMembers: [{ firstName: "", lastName: "", relationship: "Self", ssn: "" }],
+      householdMembers: [{ firstName: "", lastName: "", relationship: "Self", dob: "", ssn: "", isCitizen: true, sex: "" }],
       hasIncome: false,
       monthlyIncome: "0",
+      employerName: "",
+      rentMortgage: "0",
+      utilities: "0",
+      bankBalance: "0",
     },
     mode: "onTouched",
   });
@@ -80,10 +99,10 @@ export default function ApplyWizard() {
 
   const triggerValidation = async () => {
     let fieldsToValidate: any[] = [];
-    if (step === 1) fieldsToValidate = ["firstName", "lastName", "phone"];
+    if (step === 1) fieldsToValidate = ["firstName", "lastName", "phone", "dob", "sex"];
     if (step === 2) fieldsToValidate = ["zipCode", "address"];
     if (step === 3) fieldsToValidate = ["householdMembers"];
-    if (step === 4) fieldsToValidate = ["hasIncome", "monthlyIncome"];
+    if (step === 4) fieldsToValidate = ["hasIncome", "monthlyIncome", "rentMortgage", "utilities", "bankBalance"];
     if (step === 5) fieldsToValidate = ["document"];
 
     const isStepValid = await form.trigger(fieldsToValidate);
@@ -123,7 +142,14 @@ export default function ApplyWizard() {
     setIsSubmitting(false);
 
     if (result.success) {
-      toast.success("Application submitted!");
+      toast.success("Application generated successfully!");
+      if (result.pdfBase64) {
+        try {
+          sessionStorage.setItem("snapal_pdf", result.pdfBase64);
+        } catch (e) {
+          console.warn("Could not save PDF to session storage", e);
+        }
+      }
       router.push(`/apply/success?eligible=${result.isLikelyEligible}&limit=${result.limit}`);
     } else {
       toast.error(`Error: ${result.error}`);
@@ -248,6 +274,65 @@ export default function ApplyWizard() {
                       </FormItem>
                     )}
                   />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="dob"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-slate-700 font-semibold">Date of Birth (Required)</FormLabel>
+                          <FormControl>
+                            <Input type="date" className="h-12 border-slate-300 focus:ring-primary" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="ssn"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-slate-700 font-semibold">Social Security Number (Optional)</FormLabel>
+                          <FormControl>
+                            <Input type="password" placeholder="XXX-XX-XXXX" className="h-12 border-slate-300 focus:ring-primary" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="sex"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-slate-700 font-semibold">Sex (Required)</FormLabel>
+                          <FormControl>
+                            <div className="flex gap-4 h-12 items-center">
+                              <label className="flex items-center gap-2"><input type="radio" {...field} value="M" checked={field.value === "M"} className="w-4 h-4 text-primary focus:ring-primary border-slate-300" /> Male</label>
+                              <label className="flex items-center gap-2"><input type="radio" {...field} value="F" checked={field.value === "F"} className="w-4 h-4 text-primary focus:ring-primary border-slate-300" /> Female</label>
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="isCitizen"
+                      render={({ field }) => (
+                        <FormItem className="flex flex-row items-center space-x-3 space-y-0 rounded-md border p-4 shadow-sm border-slate-200">
+                          <FormControl>
+                            <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-5 h-5 text-primary rounded border-slate-300 focus:ring-primary" />
+                          </FormControl>
+                          <div className="space-y-1 leading-none">
+                            <FormLabel className="text-slate-700 font-semibold">US Citizen</FormLabel>
+                            <FormDescription>Check if you are a US Citizen</FormDescription>
+                          </div>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
                 </div>
               )}
 
@@ -347,6 +432,60 @@ export default function ApplyWizard() {
                             </FormItem>
                           )}
                         />
+                        <FormField
+                          control={form.control}
+                          name={`householdMembers.${index}.dob`}
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Date of Birth (Required)</FormLabel>
+                              <FormControl>
+                                <Input type="date" className="bg-white focus:ring-primary" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name={`householdMembers.${index}.ssn`}
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">SSN (Optional)</FormLabel>
+                              <FormControl>
+                                <Input type="password" placeholder="XXX-XX-XXXX" className="bg-white focus:ring-primary" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name={`householdMembers.${index}.sex`}
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Sex</FormLabel>
+                              <FormControl>
+                                <div className="flex gap-4">
+                                  <label className="flex items-center gap-1 text-sm"><input type="radio" {...field} value="M" checked={field.value === "M"} /> M</label>
+                                  <label className="flex items-center gap-1 text-sm"><input type="radio" {...field} value="F" checked={field.value === "F"} /> F</label>
+                                </div>
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name={`householdMembers.${index}.isCitizen`}
+                          render={({ field }) => (
+                            <FormItem className="flex flex-row items-center space-x-2 space-y-0">
+                              <FormControl>
+                                <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
+                              </FormControl>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">US Citizen</FormLabel>
+                            </FormItem>
+                          )}
+                        />
                       </div>
                     </div>
                   ))}
@@ -355,7 +494,7 @@ export default function ApplyWizard() {
                     type="button" 
                     variant="outline" 
                     className="w-full h-12 border-dashed border-2 hover:bg-slate-50 text-primary font-bold border-primary/20"
-                    onClick={() => append({ firstName: "", lastName: "", relationship: "Other", ssn: "" })}
+                    onClick={() => append({ firstName: "", lastName: "", relationship: "Other", dob: "", ssn: "", isCitizen: true, sex: "" })}
                   >
                     <Plus className="w-4 h-4 mr-2" aria-hidden="true" /> Add someone who lives with you
                   </Button>
