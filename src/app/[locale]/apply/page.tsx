@@ -63,10 +63,10 @@ const applySchema = z.object({
   
   // Step 5: Documents - Mandatory
   document: z.any().refine((val) => val && val.length > 0, "ID upload is required"),
-  documentFirstName: z.string().optional(),
-  documentLastName: z.string().optional(),
-  documentDob: z.string().optional(),
-  documentIdNumber: z.string().optional(),
+  documentFirstName: z.string().min(1, "First name from ID is required"),
+  documentLastName: z.string().min(1, "Last name from ID is required"),
+  documentDob: z.string().min(1, "Date of birth from ID is required"),
+  documentIdNumber: z.string().min(1, "ID number is required"),
 });
 
 type ApplyFormValues = z.infer<typeof applySchema>;
@@ -181,11 +181,19 @@ export default function ApplyWizard() {
           toast.error(result.error || "Failed to verify ID.");
           setFileName(null);
           form.setValue("document", undefined as any);
+          form.setValue("documentFirstName", "");
+          form.setValue("documentLastName", "");
+          form.setValue("documentDob", "");
+          form.setValue("documentIdNumber", "");
         }
       } catch (err) {
         toast.error("An error occurred while validating the document.");
         setFileName(null);
         form.setValue("document", undefined as any);
+        form.setValue("documentFirstName", "");
+        form.setValue("documentLastName", "");
+        form.setValue("documentDob", "");
+        form.setValue("documentIdNumber", "");
       } finally {
         setIsUploading(false);
       }

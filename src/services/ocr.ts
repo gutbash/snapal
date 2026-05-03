@@ -35,7 +35,12 @@ export async function extractTextFromDocument(imageBuffer: Buffer, mimeType: str
       required: ["isValidId", "reason"]
     };
 
-    const prompt = "Analyze the provided image. Determine if it is a valid government-issued ID. If it is, extract the first name, last name, date of birth, and ID number.";
+    const prompt = "Analyze the provided image. Determine if it is a valid government-issued identification document. " +
+      "Valid IDs include: Driver's Licenses, State IDs, Passports (any country), Permanent Resident Cards (Green Cards), " +
+      "and Employment Authorization Documents. " +
+      "REJECT and set isValidId to false if the image is a person's face (selfie), a pet, a random object, a landscape, " +
+      "or if the ID is so blurry or dark that no text can be read. " +
+      "If it is a valid ID, extract the first name, last name, date of birth, and ID number.";
     
     const result = await model.generateContent({
       contents: [
