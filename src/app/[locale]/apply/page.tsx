@@ -45,6 +45,8 @@ const applySchema = z.object({
     pregnant: z.boolean().optional(),
     student: z.boolean().optional(),
     maritalStatus: z.string().optional(),
+    isDisabled: z.boolean().optional(),
+    wasInFosterCare: z.boolean().optional(),
   })).min(1),
   
   // Step 4: Income & Expenses
@@ -54,9 +56,17 @@ const applySchema = z.object({
   rentMortgage: z.string().optional(),
   utilities: z.string().optional(),
   bankBalance: z.string().optional(),
+
+  // Step 6 (new): Additional Questions
+  voterRegistration: z.boolean().optional(),
+  hasCriminalRecord: z.boolean().optional(),
   
   // Step 5: Documents - Mandatory
   document: z.any().refine((val) => val && val.length > 0, "ID upload is required"),
+  documentFirstName: z.string().optional(),
+  documentLastName: z.string().optional(),
+  documentDob: z.string().optional(),
+  documentIdNumber: z.string().optional(),
 });
 
 type ApplyFormValues = z.infer<typeof applySchema>;
@@ -64,7 +74,7 @@ type ApplyFormValues = z.infer<typeof applySchema>;
 export default function ApplyWizard() {
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState(1);
-  const totalSteps = 5;
+  const totalSteps = 6;
 
   useEffect(() => {
     setMounted(true);
@@ -88,13 +98,19 @@ export default function ApplyWizard() {
       sex: "",
       zipCode: "",
       address: "",
-      householdMembers: [{ firstName: "", lastName: "", relationship: "Self", dob: "", ssn: "", isCitizen: true, sex: "", pregnant: false, student: false, maritalStatus: "" }],
+      householdMembers: [{ firstName: "", lastName: "", relationship: "Self", dob: "", ssn: "", isCitizen: true, sex: "", pregnant: false, student: false, maritalStatus: "", isDisabled: false, wasInFosterCare: false }],
       hasIncome: false,
       monthlyIncome: "0",
       employerName: "",
       rentMortgage: "0",
       utilities: "0",
       bankBalance: "0",
+      voterRegistration: false,
+      hasCriminalRecord: false,
+      documentFirstName: "",
+      documentLastName: "",
+      documentDob: "",
+      documentIdNumber: "",
     },
     mode: "onTouched",
   });
@@ -110,7 +126,8 @@ export default function ApplyWizard() {
     if (step === 2) fieldsToValidate = ["zipCode", "address"];
     if (step === 3) fieldsToValidate = ["householdMembers"];
     if (step === 4) fieldsToValidate = ["hasIncome", "monthlyIncome", "rentMortgage", "utilities", "bankBalance"];
-    if (step === 5) fieldsToValidate = ["document"];
+    if (step === 5) fieldsToValidate = ["document", "documentFirstName", "documentLastName", "documentDob", "documentIdNumber"];
+    if (step === 6) fieldsToValidate = ["voterRegistration", "hasCriminalRecord"];
 
     const isStepValid = await form.trigger(fieldsToValidate);
     if (isStepValid) {
@@ -154,6 +171,12 @@ export default function ApplyWizard() {
         
         if (result.success && result.isValidId) {
           toast.success(`Document ${selectedFile.name} verified as valid ID!`);
+          if (result.extractedData) {
+            if (result.extractedData.firstName) form.setValue("documentFirstName", result.extractedData.firstName);
+            if (result.extractedData.lastName) form.setValue("documentLastName", result.extractedData.lastName);
+            if (result.extractedData.dob) form.setValue("documentDob", result.extractedData.dob);
+            if (result.extractedData.idNumber) form.setValue("documentIdNumber", result.extractedData.idNumber);
+          }
         } else {
           toast.error(result.error || "Failed to verify ID.");
           setFileName(null);
@@ -225,19 +248,20 @@ export default function ApplyWizard() {
               {step === 3 && "Who lives with you?"}
               {step === 4 && "Income & Money"}
               {step === 5 && "ID Photo"}
-            </CardTitle>
-            <div className="text-sm font-medium text-slate-400 bg-slate-50 px-3 py-1 rounded-full border">
+              {step === 6 && "Final Details"}
+              </CardTitle>
+              <div className="text-sm font-medium text-slate-400 bg-slate-50 px-3 py-1 rounded-full border">
               Step {step} of {totalSteps}
-            </div>
-          </div>
-          <CardDescription className="text-lg text-slate-600 leading-relaxed">
-            {step === 1 && "Tell us your name and how to reach you."}
-            {step === 2 && "Tell us your address in Pennsylvania."}
-            {step === 3 && "List everyone who lives and eats food with you."}
-            {step === 4 && "Tell us about any money you or your housemates get."}
-            {step === 5 && "Take a photo of your ID. This helps us work faster."}
-          </CardDescription>
-        </CardHeader>
+              </div>
+              </div>
+              <CardDescription className="text-lg text-slate-600 leading-relaxed">
+              {step === 1 && "Tell us your name and how to reach you."}
+              {step === 2 && "Tell us your address in Pennsylvania."}
+              {step === 3 && "List everyone who lives and eats food with you."}
+              {step === 4 && "Tell us about any money you or your housemates get."}
+              {step === 5 && "Take a photo of your ID. This helps us work faster."}
+              {step === 6 && "Optional questions to help finish your form."}
+              </CardDescription>        </CardHeader>
         
         <Form {...form}>
           <form onSubmit={(e) => { e.preventDefault(); }}>
@@ -553,6 +577,30 @@ export default function ApplyWizard() {
                         />
                         <FormField
                           control={form.control}
+                          name={`householdMembers.${index}.isDisabled`}
+                          render={({ field }) => (
+                            <FormItem className="flex flex-row items-center space-x-2 space-y-0">
+                              <FormControl>
+                                <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
+                              </FormControl>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Disabled/Ill</FormLabel>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name={`householdMembers.${index}.wasInFosterCare`}
+                          render={({ field }) => (
+                            <FormItem className="flex flex-row items-center space-x-2 space-y-0">
+                              <FormControl>
+                                <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
+                              </FormControl>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Foster Care at 18+</FormLabel>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
                           name={`householdMembers.${index}.maritalStatus`}
                           render={({ field }) => (
                             <FormItem className="col-span-1 sm:col-span-2">
@@ -579,7 +627,7 @@ export default function ApplyWizard() {
                     type="button" 
                     variant="outline" 
                     className="w-full h-12 border-dashed border-2 hover:bg-slate-50 text-primary font-bold border-primary/20"
-                    onClick={() => append({ firstName: "", lastName: "", relationship: "Other", dob: "", ssn: "", isCitizen: true, sex: "", pregnant: false, student: false, maritalStatus: "" })}
+                    onClick={() => append({ firstName: "", lastName: "", relationship: "Other", dob: "", ssn: "", isCitizen: true, sex: "", pregnant: false, student: false, maritalStatus: "", isDisabled: false, wasInFosterCare: false })}
                   >
                     <Plus className="w-4 h-4 mr-2" aria-hidden="true" /> Add someone who lives with you
                   </Button>
@@ -725,6 +773,117 @@ export default function ApplyWizard() {
                       </FormItem>
                     )}
                   />
+
+                  {fileName && !isUploading && (
+                    <div className="bg-primary/5 p-4 rounded-xl border border-primary/20 space-y-4 animate-in fade-in slide-in-from-top-4 duration-300">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Info className="w-5 h-5 text-primary" />
+                        <h4 className="font-semibold text-primary">Please verify extracted information</h4>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <FormField
+                          control={form.control}
+                          name="documentFirstName"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">First Name</FormLabel>
+                              <FormControl>
+                                <Input className="bg-white focus:ring-primary" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="documentLastName"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Last Name</FormLabel>
+                              <FormControl>
+                                <Input className="bg-white focus:ring-primary" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="documentDob"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Date of Birth</FormLabel>
+                              <FormControl>
+                                <Input type="date" className="bg-white focus:ring-primary" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="documentIdNumber"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">ID Number</FormLabel>
+                              <FormControl>
+                                <Input className="bg-white focus:ring-primary" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {step === 6 && (
+                <div className="space-y-6">
+                  <FormField
+                    control={form.control}
+                    name="voterRegistration"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm border-slate-200">
+                        <FormControl>
+                          <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-5 h-5 mt-1 text-primary rounded border-slate-300 focus:ring-primary" />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                          <FormLabel className="text-slate-700 font-semibold">Voter Registration</FormLabel>
+                          <FormDescription>Check if you want to register to vote or update your registration.</FormDescription>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="hasCriminalRecord"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm border-slate-200">
+                        <FormControl>
+                          <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-5 h-5 mt-1 text-primary rounded border-slate-300 focus:ring-primary" />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                          <FormLabel className="text-slate-700 font-semibold">Criminal History Statement</FormLabel>
+                          <FormDescription>Check if anyone in your household has a history of welfare fraud or felony warrants.</FormDescription>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+
+                  <div className="bg-amber-50 p-4 rounded-xl border border-amber-200">
+                    <div className="flex gap-2">
+                      <HelpCircle className="w-5 h-5 text-amber-600" />
+                      <div>
+                        <p className="text-sm font-bold text-amber-800">Why are we asking this?</p>
+                        <p className="text-xs text-amber-700 mt-1">
+                          The state requires these questions to process your application. You can leave them blank if you prefer, but it might slow down your application.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
             </CardContent>

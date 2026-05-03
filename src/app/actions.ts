@@ -42,6 +42,12 @@ export async function submitApplication(formData: {
   rentMortgage?: string;
   utilities?: string;
   bankBalance?: string;
+  voterRegistration?: boolean;
+  hasCriminalRecord?: boolean;
+  documentFirstName?: string;
+  documentLastName?: string;
+  documentDob?: string;
+  documentIdNumber?: string;
 }) {
   const supabase = await createClient();
   const householdSize = parseInt(formData.householdSize) || 1;

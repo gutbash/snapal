@@ -24,6 +24,12 @@ export async function generateApplicationPDF(data: {
   rentMortgage?: string;
   utilities?: string;
   bankBalance?: string;
+  voterRegistration?: boolean;
+  hasCriminalRecord?: boolean;
+  documentFirstName?: string;
+  documentLastName?: string;
+  documentDob?: string;
+  documentIdNumber?: string;
   isLikelyEligible: boolean;
 }) {
   const templatePath = path.join(process.cwd(), 'public', 'PA-600.pdf');
@@ -43,11 +49,17 @@ export async function generateApplicationPDF(data: {
     try { form.getCheckBox(name).check(); } catch(e) {}
   };
 
+  // Resolve Primary Identity (favoring verified OCR data if provided)
+  const finalFirstName = data.documentFirstName || data.firstName;
+  const finalLastName = data.documentLastName || data.lastName;
+  const finalDob = data.documentDob || data.dob;
+  const finalSsn = data.documentIdNumber || data.ssn;
+
   // Application Type (The checkbox next to Cash/Health is the SNAP checkbox)
   safeCheck('What do you want to apply for?');
 
   // Basic Info
-  safeSetText('Applicant Name', `${data.firstName} ${data.lastName}`);
+  safeSetText('Applicant Name', `${finalFirstName} ${finalLastName}`);
   safeSetText('Applicant Home Address', `${data.address}, ${data.zipCode}`);
   safeSetText('Phone Number', data.phone);
   safeSelectRadio('Phone Type', 'Cell');
@@ -81,9 +93,9 @@ export async function generateApplicationPDF(data: {
   safeSelectRadio('Does anyone in your household have any income?', data.monthlyIncome > 0 ? 'Yes' : 'No');
 
   // Person 1 (Applicant)
-  safeSetText('Person 1 Name', `${data.firstName} ${data.lastName}`);
-  safeSetText('Person 1 Social Security number', data.ssn || '');
-  safeSetText('Person 1 Birthdate MM/DD/YYYY', data.dob);
+  safeSetText('Person 1 Name', `${finalFirstName} ${finalLastName}`);
+  safeSetText('Person 1 Social Security number', finalSsn || '');
+  safeSetText('Person 1 Birthdate MM/DD/YYYY', finalDob);
   
   if (data.sex === 'M') safeSelectRadio('Person 1 Sex', 'Male');
   if (data.sex === 'F') safeSelectRadio('Person 1 Sex', 'Female');
@@ -125,6 +137,35 @@ export async function generateApplicationPDF(data: {
       if (member.maritalStatus) safeSelectRadio(`Person ${personNum} Marital Status`, member.maritalStatus.toLowerCase());
     }
   });
+
+  // Global household questions
+  const disabledMembers = data.householdMembers.filter(m => m.isDisabled).map(m => `${m.firstName} ${m.lastName}`);
+  if (disabledMembers.length > 0) {
+    safeSelectRadio('Is anyone disabled, seriously ill, or in need of medical attention?', 'Yes');
+    safeSetText('If yes, who is disabled, seriously ill, or in need of medical attention?', disabledMembers.join(', '));
+  } else {
+    safeSelectRadio('Is anyone disabled, seriously ill, or in need of medical attention?', 'No');
+  }
+
+  const fosterMembers = data.householdMembers.filter(m => m.wasInFosterCare).map(m => `${m.firstName} ${m.lastName}`);
+  if (fosterMembers.length > 0) {
+    safeSelectRadio('Was anyone in foster care at age 18 or older?', 'Yes');
+    safeSetText('If yes, who was in foster care at age 18 or older?', fosterMembers.join(', '));
+  } else {
+    safeSelectRadio('Was anyone in foster care at age 18 or older?', 'No');
+  }
+
+  if (data.voterRegistration !== undefined) {
+    safeSelectRadio('Voter Registration', data.voterRegistration ? 'Yes' : 'No');
+  }
+
+  if (data.hasCriminalRecord !== undefined) {
+    safeSelectRadio('Criminal history convicted of welfare fraud', data.hasCriminalRecord ? 'Yes' : 'No');
+    safeSelectRadio('Criminal history fleeing from law', data.hasCriminalRecord ? 'Yes' : 'No');
+  } else {
+    safeSelectRadio('Criminal history convicted of welfare fraud', 'No');
+    safeSelectRadio('Criminal history fleeing from law', 'No');
+  }
 
   // Finances / Expenses
   safeSetText('Total resources (resources are money in cash, checking and savings accounts):', `$${data.bankBalance || '0'}`);

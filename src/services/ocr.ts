@@ -20,12 +20,22 @@ export async function extractTextFromDocument(imageBuffer: Buffer, mimeType: str
         reason: {
           type: SchemaType.STRING,
           description: "If isValidId is false, provide a brief, polite explanation of why the document was rejected (e.g., 'The image appears to be a picture of a pet rather than an official ID.', 'The ID is too blurry to read.')."
+        },
+        extractedData: {
+          type: SchemaType.OBJECT,
+          description: "If isValidId is true, extract the following information from the ID.",
+          properties: {
+            firstName: { type: SchemaType.STRING },
+            lastName: { type: SchemaType.STRING },
+            dob: { type: SchemaType.STRING, description: "Date of birth in YYYY-MM-DD format if possible" },
+            idNumber: { type: SchemaType.STRING, description: "The primary document ID number" }
+          }
         }
       },
       required: ["isValidId", "reason"]
     };
 
-    const prompt = "Analyze the provided image. Determine if it is a valid government-issued ID.";
+    const prompt = "Analyze the provided image. Determine if it is a valid government-issued ID. If it is, extract the first name, last name, date of birth, and ID number.";
     
     const result = await model.generateContent({
       contents: [
@@ -59,6 +69,7 @@ export async function extractTextFromDocument(imageBuffer: Buffer, mimeType: str
     return {
       success: true,
       isValidId: true,
+      extractedData: parsed.extractedData,
       data: {
         rawText: "ID Validated successfully.",
       }
