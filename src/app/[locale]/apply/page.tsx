@@ -158,22 +158,22 @@ export default function ApplyWizard() {
         <CardHeader className="space-y-4">
           <div className="flex justify-between items-start">
             <CardTitle className="text-3xl font-bold tracking-tight">
-              {step === 1 && "Basic Information"}
-              {step === 2 && "Home Address"}
+              {step === 1 && "About You"}
+              {step === 2 && "Where you live"}
               {step === 3 && "Who lives with you?"}
               {step === 4 && "Income & Money"}
-              {step === 5 && "Verification"}
+              {step === 5 && "ID Photo"}
             </CardTitle>
             <div className="text-sm font-medium text-slate-400 bg-slate-50 px-3 py-1 rounded-full border">
               Step {step} of {totalSteps}
             </div>
           </div>
           <CardDescription className="text-lg text-slate-600 leading-relaxed">
-            {step === 1 && "Tell us who you are and how we can reach you."}
-            {step === 2 && "Where do you currently live in Pennsylvania?"}
-            {step === 3 && "List everyone who lives with you and eats food with you."}
-            {step === 4 && "Tell us about any money your household receives."}
-            {step === 5 && "Upload a photo of your ID to speed up your application."}
+            {step === 1 && "Tell us your name and how to reach you."}
+            {step === 2 && "Tell us your address in Pennsylvania."}
+            {step === 3 && "List everyone who lives and eats food with you."}
+            {step === 4 && "Tell us about any money you or your housemates get."}
+            {step === 5 && "Take a photo of your ID. This helps us work faster."}
           </CardDescription>
         </CardHeader>
         
@@ -232,7 +232,7 @@ export default function ApplyWizard() {
                               <HelpCircle className="w-4 h-4 text-slate-400" />
                             </TooltipTrigger>
                             <TooltipContent className="max-w-[250px] bg-slate-900 text-white p-3">
-                              We use this to send you status updates via text message.
+                              We use this to text you updates about your application.
                             </TooltipContent>
                           </Tooltip>
                         </div>
@@ -247,7 +247,7 @@ export default function ApplyWizard() {
                           />
                         </FormControl>
                         <FormDescription className="text-slate-500">
-                          We will send a confirmation text once you submit.
+                          We will text you after you finish this form.
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -299,7 +299,7 @@ export default function ApplyWizard() {
                   <div className="p-4 bg-amber-50 rounded-lg border border-amber-200 flex gap-3" role="alert">
                     <Info className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
                     <p className="text-sm text-amber-800">
-                      <strong>Homeless?</strong> You can still apply. Use the address of a shelter or a place where you can receive mail.
+                      <strong>No home?</strong> You can still apply. Use the address of a shelter or a place where you get mail.
                     </p>
                   </div>
                 </div>
@@ -311,7 +311,7 @@ export default function ApplyWizard() {
                     <div key={field.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-4 relative">
                       <div className="flex justify-between items-center">
                         <h4 className="font-bold text-slate-800">
-                          {index === 0 ? "You" : `Household Member #${index + 1}`}
+                          {index === 0 ? "You" : `Person #${index + 1}`}
                         </h4>
                         {index > 0 && (
                           <Button 
@@ -319,7 +319,7 @@ export default function ApplyWizard() {
                             size="sm" 
                             className="text-destructive hover:bg-destructive/10"
                             onClick={() => remove(index)}
-                            aria-label={`Remove household member ${index + 1}`}
+                            aria-label={`Remove person ${index + 1}`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -359,13 +359,13 @@ export default function ApplyWizard() {
                         render={({ field }) => (
                           <FormItem>
                             <div className="flex items-center gap-2">
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Social Security Number (Optional)</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Social Security Number (If you have one)</FormLabel>
                               <Tooltip>
                                 <TooltipTrigger type="button" aria-label="Privacy information about Social Security Number">
                                   <HelpCircle className="w-3 h-3 text-slate-400" />
                                 </TooltipTrigger>
                                 <TooltipContent className="bg-slate-900 text-white p-3 max-w-[280px]">
-                                  Providing an SSN speeds up the process, but it is NOT required to apply for eligible household members.
+                                  If you give us this number, it helps us work faster. You do not need it to apply.
                                 </TooltipContent>
                               </Tooltip>
                             </div>
@@ -395,7 +395,7 @@ export default function ApplyWizard() {
 
                   <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
                     <p className="text-xs text-blue-800 leading-relaxed">
-                      <strong>Who should I include?</strong> Include anyone who lives with you and usually buys and makes food with you. This includes children under 22 living with parents.
+                      <strong>Who to include?</strong> Include anyone who lives with you and eats food with you. This includes children under 22 living with their parents.
                     </p>
                   </div>
                 </div>
@@ -410,10 +410,10 @@ export default function ApplyWizard() {
                       <FormItem className="space-y-4">
                         <div className="space-y-1">
                           <FormLabel className="text-xl font-bold text-slate-800">
-                            Does anyone in your household have income?
+                            Does anyone you live with get money?
                           </FormLabel>
                           <FormDescription className="text-slate-500">
-                            This includes money from jobs, self-employment, SSI, Unemployment, or Child Support.
+                            This includes money from jobs, disability (SSI), or other help.
                           </FormDescription>
                         </div>
                         <FormControl>
@@ -421,7 +421,7 @@ export default function ApplyWizard() {
                             onValueChange={(val) => field.onChange(val === "yes")}
                             value={field.value ? "yes" : "no"}
                             className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2"
-                            aria-label="Household income status"
+                            aria-label="Does anyone get money?"
                           >
                             <FormItem>
                               <FormControl>
@@ -468,7 +468,7 @@ export default function ApplyWizard() {
                       name="monthlyIncome"
                       render={({ field }) => (
                         <FormItem className="animate-in fade-in slide-in-from-top-4 duration-300">
-                          <FormLabel className="text-slate-700 font-semibold">Total Monthly Income (Before Taxes)</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">Total monthly money (Before taxes)</FormLabel>
                           <div className="relative">
                             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold" aria-hidden="true">$</span>
                             <FormControl>
@@ -482,7 +482,7 @@ export default function ApplyWizard() {
                             </FormControl>
                           </div>
                           <FormDescription className="text-slate-500">
-                            Estimate your total household income for the last 30 days.
+                            How much money did your household get in the last 30 days?
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
@@ -499,7 +499,7 @@ export default function ApplyWizard() {
                     name="document"
                     render={({ field: { value, onChange, ...field } }) => (
                       <FormItem>
-                        <FormLabel className="text-slate-700 font-semibold">Photo of ID or License (Required)</FormLabel>
+                        <FormLabel className="text-slate-700 font-semibold">Photo of ID (Required)</FormLabel>
                         <FormControl>
                           <div className="grid w-full items-center gap-1.5">
                             <label 
@@ -515,7 +515,7 @@ export default function ApplyWizard() {
                                     <p className="mb-1 text-base text-slate-800 font-bold truncate max-w-[250px]">
                                       {fileName}
                                     </p>
-                                    <p className="text-sm text-slate-400">Scan complete. Tap to change.</p>
+                                    <p className="text-sm text-slate-400">Success! Tap to change.</p>
                                   </>
                                 ) : (
                                   <>
@@ -523,9 +523,9 @@ export default function ApplyWizard() {
                                       <Camera className="w-8 h-8 text-blue-600" aria-hidden="true" />
                                     </div>
                                     <p className="mb-1 text-lg text-slate-700 font-bold">
-                                      {isUploading ? "Reading document..." : "Tap to open camera"}
+                                      {isUploading ? "Reading..." : "Tap to open camera"}
                                     </p>
-                                    <p className="text-sm text-slate-400">Drivers license or State ID</p>
+                                    <p className="text-sm text-slate-400">Drivers license or ID card</p>
                                   </>
                                 )}
                               </div>
@@ -550,9 +550,9 @@ export default function ApplyWizard() {
                   />
                   
                   <div className="p-4 bg-slate-50 rounded-xl border space-y-3">
-                    <h5 className="font-bold text-sm text-slate-700">Why upload documents now?</h5>
+                    <h5 className="font-bold text-sm text-slate-700">Why take a photo now?</h5>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      Uploading your ID now can save you an interview trip to the County Assistance Office and helps DHS process your application faster.
+                      Taking a photo now means you might not have to visit an office. It helps us finish your application faster.
                     </p>
                   </div>
                 </div>

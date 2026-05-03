@@ -12,7 +12,7 @@ export default function SuccessPage() {
       <div className="space-y-2">
         <h1 className="text-3xl font-bold text-slate-900">Application Submitted!</h1>
         <p className="text-lg text-slate-600 max-w-md">
-          Thank you. Your application has been sent to the PA Department of Human Services.
+          Thank you. We sent your application to the state office.
         </p>
       </div>
 
@@ -21,15 +21,15 @@ export default function SuccessPage() {
         <ul className="text-blue-800 space-y-3 text-sm">
           <li className="flex gap-2">
             <span className="font-bold">1.</span>
-            <span>You will receive a text message confirming your submission.</span>
+            <span>We will text you to say we got your application.</span>
           </li>
           <li className="flex gap-2">
             <span className="font-bold">2.</span>
-            <span>A caseworker will review your application and may call you for an interview.</span>
+            <span>A worker will look at your form. They might call you to talk.</span>
           </li>
           <li className="flex gap-2">
             <span className="font-bold">3.</span>
-            <span>You'll get a final decision in the mail within 30 days.</span>
+            <span>You will get a letter in the mail within 30 days.</span>
           </li>
         </ul>
       </div>

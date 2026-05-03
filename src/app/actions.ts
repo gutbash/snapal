@@ -69,8 +69,8 @@ export async function submitApplication(formData: {
   // 5. Trigger SMS notification to Applicant
   if (formData.phone) {
     const message = eligibility.isLikelyEligible 
-      ? `SNAPAL: Success! Your application has been submitted to DHS. You are likely eligible. Watch for a call from an unknown number.`
-      : `SNAPAL: Your application has been submitted to DHS. They will contact you within 30 days for a final decision.`;
+      ? `SNAPAL: Success! We sent your form to the state. You might get help! Please answer your phone even if you do not know the number.`
+      : `SNAPAL: We sent your form to the state. They will send you a letter or call you within 30 days.`;
     
     await sendSMS(formData.phone, message);
   }
