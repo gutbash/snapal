@@ -4,7 +4,7 @@ import { Link } from "@/i18n/routing";
 
 export default function SuccessPage() {
   return (
-    <div className="flex flex-col items-center justify-center py-12 text-center space-y-6">
+    <div className="flex flex-col items-center justify-center py-12 pb-24 text-center space-y-6">
       <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center">
         <CheckCircle2 className="w-12 h-12 text-emerald-600" />
       </div>

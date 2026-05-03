@@ -132,9 +132,9 @@ export default function ApplyWizard() {
   if (!mounted) return <div className="min-h-[400px] flex items-center justify-center text-slate-400">Loading application...</div>;
 
   return (
-    <div className="space-y-6 pb-20">
+    <div className="space-y-8 pb-32">
       <div 
-        className="flex items-center gap-2 mb-6"
+        className="flex items-center gap-2 mb-2"
         role="progressbar"
         aria-valuemin={1}
         aria-valuemax={totalSteps}
@@ -154,7 +154,7 @@ export default function ApplyWizard() {
         ))}
       </div>
 
-      <Card className="border-0 shadow-lg bg-white ring-1 ring-slate-200">
+      <Card className="border-0 shadow-lg bg-white ring-1 ring-slate-200 mb-8">
         <CardHeader className="space-y-4">
           <div className="flex justify-between items-start">
             <CardTitle className="text-3xl font-bold tracking-tight">
