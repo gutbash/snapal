@@ -19,28 +19,28 @@ export async function extractTextFromDocument(imageBuffer: Buffer, mimeType: str
         },
         reason: {
           type: SchemaType.STRING,
-          description: "If isValidId is false, provide a brief, polite explanation of why the document was rejected (e.g., 'The image appears to be a picture of a pet rather than an official ID.', 'The ID is too blurry to read.')."
+          description: "Required if isValidId is false. Explain why it was rejected."
         },
         extractedData: {
           type: SchemaType.OBJECT,
-          description: "If isValidId is true, extract the following information from the ID.",
+          description: "Information extracted from the ID. ONLY provide this if isValidId is true.",
           properties: {
             firstName: { type: SchemaType.STRING },
             lastName: { type: SchemaType.STRING },
-            dob: { type: SchemaType.STRING, description: "Date of birth in YYYY-MM-DD format if possible" },
-            idNumber: { type: SchemaType.STRING, description: "The primary document ID number" }
-          }
+            dob: { type: SchemaType.STRING, description: "Date of birth in YYYY-MM-DD format" },
+            idNumber: { type: SchemaType.STRING, description: "Primary ID/Document number" }
+          },
+          required: ["firstName", "lastName", "idNumber"]
         }
       },
       required: ["isValidId", "reason"]
     };
 
-    const prompt = "Analyze the provided image. Determine if it is a valid government-issued identification document. " +
-      "Valid IDs include: Driver's Licenses, State IDs, Passports (any country), Permanent Resident Cards (Green Cards), " +
-      "and Employment Authorization Documents. " +
-      "REJECT and set isValidId to false if the image is a person's face (selfie), a pet, a random object, a landscape, " +
-      "or if the ID is so blurry or dark that no text can be read. " +
-      "If it is a valid ID, extract the first name, last name, date of birth, and ID number.";
+    const prompt = "CRITICAL: You are an identity verification assistant. " +
+      "1. Examine the image. If it is NOT a government ID (passport, license, green card, etc.), you MUST set isValidId to false. " +
+      "2. If it is a person, a pet, a landscape, or a random object, set isValidId to false. " +
+      "3. If it is an ID, extract the name and number. " +
+      "4. If you cannot find a name or ID number, set isValidId to false.";
     
     const result = await model.generateContent({
       contents: [
@@ -65,10 +65,17 @@ export async function extractTextFromDocument(imageBuffer: Buffer, mimeType: str
 
     const response = await result.response;
     const jsonStr = response.text();
+    console.log("Gemini OCR Raw Response:", jsonStr);
     const parsed = JSON.parse(jsonStr);
 
+    // Safety check: if valid but no data, reject it.
+    if (parsed.isValidId && (!parsed.extractedData || !parsed.extractedData.firstName || !parsed.extractedData.idNumber)) {
+      console.warn("Gemini claimed valid ID but failed to extract required fields.");
+      return { success: false, error: "The ID information could not be clearly read. Please try a clearer photo." };
+    }
+
     if (!parsed.isValidId) {
-      return { success: false, error: parsed.reason };
+      return { success: false, error: parsed.reason || "The uploaded image is not a valid identification document." };
     }
 
     return {
