@@ -52,6 +52,23 @@ export async function generateApplicationPDF(data: {
   safeSetText('Phone Number', data.phone);
   safeSelectRadio('Phone Type', 'Cell');
 
+  if (data.email) safeSetText('appendix b Email address:', data.email);
+  if (data.language) {
+    if (data.language === 'English') {
+      safeSelectRadio('What language do you prefer? ¿Qué idioma prefiere usted?', 'English/Inglés');
+      safeSelectRadio('Do you need an interpreter? ¿Necesita un intérprete?', 'No');
+    } else if (data.language === 'Spanish') {
+      safeSelectRadio('What language do you prefer? ¿Qué idioma prefiere usted?', 'Spanish/Español');
+      safeSelectRadio('Do you need an interpreter? ¿Necesita un intérprete?', 'Yes/Sí');
+      safeSetText('If yes, what language? En caso afirmativo, ¿de qué idioma?', 'Spanish');
+    } else {
+      safeSelectRadio('What language do you prefer? ¿Qué idioma prefiere usted?', 'Other/Otro (specify/especifique)');
+      safeSetText('Specify Other/Especifique EspeOtro', data.language);
+      safeSelectRadio('Do you need an interpreter? ¿Necesita un intérprete?', 'Yes/Sí');
+      safeSetText('If yes, what language? En caso afirmativo, ¿de qué idioma?', data.language);
+    }
+  }
+
   // Total monthly income general field
   try {
     const fields = form.getFields();
@@ -78,7 +95,10 @@ export async function generateApplicationPDF(data: {
   const person1Data = data.householdMembers.length > 0 && data.householdMembers[0].relationship === 'Self' ? data.householdMembers[0] : null;
   if (person1Data) {
     if (person1Data.pregnant !== undefined) safeSelectRadio('Person 1 Are you pregnant?', person1Data.pregnant ? 'Yes' : 'No');
-    if (person1Data.student !== undefined) safeSelectRadio('Person 1 fulltime student', person1Data.student ? 'Yes' : 'No');
+    if (person1Data.student !== undefined) {
+      safeSelectRadio('Person 1 fulltime student', person1Data.student ? 'Yes' : 'No');
+      safeSelectRadio('Person 1 Are you in school?', person1Data.student ? 'Yes' : 'No');
+    }
     if (person1Data.maritalStatus) safeSelectRadio('Person 1 Marital Status', person1Data.maritalStatus.toLowerCase()); // Single, separated, married, divorced, widowed
   }
 
@@ -98,7 +118,10 @@ export async function generateApplicationPDF(data: {
       safeSelectRadio(`Person ${personNum} Are you applying for yourself?`, 'Yes');
       
       if (member.pregnant !== undefined) safeSelectRadio(`Person ${personNum} Are you pregnant?`, member.pregnant ? 'Yes' : 'No');
-      if (member.student !== undefined) safeSelectRadio(`Person ${personNum} fulltime student`, member.student ? 'Yes' : 'No');
+      if (member.student !== undefined) {
+        safeSelectRadio(`Person ${personNum} fulltime student`, member.student ? 'Yes' : 'No');
+        safeSelectRadio(`Is person ${personNum} in school?`, member.student ? 'Yes' : 'No');
+      }
       if (member.maritalStatus) safeSelectRadio(`Person ${personNum} Marital Status`, member.maritalStatus.toLowerCase());
     }
   });
@@ -109,15 +132,27 @@ export async function generateApplicationPDF(data: {
   
   if (data.utilities && parseFloat(data.utilities) > 0) {
     safeSelectRadio('Do you pay for utilities other than telephone?', 'Yes');
+    safeSelectRadio('Do you pay for heating or the cost to run air conditioning?', 'Yes');
     safeSetText('If yes, which utilities?', `$${data.utilities} / month`);
   } else {
     safeSelectRadio('Do you pay for utilities other than telephone?', 'No');
+    safeSelectRadio('Do you pay for heating or the cost to run air conditioning?', 'No');
   }
   
   if (data.monthlyIncome > 0) {
+    safeSelectRadio('Has anyone worked in the last 90 days?', 'Yes');
+    try {
+      const fields = form.getFields();
+      const workedField = fields.find(f => f.getName().includes('income-Has anyone worked in the last 90 days?'));
+      if (workedField) form.getTextField(workedField.getName()).setText('Yes');
+    } catch(e) {}
+
+    safeCheck('Income from Wages from Employment');
     safeSetText('Person 1 Income/Pay:\n How much?', `$${data.monthlyIncome}`);
     safeSetText('Person 1 Type/Source of income/Name of employer:', data.employerName || 'Employment');
     safeSetText('Person 1 How often paid?', 'Monthly');
+  } else {
+    safeSelectRadio('Has anyone worked in the last 90 days?', 'No');
   }
 
   form.flatten();
