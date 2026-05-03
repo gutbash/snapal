@@ -1,0 +1,27 @@
+{
+  "Home": {
+    "title": "Solicite SNAP en PA.",
+    "subtitle": "Rápido, fácil y en su teléfono.",
+    "description": "Obtenga ayuda para comprar alimentos. Solicitar toma unos 10-15 minutos. Le guiaremos paso a paso.",
+    "startButton": "Comenzar mi solicitud",
+    "timeEstimate": "Toma 10-15 minutos",
+    "cards": {
+      "fast": {
+        "title": "Rápido y Sencillo",
+        "description": "Responda algunas preguntas en lenguaje sencillo. Sin jerga gubernamental confusa."
+      },
+      "scanner": {
+        "title": "Escáner de Documentos",
+        "description": "Simplemente tome una foto de su identificación y recibos de pago con su teléfono. Nosotros nos encargamos del resto."
+      },
+      "secure": {
+        "title": "Seguro y Privado",
+        "description": "Su información está segura. Nunca vendemos sus datos y los eliminamos después de que usted los solicite."
+      }
+    },
+    "disclaimer": {
+      "bold": "SNAPAL no es una agencia gubernamental.",
+      "text": "Somos una herramienta creada por la comunidad que le ayuda a enviar una solicitud al Departamento de Servicios Humanos (DHS) de Pensilvania. Solo el DHS de PA puede decidir si usted califica."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Home": {
+    "title": "Apply for SNAP in PA.",
+    "subtitle": "Fast, easy, and on your phone.",
+    "description": "Get help buying groceries. Takes about 10-15 minutes to apply. We'll guide you through it step-by-step.",
+    "startButton": "Start My Application",
+    "timeEstimate": "Takes 10-15 mins",
+    "cards": {
+      "fast": {
+        "title": "Fast & Simple",
+        "description": "Answer a few questions in plain English. No confusing government jargon."
+      },
+      "scanner": {
+        "title": "Document Scanner",
+        "description": "Just snap a picture of your ID and pay stubs with your phone camera. We handle the rest."
+      },
+      "secure": {
+        "title": "Secure & Private",
+        "description": "Your information is safe. We never sell your data and delete it after you apply."
+      }
+    },
+    "disclaimer": {
+      "bold": "SNAPAL is not a government agency.",
+      "text": "We are a community-built tool that helps you submit an application to the Pennsylvania Department of Human Services (DHS). Only PA DHS can decide if you qualify."
+    }
+  }
+}
