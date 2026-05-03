@@ -133,7 +133,20 @@ export default function ApplyWizard() {
 
   return (
     <div className="space-y-6 pb-20">
-      <div className="flex items-center gap-2 mb-6">
+      <div 
+        className="flex items-center gap-2 mb-6"
+        role="progressbar"
+        aria-valuemin={1}
+        aria-valuemax={totalSteps}
+        aria-valuenow={step}
+        aria-label={`Step ${step} of ${totalSteps}: ${
+          step === 1 ? "Basic Information" :
+          step === 2 ? "Home Address" :
+          step === 3 ? "Household Members" :
+          step === 4 ? "Income & Money" :
+          "Verification"
+        }`}
+      >
         {Array.from({ length: totalSteps }).map((_, i) => (
           <div key={i} className="flex-1 h-2 rounded-full bg-slate-200 overflow-hidden">
             <div className={`h-full bg-blue-600 transition-all ${step >= i + 1 ? 'w-full' : 'w-0'}`} />
@@ -147,7 +160,7 @@ export default function ApplyWizard() {
             <CardTitle className="text-3xl font-bold tracking-tight">
               {step === 1 && "Basic Information"}
               {step === 2 && "Home Address"}
-              {step === 3 && "Household Members"}
+              {step === 3 && "Who lives with you?"}
               {step === 4 && "Income & Money"}
               {step === 5 && "Verification"}
             </CardTitle>
@@ -158,7 +171,7 @@ export default function ApplyWizard() {
           <CardDescription className="text-lg text-slate-600 leading-relaxed">
             {step === 1 && "Tell us who you are and how we can reach you."}
             {step === 2 && "Where do you currently live in Pennsylvania?"}
-            {step === 3 && "List everyone who lives with you and buys/prepares food together."}
+            {step === 3 && "List everyone who lives with you and eats food with you."}
             {step === 4 && "Tell us about any money your household receives."}
             {step === 5 && "Upload a photo of your ID to speed up your application."}
           </CardDescription>
@@ -175,9 +188,14 @@ export default function ApplyWizard() {
                       name="firstName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-slate-700 font-semibold">First Name</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">First Name (Required)</FormLabel>
                           <FormControl>
-                            <Input placeholder="e.g. Maria" className="h-12 border-slate-300 focus:ring-blue-500" {...field} />
+                            <Input 
+                              placeholder="e.g. Maria" 
+                              className="h-12 border-slate-300 focus:ring-blue-500" 
+                              autoComplete="given-name"
+                              {...field} 
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -188,9 +206,14 @@ export default function ApplyWizard() {
                       name="lastName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-slate-700 font-semibold">Last Name</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">Last Name (Required)</FormLabel>
                           <FormControl>
-                            <Input placeholder="e.g. Garcia" className="h-12 border-slate-300 focus:ring-blue-500" {...field} />
+                            <Input 
+                              placeholder="e.g. Garcia" 
+                              className="h-12 border-slate-300 focus:ring-blue-500" 
+                              autoComplete="family-name"
+                              {...field} 
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -203,9 +226,9 @@ export default function ApplyWizard() {
                     render={({ field }) => (
                       <FormItem>
                         <div className="flex items-center gap-2">
-                          <FormLabel className="text-slate-700 font-semibold">Phone Number</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">Phone Number (Required)</FormLabel>
                           <Tooltip>
-                            <TooltipTrigger type="button">
+                            <TooltipTrigger type="button" aria-label="More information about phone number">
                               <HelpCircle className="w-4 h-4 text-slate-400" />
                             </TooltipTrigger>
                             <TooltipContent className="max-w-[250px] bg-slate-900 text-white p-3">
@@ -214,7 +237,14 @@ export default function ApplyWizard() {
                           </Tooltip>
                         </div>
                         <FormControl>
-                          <Input type="tel" placeholder="(215) 555-0123" className="h-12 border-slate-300 focus:ring-blue-500" {...field} />
+                          <Input 
+                            type="tel" 
+                            inputMode="tel"
+                            placeholder="(215) 555-0123" 
+                            className="h-12 border-slate-300 focus:ring-blue-500" 
+                            autoComplete="tel"
+                            {...field} 
+                          />
                         </FormControl>
                         <FormDescription className="text-slate-500">
                           We will send a confirmation text once you submit.
@@ -233,9 +263,14 @@ export default function ApplyWizard() {
                     name="address"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-slate-700 font-semibold">Street Address</FormLabel>
+                        <FormLabel className="text-slate-700 font-semibold">Street Address (Required)</FormLabel>
                         <FormControl>
-                          <Input placeholder="1234 N Broad St, Apt 2" className="h-12 border-slate-300" {...field} />
+                          <Input 
+                            placeholder="1234 N Broad St, Apt 2" 
+                            className="h-12 border-slate-300" 
+                            autoComplete="street-address"
+                            {...field} 
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -246,16 +281,23 @@ export default function ApplyWizard() {
                     name="zipCode"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-slate-700 font-semibold">Zip Code</FormLabel>
+                        <FormLabel className="text-slate-700 font-semibold">Zip Code (Required)</FormLabel>
                         <FormControl>
-                          <Input placeholder="19122" maxLength={5} className="h-12 border-slate-300" {...field} />
+                          <Input 
+                            placeholder="19122" 
+                            maxLength={5} 
+                            inputMode="numeric"
+                            className="h-12 border-slate-300" 
+                            autoComplete="postal-code"
+                            {...field} 
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
-                  <div className="p-4 bg-amber-50 rounded-lg border border-amber-200 flex gap-3">
-                    <Info className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <div className="p-4 bg-amber-50 rounded-lg border border-amber-200 flex gap-3" role="alert">
+                    <Info className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
                     <p className="text-sm text-amber-800">
                       <strong>Homeless?</strong> You can still apply. Use the address of a shelter or a place where you can receive mail.
                     </p>
@@ -269,7 +311,7 @@ export default function ApplyWizard() {
                     <div key={field.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-4 relative">
                       <div className="flex justify-between items-center">
                         <h4 className="font-bold text-slate-800">
-                          {index === 0 ? "You (Primary Applicant)" : `Member #${index + 1}`}
+                          {index === 0 ? "You" : `Household Member #${index + 1}`}
                         </h4>
                         {index > 0 && (
                           <Button 
@@ -277,6 +319,7 @@ export default function ApplyWizard() {
                             size="sm" 
                             className="text-destructive hover:bg-destructive/10"
                             onClick={() => remove(index)}
+                            aria-label={`Remove household member ${index + 1}`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -288,7 +331,7 @@ export default function ApplyWizard() {
                           name={`householdMembers.${index}.firstName`}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">First Name</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">First Name (Required)</FormLabel>
                               <FormControl>
                                 <Input placeholder="First Name" className="bg-white" {...field} />
                               </FormControl>
@@ -301,7 +344,7 @@ export default function ApplyWizard() {
                           name={`householdMembers.${index}.lastName`}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Last Name</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Last Name (Required)</FormLabel>
                               <FormControl>
                                 <Input placeholder="Last Name" className="bg-white" {...field} />
                               </FormControl>
@@ -318,7 +361,7 @@ export default function ApplyWizard() {
                             <div className="flex items-center gap-2">
                               <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Social Security Number (Optional)</FormLabel>
                               <Tooltip>
-                                <TooltipTrigger type="button">
+                                <TooltipTrigger type="button" aria-label="Privacy information about Social Security Number">
                                   <HelpCircle className="w-3 h-3 text-slate-400" />
                                 </TooltipTrigger>
                                 <TooltipContent className="bg-slate-900 text-white p-3 max-w-[280px]">
@@ -327,7 +370,13 @@ export default function ApplyWizard() {
                               </Tooltip>
                             </div>
                             <FormControl>
-                              <Input type="password" placeholder="XXX-XX-XXXX" className="bg-white" {...field} />
+                              <Input 
+                                type="password" 
+                                inputMode="numeric"
+                                placeholder="XXX-XX-XXXX" 
+                                className="bg-white" 
+                                {...field} 
+                              />
                             </FormControl>
                           </FormItem>
                         )}
@@ -338,15 +387,15 @@ export default function ApplyWizard() {
                   <Button 
                     type="button" 
                     variant="outline" 
-                    className="w-full h-12 border-dashed border-2 hover:bg-slate-50 text-blue-600"
+                    className="w-full h-12 border-dashed border-2 hover:bg-slate-50 text-blue-600 font-bold"
                     onClick={() => append({ firstName: "", lastName: "", relationship: "Other", ssn: "" })}
                   >
-                    <Plus className="w-4 h-4 mr-2" /> Add another person
+                    <Plus className="w-4 h-4 mr-2" aria-hidden="true" /> Add someone who lives with you
                   </Button>
 
                   <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
                     <p className="text-xs text-blue-800 leading-relaxed">
-                      <strong>Who should I include?</strong> Anyone who lives with you and usually buys and makes food with you. This includes children under 22 living with parents.
+                      <strong>Who should I include?</strong> Include anyone who lives with you and usually buys and makes food with you. This includes children under 22 living with parents.
                     </p>
                   </div>
                 </div>
@@ -364,7 +413,7 @@ export default function ApplyWizard() {
                             Does anyone in your household have income?
                           </FormLabel>
                           <FormDescription className="text-slate-500">
-                            This includes jobs, self-employment, SSI, Unemployment, or Child Support.
+                            This includes money from jobs, self-employment, SSI, Unemployment, or Child Support.
                           </FormDescription>
                         </div>
                         <FormControl>
@@ -372,30 +421,37 @@ export default function ApplyWizard() {
                             onValueChange={(val) => field.onChange(val === "yes")}
                             value={field.value ? "yes" : "no"}
                             className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2"
+                            aria-label="Household income status"
                           >
                             <FormItem>
                               <FormControl>
-                                <RadioGroupItem value="yes" className="sr-only" />
+                                <RadioGroupItem value="yes" id="income-yes" className="sr-only" />
                               </FormControl>
-                              <FormLabel className={`
-                                flex items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all h-16
-                                ${field.value === true 
-                                  ? "border-blue-600 bg-blue-50 text-blue-700 shadow-sm" 
-                                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
-                              `}>
+                              <FormLabel 
+                                htmlFor="income-yes"
+                                className={`
+                                  flex items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all h-16
+                                  ${field.value === true 
+                                    ? "border-blue-600 bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-600" 
+                                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
+                                `}
+                              >
                                 <span className="font-bold text-lg">Yes</span>
                               </FormLabel>
                             </FormItem>
                             <FormItem>
                               <FormControl>
-                                <RadioGroupItem value="no" className="sr-only" />
+                                <RadioGroupItem value="no" id="income-no" className="sr-only" />
                               </FormControl>
-                              <FormLabel className={`
-                                flex items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all h-16
-                                ${field.value === false 
-                                  ? "border-blue-600 bg-blue-50 text-blue-700 shadow-sm" 
-                                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
-                              `}>
+                              <FormLabel 
+                                htmlFor="income-no"
+                                className={`
+                                  flex items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all h-16
+                                  ${field.value === false 
+                                    ? "border-blue-600 bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-600" 
+                                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
+                                `}
+                              >
                                 <span className="font-bold text-lg">No</span>
                               </FormLabel>
                             </FormItem>
@@ -414,9 +470,15 @@ export default function ApplyWizard() {
                         <FormItem className="animate-in fade-in slide-in-from-top-4 duration-300">
                           <FormLabel className="text-slate-700 font-semibold">Total Monthly Income (Before Taxes)</FormLabel>
                           <div className="relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold" aria-hidden="true">$</span>
                             <FormControl>
-                              <Input type="number" placeholder="2000" className="h-12 pl-8 border-slate-300" {...field} />
+                              <Input 
+                                type="number" 
+                                inputMode="numeric"
+                                placeholder="2000" 
+                                className="h-12 pl-8 border-slate-300" 
+                                {...field} 
+                              />
                             </FormControl>
                           </div>
                           <FormDescription className="text-slate-500">
@@ -437,7 +499,7 @@ export default function ApplyWizard() {
                     name="document"
                     render={({ field: { value, onChange, ...field } }) => (
                       <FormItem>
-                        <FormLabel className="text-slate-700 font-semibold">Photo of ID or License</FormLabel>
+                        <FormLabel className="text-slate-700 font-semibold">Photo of ID or License (Required)</FormLabel>
                         <FormControl>
                           <div className="grid w-full items-center gap-1.5">
                             <label 
@@ -448,7 +510,7 @@ export default function ApplyWizard() {
                                 {fileName ? (
                                   <>
                                     <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4">
-                                      <FileCheck className="w-8 h-8 text-emerald-600" />
+                                      <FileCheck className="w-8 h-8 text-emerald-600" aria-hidden="true" />
                                     </div>
                                     <p className="mb-1 text-base text-slate-800 font-bold truncate max-w-[250px]">
                                       {fileName}
@@ -458,7 +520,7 @@ export default function ApplyWizard() {
                                 ) : (
                                   <>
                                     <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                      <Camera className="w-8 h-8 text-blue-600" />
+                                      <Camera className="w-8 h-8 text-blue-600" aria-hidden="true" />
                                     </div>
                                     <p className="mb-1 text-lg text-slate-700 font-bold">
                                       {isUploading ? "Reading document..." : "Tap to open camera"}
@@ -504,7 +566,7 @@ export default function ApplyWizard() {
                     type="button" 
                     variant="ghost" 
                     size="lg" 
-                    className="flex-1 sm:flex-none h-14"
+                    className="flex-1 sm:flex-none h-14 font-semibold"
                     onClick={() => setStep(step - 1)}
                     disabled={isSubmitting}
                   >
@@ -518,6 +580,7 @@ export default function ApplyWizard() {
                 className="w-full sm:w-auto h-14 bg-blue-600 hover:bg-blue-700 px-10 text-lg font-bold shadow-md shadow-blue-200" 
                 onClick={triggerValidation}
                 disabled={isUploading || isSubmitting}
+                aria-live="polite"
               >
                 {isSubmitting ? "Submitting..." : (step === totalSteps ? "Submit Application" : "Next")}
               </Button>
