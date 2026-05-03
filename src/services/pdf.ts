@@ -1,8 +1,10 @@
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { PDFDocument } from 'pdf-lib';
+import fs from 'fs';
+import path from 'path';
 
 /**
  * Generates a formal SNAP Application PDF summary.
- * In a production app, this would use a template of the official PA 600 FS form.
+ * Uses the official PA 600 FS form template.
  */
 export async function generateApplicationPDF(data: {
   firstName: string;
@@ -22,123 +24,67 @@ export async function generateApplicationPDF(data: {
   bankBalance?: string;
   isLikelyEligible: boolean;
 }) {
-  const pdfDoc = await PDFDocument.create();
-  let page = pdfDoc.addPage([600, 800]);
-  const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const templatePath = path.join(process.cwd(), 'public', 'PA-600.pdf');
+  const pdfBytes = fs.readFileSync(templatePath);
+  const pdfDoc = await PDFDocument.load(pdfBytes);
+  const form = pdfDoc.getForm();
 
-  const { width, height } = page.getSize();
-  let yOffset = height - 50;
+  // Basic Info
+  try { form.getTextField('Applicant Name').setText(`${data.firstName} ${data.lastName}`); } catch(e) {}
+  try { form.getTextField('Applicant Home Address').setText(`${data.address}, ${data.zipCode}`); } catch(e) {}
+  try { form.getTextField('Phone Number').setText(data.phone); } catch(e) {}
 
-  const drawLine = (y: number) => {
-    page.drawLine({
-      start: { x: 50, y },
-      end: { x: 550, y },
-      thickness: 1,
-      color: rgb(0.8, 0.8, 0.8),
-    });
-  };
-
-  const checkPageBreak = (neededSpace: number) => {
-    if (yOffset - neededSpace < 50) {
-      page = pdfDoc.addPage([600, 800]);
-      yOffset = height - 50;
-    }
-  };
-
-  // Header
-  page.drawText('PENNSYLVANIA SNAP APPLICATION (SNAPAL)', {
-    x: 50,
-    y: yOffset,
-    size: 20,
-    font: boldFont,
-    color: rgb(0, 0.2, 0.6),
-  });
-  yOffset -= 30;
-
-  page.drawText(`Date Submitted: ${new Date().toLocaleDateString()}`, { x: 50, y: yOffset, size: 10, font });
-  yOffset -= 30;
-  drawLine(yOffset + 10);
-
-  // Primary Applicant
-  page.drawText('1. PRIMARY APPLICANT', { x: 50, y: yOffset, size: 14, font: boldFont });
-  yOffset -= 20;
-  page.drawText(`Name: ${data.firstName} ${data.lastName}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 15;
-  page.drawText(`DOB: ${data.dob}  |  Sex: ${data.sex}  |  SSN: ${data.ssn || 'Not Provided'}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 15;
-  page.drawText(`US Citizen: ${data.isCitizen ? 'Yes' : 'No'}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 15;
-  page.drawText(`Phone: ${data.phone}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 15;
-  page.drawText(`Address: ${data.address}, ${data.zipCode}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 30;
-  drawLine(yOffset + 10);
-
-  // Household
-  checkPageBreak(150);
-  page.drawText('2. HOUSEHOLD MEMBERS', { x: 50, y: yOffset, size: 14, font: boldFont });
-  yOffset -= 20;
+  // Person 1 (Applicant)
+  try { form.getTextField('Person 1 Name').setText(`${data.firstName} ${data.lastName}`); } catch(e) {}
+  try { form.getTextField('Person 1 Social Security number').setText(data.ssn || ''); } catch(e) {}
+  try { form.getTextField('Person 1 Birthdate MM/DD/YYYY').setText(data.dob); } catch(e) {}
   
-  if (data.householdMembers.length === 0) {
-    page.drawText(`No additional household members.`, { x: 60, y: yOffset, size: 11, font });
-    yOffset -= 15;
-  } else {
-    data.householdMembers.forEach((member, i) => {
-      checkPageBreak(50);
-      page.drawText(`Member ${i + 1}: ${member.firstName} ${member.lastName} (${member.relationship})`, { x: 60, y: yOffset, size: 11, font: boldFont });
-      yOffset -= 15;
-      page.drawText(`DOB: ${member.dob || 'N/A'} | Sex: ${member.sex || 'N/A'} | SSN: ${member.ssn || 'N/A'} | Citizen: ${member.isCitizen ? 'Yes' : 'No'}`, { x: 70, y: yOffset, size: 10, font });
-      yOffset -= 20;
-    });
-  }
-  yOffset -= 10;
-  drawLine(yOffset + 10);
+  try {
+    const sexGroup = form.getRadioGroup('Person 1 Sex');
+    if (data.sex === 'M') sexGroup.select('Male');
+    if (data.sex === 'F') sexGroup.select('Female');
+  } catch(e) {}
 
-  // Income & Employment
-  checkPageBreak(100);
-  page.drawText('3. INCOME & EMPLOYMENT', { x: 50, y: yOffset, size: 14, font: boldFont });
-  yOffset -= 20;
-  page.drawText(`Total Monthly Gross Income: $${data.monthlyIncome.toFixed(2)}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 15;
-  if (data.employerName) {
-    page.drawText(`Employer: ${data.employerName}`, { x: 50, y: yOffset, size: 12, font });
-    yOffset -= 15;
-  }
-  yOffset -= 15;
-  drawLine(yOffset + 10);
+  try {
+    const citizenGroup = form.getRadioGroup('Person 1 Are you a U.S. citizen or national?');
+    if (data.isCitizen) citizenGroup.select('Yes');
+    else citizenGroup.select('No');
+  } catch(e) {}
 
-  // Assets & Expenses
-  checkPageBreak(100);
-  page.drawText('4. ASSETS & EXPENSES', { x: 50, y: yOffset, size: 14, font: boldFont });
-  yOffset -= 20;
-  page.drawText(`Bank Balance (Checking/Savings): $${data.bankBalance || '0.00'}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 15;
-  page.drawText(`Monthly Rent/Mortgage: $${data.rentMortgage || '0.00'}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 15;
-  page.drawText(`Monthly Utilities: $${data.utilities || '0.00'}`, { x: 50, y: yOffset, size: 12, font });
-  yOffset -= 30;
-  drawLine(yOffset + 10);
-
-  // Summary
-  checkPageBreak(100);
-  page.drawText('5. PRELIMINARY REVIEW', { x: 50, y: yOffset, size: 14, font: boldFont });
-  yOffset -= 20;
-  page.drawText(`Likely Eligible Status: ${data.isLikelyEligible ? 'YES' : 'PENDING REVIEW'}`, { 
-    x: 50, 
-    y: yOffset, 
-    size: 12, 
-    font: boldFont,
-    color: data.isLikelyEligible ? rgb(0, 0.5, 0) : rgb(0, 0, 0)
+  // Household Members (starting from Person 2)
+  // Our householdMembers array might include "Self" as index 0, so let's filter or handle it.
+  const others = data.householdMembers.filter(m => m.relationship !== 'Self' && (m.firstName || m.lastName));
+  others.forEach((member, i) => {
+    const personNum = i + 2; // Person 2, Person 3, etc.
+    if (personNum <= 7) {
+      try { form.getTextField(`Person ${personNum} Name`).setText(`${member.firstName} ${member.lastName}`); } catch(e) {}
+      try { form.getTextField(`Person ${personNum} Social Security number`).setText(member.ssn || ''); } catch(e) {}
+      try { form.getTextField(`Person ${personNum} Birthdate MM/DD/YYYY`).setText(member.dob || ''); } catch(e) {}
+      try {
+        const sexGroup = form.getRadioGroup(`Person ${personNum} Sex`);
+        if (member.sex === 'M') sexGroup.select('Male');
+        if (member.sex === 'F') sexGroup.select('Female');
+      } catch(e) {}
+      try {
+        const citizenGroup = form.getRadioGroup(`Person ${personNum} Are you a U.S. citizen or national?`);
+        if (member.isCitizen) citizenGroup.select('Yes');
+        else citizenGroup.select('No');
+      } catch(e) {}
+    }
   });
 
-  // Footer Disclaimer
-  yOffset = 50;
-  page.drawText('CERTIFICATION: I certify that the information provided is true and correct to the best of my knowledge.', { x: 50, y: yOffset + 20, size: 8, font: boldFont });
-  page.drawText('This document was generated by SNAPAL and is intended for submission to the', { x: 50, y: yOffset, size: 8, font });
-  yOffset -= 10;
-  page.drawText('Pennsylvania Department of Human Services (DHS) County Assistance Office.', { x: 50, y: yOffset, size: 8, font });
+  // Finances
+  try { form.getTextField('Total resources (resources are money in cash, checking and savings accounts):').setText(`$${data.bankBalance || '0'}`); } catch(e) {}
+  try { form.getTextField('Total monthly rent or mortgage for you and anyone who is applying:').setText(`$${data.rentMortgage || '0'}`); } catch(e) {}
+  if (data.utilities) {
+    try { form.getTextField('If yes, which utilities?').setText(`$${data.utilities} / month`); } catch(e) {}
+  }
+  
+  if (data.monthlyIncome > 0) {
+    try { form.getTextField('Person 1 Income/Pay:\n How much?').setText(`$${data.monthlyIncome}`); } catch(e) {}
+    try { form.getTextField('Person 1 Type/Source of income/Name of employer:').setText(data.employerName || 'Employment'); } catch(e) {}
+  }
 
-  const pdfBytes = await pdfDoc.save();
-  return Buffer.from(pdfBytes);
+  form.flatten();
+  return Buffer.from(await pdfDoc.save());
 }
