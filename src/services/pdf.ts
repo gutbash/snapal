@@ -29,60 +29,81 @@ export async function generateApplicationPDF(data: {
   const pdfDoc = await PDFDocument.load(pdfBytes);
   const form = pdfDoc.getForm();
 
+  const safeSetText = (name: string, value: string) => {
+    try { form.getTextField(name).setText(value); } catch(e) {}
+  };
+  
+  const safeSelectRadio = (name: string, option: string) => {
+    try { form.getRadioGroup(name).select(option); } catch(e) {}
+  };
+
+  const safeCheck = (name: string) => {
+    try { form.getCheckBox(name).check(); } catch(e) {}
+  };
+
+  // Application Type (The checkbox next to Cash/Health is the SNAP checkbox)
+  safeCheck('What do you want to apply for?');
+
   // Basic Info
-  try { form.getTextField('Applicant Name').setText(`${data.firstName} ${data.lastName}`); } catch(e) {}
-  try { form.getTextField('Applicant Home Address').setText(`${data.address}, ${data.zipCode}`); } catch(e) {}
-  try { form.getTextField('Phone Number').setText(data.phone); } catch(e) {}
+  safeSetText('Applicant Name', `${data.firstName} ${data.lastName}`);
+  safeSetText('Applicant Home Address', `${data.address}, ${data.zipCode}`);
+  safeSetText('Phone Number', data.phone);
+  safeSelectRadio('Phone Type', 'Cell');
+
+  // Total monthly income general field
+  try {
+    const fields = form.getFields();
+    const incomeField = fields.find(f => f.getName().includes('Total monthly income, for you and anyone'));
+    if (incomeField) {
+      form.getTextField(incomeField.getName()).setText(`$${data.monthlyIncome}`);
+    }
+  } catch(e) {}
+
+  safeSelectRadio('Does anyone in your household have any income?', data.monthlyIncome > 0 ? 'Yes' : 'No');
 
   // Person 1 (Applicant)
-  try { form.getTextField('Person 1 Name').setText(`${data.firstName} ${data.lastName}`); } catch(e) {}
-  try { form.getTextField('Person 1 Social Security number').setText(data.ssn || ''); } catch(e) {}
-  try { form.getTextField('Person 1 Birthdate MM/DD/YYYY').setText(data.dob); } catch(e) {}
+  safeSetText('Person 1 Name', `${data.firstName} ${data.lastName}`);
+  safeSetText('Person 1 Social Security number', data.ssn || '');
+  safeSetText('Person 1 Birthdate MM/DD/YYYY', data.dob);
   
-  try {
-    const sexGroup = form.getRadioGroup('Person 1 Sex');
-    if (data.sex === 'M') sexGroup.select('Male');
-    if (data.sex === 'F') sexGroup.select('Female');
-  } catch(e) {}
+  if (data.sex === 'M') safeSelectRadio('Person 1 Sex', 'Male');
+  if (data.sex === 'F') safeSelectRadio('Person 1 Sex', 'Female');
 
-  try {
-    const citizenGroup = form.getRadioGroup('Person 1 Are you a U.S. citizen or national?');
-    if (data.isCitizen) citizenGroup.select('Yes');
-    else citizenGroup.select('No');
-  } catch(e) {}
+  safeSelectRadio('Person 1 Are you a U.S. citizen or national?', data.isCitizen ? 'Yes' : 'No');
+  safeSelectRadio('Person 1 Are you applying for yourself?', 'Yes');
 
   // Household Members (starting from Person 2)
-  // Our householdMembers array might include "Self" as index 0, so let's filter or handle it.
   const others = data.householdMembers.filter(m => m.relationship !== 'Self' && (m.firstName || m.lastName));
   others.forEach((member, i) => {
     const personNum = i + 2; // Person 2, Person 3, etc.
     if (personNum <= 7) {
-      try { form.getTextField(`Person ${personNum} Name`).setText(`${member.firstName} ${member.lastName}`); } catch(e) {}
-      try { form.getTextField(`Person ${personNum} Social Security number`).setText(member.ssn || ''); } catch(e) {}
-      try { form.getTextField(`Person ${personNum} Birthdate MM/DD/YYYY`).setText(member.dob || ''); } catch(e) {}
-      try {
-        const sexGroup = form.getRadioGroup(`Person ${personNum} Sex`);
-        if (member.sex === 'M') sexGroup.select('Male');
-        if (member.sex === 'F') sexGroup.select('Female');
-      } catch(e) {}
-      try {
-        const citizenGroup = form.getRadioGroup(`Person ${personNum} Are you a U.S. citizen or national?`);
-        if (member.isCitizen) citizenGroup.select('Yes');
-        else citizenGroup.select('No');
-      } catch(e) {}
+      safeSetText(`Person ${personNum} Name`, `${member.firstName} ${member.lastName}`);
+      safeSetText(`Person ${personNum} Social Security number`, member.ssn || '');
+      safeSetText(`Person ${personNum} Birthdate MM/DD/YYYY`, member.dob || '');
+      
+      if (member.sex === 'M') safeSelectRadio(`Person ${personNum} Sex`, 'Male');
+      if (member.sex === 'F') safeSelectRadio(`Person ${personNum} Sex`, 'Female');
+      
+      safeSelectRadio(`Person ${personNum} Are you a U.S. citizen or national?`, member.isCitizen ? 'Yes' : 'No');
+      safeSelectRadio(`Person ${personNum} Are you applying for yourself?`, 'Yes');
     }
   });
 
-  // Finances
-  try { form.getTextField('Total resources (resources are money in cash, checking and savings accounts):').setText(`$${data.bankBalance || '0'}`); } catch(e) {}
-  try { form.getTextField('Total monthly rent or mortgage for you and anyone who is applying:').setText(`$${data.rentMortgage || '0'}`); } catch(e) {}
-  if (data.utilities) {
-    try { form.getTextField('If yes, which utilities?').setText(`$${data.utilities} / month`); } catch(e) {}
+  // Finances / Expenses
+  safeSetText('Total resources (resources are money in cash, checking and savings accounts):', `$${data.bankBalance || '0'}`);
+  safeSetText('Total monthly rent or mortgage for you and anyone who is applying:', `$${data.rentMortgage || '0'}`);
+  
+  if (data.utilities && parseFloat(data.utilities) > 0) {
+    safeSelectRadio('Do you pay for utilities other than telephone?', 'Yes');
+    safeSetText('If yes, which utilities?', `$${data.utilities} / month`);
+  } else {
+    safeSelectRadio('Do you pay for utilities other than telephone?', 'No');
   }
   
   if (data.monthlyIncome > 0) {
-    try { form.getTextField('Person 1 Income/Pay:\n How much?').setText(`$${data.monthlyIncome}`); } catch(e) {}
-    try { form.getTextField('Person 1 Type/Source of income/Name of employer:').setText(data.employerName || 'Employment'); } catch(e) {}
+    safeSetText('Person 1 Income/Pay:\n How much?', `$${data.monthlyIncome}`);
+    safeSetText('Person 1 Type/Source of income/Name of employer:', data.employerName || 'Employment');
+    safeSetText('Person 1 How often paid?', 'Monthly');
   }
 
   form.flatten();
