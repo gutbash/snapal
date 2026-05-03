@@ -179,7 +179,7 @@ export default function ApplyWizard() {
         
         <Form {...form}>
           <form onSubmit={(e) => { e.preventDefault(); }}>
-            <CardContent className="space-y-6">
+            <CardContent className="px-6 pb-10 space-y-6">
               {step === 1 && (
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
