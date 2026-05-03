@@ -358,22 +358,50 @@ export default function ApplyWizard() {
                     control={form.control}
                     name="hasIncome"
                     render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0 p-4 rounded-lg border bg-white shadow-sm">
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                            className="mt-1"
-                          />
-                        </FormControl>
-                        <div className="space-y-1 leading-none">
-                          <FormLabel className="text-base font-bold text-slate-800">
+                      <FormItem className="space-y-4">
+                        <div className="space-y-1">
+                          <FormLabel className="text-xl font-bold text-slate-800">
                             Does anyone in your household have income?
                           </FormLabel>
                           <FormDescription className="text-slate-500">
                             This includes jobs, self-employment, SSI, Unemployment, or Child Support.
                           </FormDescription>
                         </div>
+                        <FormControl>
+                          <RadioGroup
+                            onValueChange={(val) => field.onChange(val === "yes")}
+                            value={field.value ? "yes" : "no"}
+                            className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2"
+                          >
+                            <FormItem>
+                              <FormControl>
+                                <RadioGroupItem value="yes" className="sr-only" />
+                              </FormControl>
+                              <FormLabel className={`
+                                flex items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all h-16
+                                ${field.value === true 
+                                  ? "border-blue-600 bg-blue-50 text-blue-700 shadow-sm" 
+                                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
+                              `}>
+                                <span className="font-bold text-lg">Yes</span>
+                              </FormLabel>
+                            </FormItem>
+                            <FormItem>
+                              <FormControl>
+                                <RadioGroupItem value="no" className="sr-only" />
+                              </FormControl>
+                              <FormLabel className={`
+                                flex items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all h-16
+                                ${field.value === false 
+                                  ? "border-blue-600 bg-blue-50 text-blue-700 shadow-sm" 
+                                  : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
+                              `}>
+                                <span className="font-bold text-lg">No</span>
+                              </FormLabel>
+                            </FormItem>
+                          </RadioGroup>
+                        </FormControl>
+                        <FormMessage />
                       </FormItem>
                     )}
                   />
