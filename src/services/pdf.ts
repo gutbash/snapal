@@ -129,14 +129,25 @@ export async function generateApplicationPDF(data: {
   // Finances / Expenses
   safeSetText('Total resources (resources are money in cash, checking and savings accounts):', `$${data.bankBalance || '0'}`);
   safeSetText('Total monthly rent or mortgage for you and anyone who is applying:', `$${data.rentMortgage || '0'}`);
+  safeSetText('do you pay rent', `$${data.rentMortgage || '0'}`);
+  safeSelectRadio('Are meals included in your rent?', 'No');
   
   if (data.utilities && parseFloat(data.utilities) > 0) {
     safeSelectRadio('Do you pay for utilities other than telephone?', 'Yes');
     safeSelectRadio('Do you pay for heating or the cost to run air conditioning?', 'Yes');
+    safeSelectRadio('Do you pay for heat?', 'Yes');
+    safeSelectRadio('Do you pay for central air or to run a room air conditioner(s)?', 'Yes');
     safeSetText('If yes, which utilities?', `$${data.utilities} / month`);
+    safeCheck('Electric expenses');
+    safeCheck('Water expenses');
+    safeCheck('Sewer expenses');
+    safeCheck('Gas expenses');
+    safeCheck('Garbage expenses');
   } else {
     safeSelectRadio('Do you pay for utilities other than telephone?', 'No');
     safeSelectRadio('Do you pay for heating or the cost to run air conditioning?', 'No');
+    safeSelectRadio('Do you pay for heat?', 'No');
+    safeSelectRadio('Do you pay for central air or to run a room air conditioner(s)?', 'No');
   }
   
   if (data.monthlyIncome > 0) {
