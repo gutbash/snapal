@@ -1,27 +1,145 @@
 {
   "Home": {
-    "title": "Apply for SNAP in PA.",
-    "subtitle": "Fast, easy, and on your phone.",
-    "description": "Get help buying groceries. Takes about 10-15 minutes to apply. We'll guide you through it step-by-step.",
-    "startButton": "Start My Application",
-    "timeEstimate": "Takes 10-15 mins",
+    "title": "تقدم بطلب للحصول على مساعدة غذائية في بنسلفانيا.",
+    "subtitle": "سريع وسهل ومن خلال هاتفك.",
+    "description": "احصل على مساعدة لشراء الطعام. يستغرق الأمر من 10 إلى 15 دقيقة. سنساعدك في كل خطوة.",
+    "startButton": "ابدأ",
+    "timeEstimate": "يستغرق 10-15 دقيقة",
     "cards": {
       "fast": {
-        "title": "Fast & Simple",
-        "description": "Answer a few questions in plain English. No confusing government jargon."
+        "title": "سريع وبسيط",
+        "description": "أجب على بعض الأسئلة السهلة. نحن لا نستخدم كلمات صعبة."
       },
       "scanner": {
-        "title": "Document Scanner",
-        "description": "Just snap a picture of your ID and pay stubs with your phone camera. We handle the rest."
+        "title": "صورة الهوية",
+        "description": "التقط صورة لهويتك أو قسائم الراتب. كاميرا هاتفك هي كل ما تحتاجه."
       },
       "secure": {
-        "title": "Secure & Private",
-        "description": "Your information is safe. We never sell your data and delete it after you apply."
+        "title": "آمن وخصوصي",
+        "description": "معلوماتك في أمان. نحن لا نبيع بياناتك. نقوم بحذفها عند الانتهاء."
       }
     },
     "disclaimer": {
-      "bold": "SNAPAL is not a government agency.",
-      "text": "We are a community-built tool that helps you submit an application to the Pennsylvania Department of Human Services (DHS). Only PA DHS can decide if you qualify."
+      "bold": "SNAPAL ليست جهة حكومية.",
+      "text": "نحن أداة لمساعدتك في إرسال نموذجك إلى الولاية. الولاية فقط هي من تقرر قبول طلبك أو رفضه."
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "الخطوة {step} من {total}",
+      "aboutYou": "عنك",
+      "whereYouLive": "أين تعيش",
+      "whoLivesWithYou": "من يعيش معك؟",
+      "incomeMoney": "الدخل والمال",
+      "idPhoto": "صورة الهوية",
+      "finalDetails": "التفاصيل النهائية",
+      "aboutYouDesc": "أخبرنا باسمك وكيفية التواصل معك.",
+      "whereYouLiveDesc": "أخبرنا بعنوانك في بنسلفانيا.",
+      "whoLivesWithYouDesc": "أدرج كل من يعيش ويأكل معك.",
+      "incomeMoneyDesc": "أخبرنا عن أي أموال تحصل عليها أنت أو رفاقك في السكن.",
+      "idPhotoDesc": "التقط صورة لهويتك. هذا يساعدنا على العمل بشكل أسرع.",
+      "finalDetailsDesc": "أسئلة اختيارية للمساعدة في إنهاء نموذجك."
+    },
+    "fields": {
+      "firstName": "الاسم الأول (مطلوب)",
+      "lastName": "اسم العائلة (مطلوب)",
+      "phone": "رقم الهاتف (مطلوب)",
+      "phoneTooltip": "نستخدم هذا لإرسال تحديثات نصية حول طلبك.",
+      "phoneDesc": "سنرسل لك رسالة نصية بعد الانتهاء من هذا النموذج.",
+      "dob": "تاريخ الميلاد (مطلوب)",
+      "ssn": "رقم الضمان الاجتماعي (اختياري)",
+      "sex": "الجنس (مطلوب)",
+      "male": "ذكر",
+      "female": "أنثى",
+      "isCitizen": "مواطن أمريكي",
+      "isCitizenDesc": "حدد إذا كنت مواطنًا أمريكيًا",
+      "address": "عنوان الشارع (مطلوب)",
+      "zipCode": "الرمز البريدي (مطلوب)",
+      "noHome": "ليس لديك سكن؟",
+      "noHomeDesc": "لا يزال بإمكانك التقديم. استخدم عنوان ملجأ أو مكان تتلقى فيه البريد.",
+      "you": "أنت",
+      "person": "الشخص #{n}",
+      "relationship": "العلاقة",
+      "pregnant": "حامل",
+      "student": "طالب بدوام كامل",
+      "disabled": "من ذوي الاحتياجات الخاصة/مريض",
+      "fosterCare": "في الرعاية البديلة عند سن 18+",
+      "maritalStatus": "الحالة الاجتماعية (اختياري)",
+      "select": "اختر...",
+      "maritalOptions": {
+        "single": "أعزب",
+        "married": "متزوج",
+        "separated": "منفصل",
+        "divorced": "مطلق",
+        "widowed": "أرمل"
+      },
+      "addPerson": "أضف شخصًا يعيش معك",
+      "hasIncome": "هل يحصل أي شخص تعيش معه على مال؟",
+      "monthlyIncome": "إجمالي الدخل الشهري (قبل الضرائب)",
+      "yes": "نعم",
+      "no": "لا",
+      "idPhotoLabel": "صورة الهوية (مطلوب)",
+      "tapCamera": "اضغط لفتح الكاميرا",
+      "idDesc": "رخصة قيادة أو بطاقة هوية",
+      "reading": "جاري القراءة...",
+      "successTap": "تم بنجاح! اضغط للتغيير.",
+      "verifyInfo": "يرجى التحقق من المعلومات المستخرجة",
+      "voterReg": "تسجيل الناخبين",
+      "voterRegDesc": "حدد إذا كنت تريد التسجيل للتصويت أو تحديث تسجيلك.",
+      "criminal": "بيان السجل الجنائي",
+      "criminalDesc": "حدد إذا كان أي شخص في أسرتك لديه تاريخ في الاحتيال على الرعاية الاجتماعية أو مذكرات جنائية.",
+      "whyAsk": "لماذا نسأل عن هذا؟",
+      "whyAskDesc": "تطلب الولاية هذه الأسئلة لمعالجة طلبك. يمكنك تركها فارغة إذا كنت تفضل ذلك، ولكن قد يؤدي ذلك إلى إبطاء طلبك."
+    },
+    "buttons": {
+      "back": "رجوع",
+      "next": "التالي",
+      "submitting": "جاري الإرسال...",
+      "submit": "إرسال الطلب"
+    },
+    "footer": {
+      "help": "هل تحتاج مساعدة؟ اتصل بالخط الساخن لـ BenePhilly على (844) 848-4376"
+    },
+    "toasts": {
+      "success": "تم إنشاء الطلب بنجاح!",
+      "error": "خطأ: {error}",
+      "idVerified": "تم التحقق من المستند {name} كهوية صالحة!",
+      "idFailed": "فشل التحقق من الهوية.",
+      "idError": "حدث خطأ أثناء التحقق من المستند."
+    },
+    "errors": {
+      "firstName": "الاسم الأول مطلوب",
+      "lastName": "اسم العائلة مطلوب",
+      "phone": "رقم هاتف صالح مطلوب",
+      "email": "بريد إلكتروني غير صالح",
+      "dob": "تاريخ الميلاد مطلوب",
+      "sex": "الجنس مطلوب",
+      "zipCode": "يجب أن يتكون الرمز البريدي من 5 أرقام بالضبط",
+      "address": "العنوان مطلوب",
+      "idRequired": "تحميل الهوية مطلوب",
+      "idNumber": "رقم الهوية مطلوب",
+      "generic": "مطلوب"
+    }
+  },
+  "Success": {
+    "title": "تم إنشاء الطلب!",
+    "notSubmitted": "طلبك جاهز، لكنه لم يُرسل بعد. يجب عليك تحميله وإرساله إلى الولاية.",
+    "howToSubmit": "كيفية إرسال طلبك",
+    "step1": "1. تحميل وطباعة",
+    "step1Desc": "أولاً، قم بتحميل طلبك المكتمل كملف PDF.",
+    "downloadButton": "تحميل طلبي",
+    "generating": "جاري إنشاء ملف PDF... إذا لم يظهر الزر، يرجى محاولة ملء النموذج مرة أخرى.",
+    "step2": "2. الإرسال إلى الولاية",
+    "step2Desc": "اختر إحدى هذه الطرق لإرسال نموذجك إلى مكتب مساعدة مقاطعة فيلادلفيا (CAO):",
+    "fax": "عن طريق الفاكس (الأسرع)",
+    "faxDesc": "أرسل طلبك المطبوع بالفاكس إلى مقر CAO في فيلادلفيا على الرقم 215-560-3214.",
+    "mail": "عن طريق البريد",
+    "mailDesc": "أرسل نموذجك المطبوع بالبريد إلى مكتب CAO المحلي في فيلادلفيا.",
+    "person": "شخصيًا",
+    "personDesc": "ضعه في صندوق بريد CAO في فيلادلفيا (مفتوح طوال أيام الأسبوع 24/7).",
+    "backHome": "العودة إلى الرئيسية"
+  },
+  "SMS": {
+    "ready": "SNAPAL: نجاح! نموذجك جاهز. يجب عليك تحميله وتقديمه إلى الولاية. نحن لم نرسله نيابة عنك."
   }
 }

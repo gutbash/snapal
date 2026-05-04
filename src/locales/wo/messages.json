@@ -1,27 +1,145 @@
 {
   "Home": {
-    "title": "Apply for SNAP in PA.",
-    "subtitle": "Fast, easy, and on your phone.",
-    "description": "Get help buying groceries. Takes about 10-15 minutes to apply. We'll guide you through it step-by-step.",
-    "startButton": "Start My Application",
-    "timeEstimate": "Takes 10-15 mins",
+    "title": "Sàkku ndimbalu lekk ci PA.",
+    "subtitle": "Gaaw na, yomb na, te ci sa telepon la.",
+    "description": "Joto ndimbal ngir jënd lekk. 10 ba 15 minit lay nattu. Dinan la jappale ci bépp tago.",
+    "startButton": "Tambali",
+    "timeEstimate": "10-15 minit lay nattu",
     "cards": {
       "fast": {
-        "title": "Fast & Simple",
-        "description": "Answer a few questions in plain English. No confusing government jargon."
+        "title": "Gaaw na & Yomb na",
+        "description": "Tontu ci ay laaj yu yomb. Duñu jëfandiko baat yu rëy."
       },
       "scanner": {
-        "title": "Document Scanner",
-        "description": "Just snap a picture of your ID and pay stubs with your phone camera. We handle the rest."
+        "title": "Nataalu Kayitu Karange",
+        "description": "Nataalal sa kayitu karange walla sa nijaayu pay. Sa kamera telepon rekk la laaj."
       },
       "secure": {
-        "title": "Secure & Private",
-        "description": "Your information is safe. We never sell your data and delete it after you apply."
+        "title": "Wóor na & Sutura na",
+        "description": "Sa xibaar yi mu ngi ci karange. Duñu jaay sa xibaar yi. Dinan ko faf fawu bu ñu pare."
       }
     },
     "disclaimer": {
-      "bold": "SNAPAL is not a government agency.",
-      "text": "We are a community-built tool that helps you submit an application to the Pennsylvania Department of Human Services (DHS). Only PA DHS can decide if you qualify."
+      "bold": "SNAPAL du nguur gi.",
+      "text": "Jumtukaay lañu ngir jappale la nga yonne sa dëkkalé bi ci nguur gi. Nguur gi rekk moo mën a ne waw walla deet ci sa sàkku-ndimbal bi."
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "Tago {step} ci {total}",
+      "aboutYou": "Ci yow",
+      "whereYouLive": "Fa nga dëkk",
+      "whoLivesWithYou": "Ñan ñoo dëkk ak yow?",
+      "incomeMoney": "Koppar yu duggaat",
+      "idPhoto": "Nataalu Kayitu Karange",
+      "finalDetails": "Xibaar yu mujj yi",
+      "aboutYouDesc": "Wax ñu sa tur ak nan lañu la mën a jote.",
+      "whereYouLiveDesc": "Wax ñu sa dëkkuwaay ci Pennsylvania.",
+      "whoLivesWithYouDesc": "Limal ñépp ñi dëkk ak yow te di lekk ak yow.",
+      "incomeMoneyDesc": "Wax ñu ci koppar yu yow walla ñi nga dëkkal di jot.",
+      "idPhotoDesc": "Nataalal sa kayitu karange. Loolu dina ñu jappale ñu liggéey bu gaaw.",
+      "finalDetailsDesc": "Ay laaj yu amul doole ngir jappale ñu matal sa dëkkalé bi."
+    },
+    "fields": {
+      "firstName": "Tur (Laaj na ko)",
+      "lastName": "Sant (Laaj na ko)",
+      "phone": "Nimero Telepon (Laaj na ko)",
+      "phoneTooltip": "Lii lañuy jëfandiko ngir yonne la ay xibaar ci sa sàkku-ndimbal bi.",
+      "phoneDesc": "Dinan la yonne mesaas bu ñu paree ci dëkkalé bi.",
+      "dob": "Besu Juddu (Laaj na ko)",
+      "ssn": "Nimero Sekirite Sosyal (Mën na ñakk)",
+      "sex": "Gox (Laaj na ko)",
+      "male": "Góor",
+      "female": "Jigéen",
+      "isCitizen": "Way-dëkk bi-Aamerig",
+      "isCitizenDesc": "Cokkal bu fekke way-dëkk bi-Aamerig nga",
+      "address": "Dëkkuwaay (Laaj na ko)",
+      "zipCode": "Kod Postaal (Laaj na ko)",
+      "noHome": "Amulo kër?",
+      "noHomeDesc": "Mën nga sàkku ndimbal bi ba tey. Jëfandikool dëkkuwaayu bérëbu ñu lay jappale walla bérëb bi ngay jotee sa lataar.",
+      "you": "Yow",
+      "person": "Nit #{n}",
+      "relationship": "Mboolo",
+      "pregnant": "Eemle",
+      "student": "Ndongo-daara",
+      "disabled": "Laago/Tawat",
+      "fosterCare": "Foster Care ci 18 at walla lu ko ëpp",
+      "maritalStatus": "Doxalinu sëy (Mën na ñakk)",
+      "select": "Tannal...",
+      "maritalOptions": {
+        "single": "Selibatéer",
+        "married": "Sëy na",
+        "separated": "Tase nañu",
+        "divorced": "Fase nañu",
+        "widowed": "Tubeyal na"
+      },
+      "addPerson": "Yokkal keneen ku dëkk ak yow",
+      "hasIncome": "Ndax am na ku dëkk ak yow ku jot koppar?",
+      "monthlyIncome": "Mbooloo koppar yi ngeen di jot ci weer bi (Lataas yu ñu ciy nattu)",
+      "yes": "Waw",
+      "no": "Deet",
+      "idPhotoLabel": "Nataalu Kayitu Karange (Laaj na ko)",
+      "tapCamera": "Cokk ngir ubil kamera bi",
+      "idDesc": "Permi walla kayitu karange",
+      "reading": "Mu ngi jàng...",
+      "successTap": "Bax na! Cokk ngir soppi.",
+      "verifyInfo": "Sélalël xibaar yi ñu jële ci nataal bi",
+      "voterReg": "Bindu ngir wote",
+      "voterRegDesc": "Cokkal bu fekke bëgg nga bindi walla soppi sa nattal-wote.",
+      "criminal": "Sartu say xibaar yu yoon",
+      "criminalDesc": "Cokkal bu fekke am na ci sa kër ku am yoon walla ku ñu sàkku ci wàllu sàcc kopparu ndimbal.",
+      "whyAsk": "Lu tax ñuy laaj lii?",
+      "whyAskDesc": "Nguur gi moo laaj laaj yi ngir doxal sa sàkku-ndimbal bi. Mën nga ko bàyyi rekk bu la neexee, waaye mën na tax sa sàkku-ndimbal bi yeex."
+    },
+    "buttons": {
+      "back": "Ginnaaw",
+      "next": "Kanalam",
+      "submitting": "Mu ngi yonne...",
+      "submit": "Yonne Sàkku-Ndimbal Bi"
+    },
+    "footer": {
+      "help": "Soxla nga ndimbal? Wóolal BenePhilly ci (844) 848-4376"
+    },
+    "toasts": {
+      "success": "Sàkku-ndimbal bi mat na!",
+      "error": "Njuumte: {error}",
+      "idVerified": "Kayit bi {name} wóor na ne kayitu karange la!",
+      "idFailed": "Mënul a sélal kayitu karange bi.",
+      "idError": "Am na njuumte bu am bi ñuy sélal kayit bi."
+    },
+    "errors": {
+      "firstName": "Tur bi laaj na ko",
+      "lastName": "Sant bi laaj na ko",
+      "phone": "Nimero telepon bu baax laaj na ko",
+      "email": "Imeyil bi baaxul",
+      "dob": "Besu juddu bi laaj na ko",
+      "sex": "Gox bi laaj na ko",
+      "zipCode": "Kod postaal bi fawu mu am 5 siffar",
+      "address": "Dëkkuwaay bi laaj na ko",
+      "idRequired": "Nataalu kayitu karange laaj na ko",
+      "idNumber": "Nimero kayitu karange laaj na ko",
+      "generic": "Laaj na ko"
+    }
+  },
+  "Success": {
+    "title": "Sàkku-Ndimbal Bi Mat Na!",
+    "notSubmitted": "Sa sàkku-ndimbal pare na, waaye yonneguñu ko. Fawu nga waccé ko te yonne ko ci nguur gi.",
+    "howToSubmit": "Nan ngay yonne sa sàkku-ndimbal bi",
+    "step1": "1. Waccé te Imprime",
+    "step1Desc": "Bala lépp, waccé sa sàkku-ndimbal bi ñu matal ci PDF.",
+    "downloadButton": "Waccé Sa Sàkku-Ndimbal",
+    "generating": "PDF bi mu ngi mat... Bu buto bi feeñul, jéemaal bindalaat xibaar yi.",
+    "step2": "2. Yonne ko ci Nguur gi",
+    "step2Desc": "Tannal genn ci anam yii ngir yonne sa sàkku-ndimbal ci Philadelphia County Assistance Office (CAO):",
+    "fax": "Ci Faks (Moo gën a gaaw)",
+    "faxDesc": "Yonneel sa sàkku-ndimbal bi nga imprime ci faks ci Philadelphia CAO Headquarters ci 215-560-3214.",
+    "mail": "Ci Lataar",
+    "mailDesc": "Yonneel sa dëkkalé bi nga imprime ci lataar ci bérëbu Philadelphia CAO bi la gën a jege.",
+    "person": "Yow ci sa bopp",
+    "personDesc": "Yobbu ko ci bérëbu Philadelphia CAO (uuju 24h/24).",
+    "backHome": "Dellu ci Njàlbéen bi"
+  },
+  "SMS": {
+    "ready": "SNAPAL: Waw! Sa dëkkalé pare na. Fawu nga waccé ko te yonne ko ci nguur gi. Yonneeluñu ko ci sa tur."
   }
 }

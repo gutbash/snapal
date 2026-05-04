@@ -1,27 +1,145 @@
 {
   "Home": {
-    "title": "Apply for SNAP in PA.",
-    "subtitle": "Fast, easy, and on your phone.",
-    "description": "Get help buying groceries. Takes about 10-15 minutes to apply. We'll guide you through it step-by-step.",
-    "startButton": "Start My Application",
-    "timeEstimate": "Takes 10-15 mins",
+    "title": "Aplike pou èd manje nan PA.",
+    "subtitle": "Rapid, fasil, epi sou telefòn ou.",
+    "description": "Jwenn èd pou achte manje. Sa pran 10 a 15 minit. N ap ede w nan chak etap.",
+    "startButton": "Kòmanse",
+    "timeEstimate": "Pran 10-15 minit",
     "cards": {
       "fast": {
-        "title": "Fast & Simple",
-        "description": "Answer a few questions in plain English. No confusing government jargon."
+        "title": "Rapid ak Senp",
+        "description": "Reponn kèk kesyon fasil. Nou pa sèvi ak mo ki difisil."
       },
       "scanner": {
-        "title": "Document Scanner",
-        "description": "Just snap a picture of your ID and pay stubs with your phone camera. We handle the rest."
+        "title": "Foto ID",
+        "description": "Pran yon foto kat idantite w oswa fèy peman w. Kamera telefòn ou se sèl sa w bezwen."
       },
       "secure": {
-        "title": "Secure & Private",
-        "description": "Your information is safe. We never sell your data and delete it after you apply."
+        "title": "Sekirize ak Prive",
+        "description": "Enfòmasyon w yo an sekirite. Nou pa vann done w yo. Nou efase yo lè w fini."
       }
     },
     "disclaimer": {
-      "bold": "SNAPAL is not a government agency.",
-      "text": "We are a community-built tool that helps you submit an application to the Pennsylvania Department of Human Services (DHS). Only PA DHS can decide if you qualify."
+      "bold": "SNAPAL se pa gouvènman an.",
+      "text": "Nou se yon zouti pou ede w voye fòm ou bay leta. Se sèlman leta ki ka di wi oswa non pou aplikasyon w lan."
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "Etap {step} nan {total}",
+      "aboutYou": "Sou ou menm",
+      "whereYouLive": "Kote w rete",
+      "whoLivesWithYou": "Kiyès ki rete avèk ou?",
+      "incomeMoney": "Revni ak Lajan",
+      "idPhoto": "Foto ID",
+      "finalDetails": "Dènye Detay yo",
+      "aboutYouDesc": "Di nou non w ak fason pou nou kontakte w.",
+      "whereYouLiveDesc": "Di nou adrès ou nan Pennsylvania.",
+      "whoLivesWithYouDesc": "Mete non tout moun ki rete epi ki manje ansanm avè w.",
+      "incomeMoneyDesc": "Di nou sou nenpòt lajan ou menm oswa moun k ap viv avè w jwenn.",
+      "idPhotoDesc": "Pran yon foto ID ou. Sa ap ede nou travay pi vit.",
+      "finalDetailsDesc": "Kesyon si ou vle pou ede fini fòm ou an."
+    },
+    "fields": {
+      "firstName": "Prenon (Obligatwa)",
+      "lastName": "Nom Fanmi (Obligatwa)",
+      "phone": "Nimewo Telefòn (Obligatwa)",
+      "phoneTooltip": "Nou sèvi ak sa pou voye dènye nouvèl sou aplikasyon w lan pa tèks.",
+      "phoneDesc": "N ap voye yon tèks ba ou apre w fin ranpli fòm sa a.",
+      "dob": "Dat Nesans (Obligatwa)",
+      "ssn": "Nimewo Sekirite Sosyal (Si ou vle)",
+      "sex": "Sèks (Obligatwa)",
+      "male": "Gason",
+      "female": "Fi",
+      "isCitizen": "Sitwayen Ameriken",
+      "isCitizenDesc": "Tcheke si w se yon Sitwayen Ameriken",
+      "address": "Adrès Ri (Obligatwa)",
+      "zipCode": "Kòd Postal (Obligatwa)",
+      "noHome": "Pa gen kay?",
+      "noHomeDesc": "Ou ka aplike kanmenm. Sèvi ak adrès yon refij oswa yon kote w resevwa kòrespondans.",
+      "you": "Ou menm",
+      "person": "Moun #{n}",
+      "relationship": "Relasyon",
+      "pregnant": "Ansent",
+      "student": "Etidyan a tan pleng",
+      "disabled": "Andikape/Malad",
+      "fosterCare": "Fwaye akèy a 18 an oswa plis",
+      "maritalStatus": "Eta Sivil (Si ou vle)",
+      "select": "Chwazi...",
+      "maritalOptions": {
+        "single": "Selibatè",
+        "married": "Marye",
+        "separated": "Separe",
+        "divorced": "Divòse",
+        "widowed": "Vèf/Vèv"
+      },
+      "addPerson": "Ajoute yon moun k ap viv avè w",
+      "hasIncome": "Èske gen moun k ap viv avè w ki jwenn lajan?",
+      "monthlyIncome": "Total lajan chak mwa (Anvan taks)",
+      "yes": "Wi",
+      "no": "Non",
+      "idPhotoLabel": "Foto ID (Obligatwa)",
+      "tapCamera": "Peze pou louvri kamera",
+      "idDesc": "Lisans kondi oswa kat ID",
+      "reading": "Ap li...",
+      "successTap": "Siksè! Peze pou chanje.",
+      "verifyInfo": "Tanpri verifye enfòmasyon yo pran yo",
+      "voterReg": "Enskripsyon Elektoral",
+      "voterRegDesc": "Tcheke si w vle enskri pou vote oswa mete enskripsyon w ajou.",
+      "criminal": "Deklarasyon Istwa Kriminèl",
+      "criminalDesc": "Tcheke si gen nenpòt moun nan kay la ki gen yon istwa fwòd byennèt oswa manda pou krim.",
+      "whyAsk": "Poukisa n ap mande sa?",
+      "whyAskDesc": "Leta mande kesyon sa yo pou trete aplikasyon w lan. Ou ka kite yo vid si w prefere, men sa ka rann aplikasyon w lan pran plis tan."
+    },
+    "buttons": {
+      "back": "Retounen",
+      "next": "Next",
+      "submitting": "Ap voye...",
+      "submit": "Voye Aplikasyon an"
+    },
+    "footer": {
+      "help": "Bezwen èd? Rele liy dirèk BenePhilly nan (844) 848-4376"
+    },
+    "toasts": {
+      "success": "Aplikasyon an fèt avèk siksè!",
+      "error": "Erè: {error}",
+      "idVerified": "Dokiman {name} verifye kòm yon ID ki valab!",
+      "idFailed": "Echèk pou verifye ID a.",
+      "idError": "Yon erè te rive pandan validation dokiman an."
+    },
+    "errors": {
+      "firstName": "Prenon obligatwa",
+      "lastName": "Non fanmi obligatwa",
+      "phone": "Nimewo telefòn valab obligatwa",
+      "email": "Imèl pa valab",
+      "dob": "Dat nesans obligatwa",
+      "sex": "Sèks obligatwa",
+      "zipCode": "Kòd postal dwe gen egzakteman 5 chif",
+      "address": "Adrès obligatwa",
+      "idRequired": "Chaje ID a obligatwa",
+      "idNumber": "Nimewo ID obligatwa",
+      "generic": "Obligatwa"
+    }
+  },
+  "Success": {
+    "title": "Aplikasyon an Fèt!",
+    "notSubmitted": "Aplikasyon w lan pare, men li poko voye. Ou dwe telechaje l epi voye l bay leta.",
+    "howToSubmit": "Kijan pou w voye aplikasyon w lan",
+    "step1": "1. Telechaje epi Enprime",
+    "step1Desc": "Premyèman, telechaje aplikasyon w lan ki fini an kòm yon PDF.",
+    "downloadButton": "Telechaje Aplikasyon Mwen",
+    "generating": "Ap jenere PDF... Si bouton an pa parèt, tanpri eseye ranpli fòm nan ankò.",
+    "step2": "2. Voye bay Leta",
+    "step2Desc": "Chwazi youn nan fason sa yo pou voye fòm ou an bay Biwo Asistans Konte Philadelphia (CAO):",
+    "fax": "Pa Faks (Pi rapid)",
+    "faxDesc": "Voye aplikasyon w lan ki enprime a pa faks bay Katye Jeneral Philadelphia CAO nan 215-560-3214.",
+    "mail": "Pa Lapòs",
+    "mailDesc": "Voye fòm ou an ki enprime a pa lapòs nan biwo Philadelphia CAO ki pi pre w la.",
+    "person": "An Pèsòn",
+    "personDesc": "Depoze l nan yon bwat depozisyon Philadelphia CAO (louvri 24/24).",
+    "backHome": "Tounen nan Akèy"
+  },
+  "SMS": {
+    "ready": "SNAPAL: Siksè! Fòm ou an pare. Ou DWE telechaje l epi voye l bay leta. Nou PA voye l pou ou."
   }
 }

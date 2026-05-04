@@ -1,27 +1,145 @@
 {
   "Home": {
-    "title": "Apply for SNAP in PA.",
-    "subtitle": "Fast, easy, and on your phone.",
-    "description": "Get help buying groceries. Takes about 10-15 minutes to apply. We'll guide you through it step-by-step.",
-    "startButton": "Start My Application",
-    "timeEstimate": "Takes 10-15 mins",
+    "title": "Ɓornu ngam ballal nyaamdu e PA.",
+    "subtitle": "Yaawi, weeɓi, kadi e dow telefon maa.",
+    "description": "Heɓ ballal ngam soodde nyaamdu. Ɗum ƴettata ko hojom 10 haa 15. Min mballat ma e kala danyal.",
+    "startButton": "Fuɗɗu",
+    "timeEstimate": "Ina ƴetta hojom 10-15",
     "cards": {
       "fast": {
-        "title": "Fast & Simple",
-        "description": "Answer a few questions in plain English. No confusing government jargon."
+        "title": "Yaawi & Weeɓi",
+        "description": "Jaabo naamne weeɓɗe seeɗa. Min kuutortaako kelme tiiɗɗe."
       },
       "scanner": {
-        "title": "Document Scanner",
-        "description": "Just snap a picture of your ID and pay stubs with your phone camera. We handle the rest."
+        "title": "Natal ID",
+        "description": "Heɓ natal karte maa walla jantiije njoɓdi maa. Kamera telefon maa ko kañum tan njiɗ-ɗaa."
       },
       "secure": {
-        "title": "Secure & Private",
-        "description": "Your information is safe. We never sell your data and delete it after you apply."
+        "title": "Hoolnaare & Sutura",
+        "description": "Kabaaruuji maa ina e kisal. Min njaayataako kabaaruuji maa. Min mboyat ɗum so a hantiima."
       }
     },
     "disclaimer": {
-      "bold": "SNAPAL is not a government agency.",
-      "text": "We are a community-built tool that helps you submit an application to the Pennsylvania Department of Human Services (DHS). Only PA DHS can decide if you qualify."
+      "bold": "SNAPAL wonaa laamu nguu.",
+      "text": "Min ngoni ko masiin balloowo ma neldu deftere maa e dowla hee. Ko dowla oo tan jogii hakke jaɓde walla fofde ɗaɓɓannde maa."
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "Danyal {step} e {total}",
+      "aboutYou": "Baɗte maa",
+      "whereYouLive": "Ɗo njoddi-ɗaa",
+      "whoLivesWithYou": "Hol ɓe njoddi-ɗon?",
+      "incomeMoney": "Ngalu & Kaalis",
+      "idPhoto": "Natal ID",
+      "finalDetails": "Kabaaruuji gadiɗi",
+      "aboutYouDesc": "Haalan min innde maa e no min njottorto-ma.",
+      "whereYouLiveDesc": "Haalan min ñiiɓirde maa e Pennsylvania.",
+      "whoLivesWithYouDesc": "Doggol kala mo njoddi-ɗon kadi nyaamdata-ɗon.",
+      "incomeMoneyDesc": "Haalan min baɗte kaalis mo nganndu-ɗaa walla ɓe njoddi-ɗon ina heɓa.",
+      "idPhotoDesc": "Heɓ natal karte maa. Ɗum ina balla min ngam gollorde yaawre.",
+      "finalDetailsDesc": "Naamne cuɓaaɗe ngam wallude hantude deftere maa."
+    },
+    "fields": {
+      "firstName": "Innde (Ina waajibi)",
+      "lastName": "Yettoode (Ina waajibi)",
+      "phone": "Limre Telefon (Ina waajibi)",
+      "phoneTooltip": "Min kuutortoo ɗum ko ngam neldude ma kabaaruuji e dow ɗaɓɓannde maa.",
+      "phoneDesc": "Min neldit-te mesaas so a hantiima deftere nde.",
+      "dob": "Ñalnde Jibinannde (Ina waajibi)",
+      "ssn": "Limre Sekirite Sosyal (Hene waawi ñakkude)",
+      "sex": "Gorko/Debbo (Ina waajibi)",
+      "male": "Gorko",
+      "female": "Debbo",
+      "isCitizen": "Ɓii-leydi Amerik",
+      "isCitizenDesc": "Maanto so a ɓii-leydi Amerik",
+      "address": "Ñiiɓirde (Ina waajibi)",
+      "zipCode": "Kod Postaal (Ina waajibi)",
+      "noHome": "A alaa suudu?",
+      "noHomeDesc": "A hene waawi ɗaɓɓude. Kuutora ñiiɓirde galle ballal walla nokku mo keɓataa ɓatakeeji maa.",
+      "you": "An",
+      "person": "Neɗɗo #{n}",
+      "relationship": "Jokkondiral",
+      "pregnant": "Ina jogii reedu",
+      "student": "Janngoowo",
+      "disabled": "Ina jogii ñawu/tunaare",
+      "fosterCare": "Foster Care e duuɓi 18 walla ko ɓuri ɗum",
+      "maritalStatus": "Gonka dewgal (Hene waawi ñakkude)",
+      "select": "Suɓo...",
+      "maritalOptions": {
+        "single": "Celibatéer",
+        "married": "Ina resi/rese",
+        "separated": "Ina seerndi",
+        "divorced": "Ina firi dewgal",
+        "widowed": "Ina jammaa"
+      },
+      "addPerson": "Ɓeydu neɗɗo mo njoddi-ɗon",
+      "hasIncome": "Mbele ina woodi mo njoddi-ɗon keɓoowo kaalis?",
+      "monthlyIncome": "Kala kaalis lebbi (Lande tagooji nattude)",
+      "yes": "Eey",
+      "no": "O'o",
+      "idPhotoLabel": "Natal ID (Ina waajibi)",
+      "tapCamera": "Meemu ngam ubdude kamera",
+      "idDesc": "Permi walla karte ID",
+      "reading": "Ina janga...",
+      "successTap": "Ina hanti! Meemu ngam waylude.",
+      "verifyInfo": "Tiiɗno nattal kabaaruuji ɗi keɓ-ɗen ɗii",
+      "voterReg": "Winnditande woote",
+      "voterRegDesc": "Maanto so a njiɗi winnditaade ngam wootude walla waylude winnditande maa.",
+      "criminal": "Kabaaruuji jowitiiɗi e sariya",
+      "criminalDesc": "Maanto so neɗɗo e galle hee ina jogii kabaaruuji e sàccugol kaalis ballal walla ina ɗaɓɓee e sariya.",
+      "whyAsk": "Ko mbadi njaagor-ɗen lii?",
+      "whyAskDesc": "Dowla oo ina ɗaɓɓi naamne ɗee ngam dogginde ɗaɓɓannde maa. A hene waawi accude ɗum, kono ɗum ina waawi yaawnude ɗaɓɓannde maa."
+    },
+    "buttons": {
+      "back": "Caggal",
+      "next": "Yeeso",
+      "submitting": "Ina nelda...",
+      "submit": "Neldu ɗaɓɓannde ndee"
+    },
+    "footer": {
+      "help": "A njiɗi ballal? Noddu BenePhilly e (844) 848-4376"
+    },
+    "toasts": {
+      "success": "Ɗaɓɓannde ndee hantiima no moƴƴi!",
+      "error": "Juumre: {error}",
+      "idVerified": "Deftere ndee {name} sellaama wonde karte ID!",
+      "idFailed": "Karte ID ndee sellataa.",
+      "idError": "Juumre woodii e sahaa nde deftere ndee sellata."
+    },
+    "errors": {
+      "firstName": "Innde ndee ina waajibi",
+      "lastName": "Yettoode ndee ina waajibi",
+      "phone": "Limre telefon sellunde ina waajibi",
+      "email": "Imeyil oo sellataa",
+      "dob": "Ñalnde jibinannde ina waajibi",
+      "sex": "Gorko/Debbo ina waajibi",
+      "zipCode": "Kod postaal oo fawu waɗa siffar 5",
+      "address": "Ñiiɓirde ndee ina waajibi",
+      "idRequired": "Neldude karte ID ina waajibi",
+      "idNumber": "Limre karte ID ina waajibi",
+      "generic": "Ina waajibi"
+    }
+  },
+  "Success": {
+    "title": "Ɗaɓɓannde ndee hantiima!",
+    "notSubmitted": "Ɗaɓɓannde maa ina hanti, kono neldaka tawo. Fawu njippinaa ɗum kadi neldaa ɗum e dowla hee.",
+    "howToSubmit": "No neldira-ɗaa ɗaɓɓannde maa",
+    "step1": "1. Jippin kadi Winndu",
+    "step1Desc": "Tawa a fuɗɗaaki, jippin ɗaɓɓannde maa nde hanti-ɗaa ndee e nattal PDF.",
+    "downloadButton": "Jippin ɗaɓɓannde am",
+    "generating": "Ina waɗa PDF... So buto oo feeñaki, tiiɗno fuɗɗo mbindu deftere ndee kadi.",
+    "step2": "2. Neldu e Dowla hee",
+    "step2Desc": "Suɓo gooto e laabi ɗii ngam neldude deftere maa e Philadelphia County Assistance Office (CAO):",
+    "fax": "E Faks (Ko kanyum ɓuri yaawde)",
+    "faxDesc": "Neldu ɗaɓɓannde maa nde mbindu-ɗaa ndee e faks e Philadelphia CAO Headquarters e 215-560-3214.",
+    "mail": "E Ɓatake",
+    "mailDesc": "Neldu deftere maa nde mbindu-ɗaa ndee e ɓatake e biro Philadelphia CAO ɓurɗo ma ɓadaade.",
+    "person": "An e koye maa",
+    "personDesc": "Nabbinal ɗum e kase Philadelphia CAO (ina ubti hojom 24/24).",
+    "backHome": "Rutto e Fuɗɗoode"
+  },
+  "SMS": {
+    "ready": "SNAPAL: Ina hanti! Deftere maa ina hanti. Fawu njippinaa ɗum kadi neldaa ɗum e dowla hee. Min neldan-a-ma-ɗum."
   }
 }

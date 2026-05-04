@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -16,69 +16,73 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
-
-const applySchema = z.object({
-  // Step 1: Basics
-  firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required"),
-  phone: z.string().min(10, "Valid phone number required"),
-  email: z.string().email("Invalid email").or(z.literal("")).optional(),
-  language: z.string().optional(),
-  dob: z.string().min(1, "Date of birth is required"),
-  ssn: z.string().optional(),
-  isCitizen: z.boolean(),
-  sex: z.string().min(1, "Sex is required"),
-  
-  // Step 2: Location
-  zipCode: z.string().length(5, "ZIP code must be exactly 5 digits"),
-  address: z.string().min(1, "Address is required"),
-  
-  // Step 3: Household
-  householdMembers: z.array(z.object({
-    firstName: z.string().min(1, "Required"),
-    lastName: z.string().min(1, "Required"),
-    relationship: z.string().min(1, "Required"),
-    dob: z.string().min(1, "Required"),
-    ssn: z.string().optional(),
-    isCitizen: z.boolean(),
-    sex: z.string().min(1, "Required"),
-    pregnant: z.boolean().optional(),
-    student: z.boolean().optional(),
-    maritalStatus: z.string().optional(),
-    isDisabled: z.boolean().optional(),
-    wasInFosterCare: z.boolean().optional(),
-  })).min(1),
-  
-  // Step 4: Income & Expenses
-  hasIncome: z.boolean(),
-  monthlyIncome: z.string().optional(),
-  employerName: z.string().optional(),
-  rentMortgage: z.string().optional(),
-  utilities: z.string().optional(),
-  bankBalance: z.string().optional(),
-
-  // Step 6 (new): Additional Questions
-  voterRegistration: z.boolean().optional(),
-  hasCriminalRecord: z.boolean().optional(),
-  
-  // Step 5: Documents - Mandatory
-  document: z.any().refine((val) => val && val.length > 0, "ID upload is required"),
-  documentFirstName: z.string().min(1, "First name from ID is required"),
-  documentLastName: z.string().min(1, "Last name from ID is required"),
-  documentDob: z.string().min(1, "Date of birth from ID is required"),
-  documentIdNumber: z.string().min(1, "ID number is required"),
-});
-
-type ApplyFormValues = z.infer<typeof applySchema>;
+import { useTranslations, useLocale } from "next-intl";
 
 export default function ApplyWizard() {
+  const t = useTranslations('Apply');
+  const locale = useLocale();
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState(1);
   const totalSteps = 6;
 
+  const applySchema = useMemo(() => z.object({
+    // Step 1: Basics
+    firstName: z.string().min(1, t('errors.firstName')),
+    lastName: z.string().min(1, t('errors.lastName')),
+    phone: z.string().min(10, t('errors.phone')),
+    email: z.string().email(t('errors.email')).or(z.literal("")).optional(),
+    language: z.string().optional(),
+    dob: z.string().min(1, t('errors.dob')),
+    ssn: z.string().optional(),
+    isCitizen: z.boolean(),
+    sex: z.string().min(1, t('errors.sex')),
+    
+    // Step 2: Location
+    zipCode: z.string().length(5, t('errors.zipCode')),
+    address: z.string().min(1, t('errors.address')),
+    
+    // Step 3: Household
+    householdMembers: z.array(z.object({
+      firstName: z.string().min(1, t('errors.generic')),
+      lastName: z.string().min(1, t('errors.generic')),
+      relationship: z.string().min(1, t('errors.generic')),
+      dob: z.string().min(1, t('errors.generic')),
+      ssn: z.string().optional(),
+      isCitizen: z.boolean(),
+      sex: z.string().min(1, t('errors.generic')),
+      pregnant: z.boolean().optional(),
+      student: z.boolean().optional(),
+      maritalStatus: z.string().optional(),
+      isDisabled: z.boolean().optional(),
+      wasInFosterCare: z.boolean().optional(),
+    })).min(1),
+    
+    // Step 4: Income & Expenses
+    hasIncome: z.boolean(),
+    monthlyIncome: z.string().optional(),
+    employerName: z.string().optional(),
+    rentMortgage: z.string().optional(),
+    utilities: z.string().optional(),
+    bankBalance: z.string().optional(),
+
+    // Step 6 (new): Additional Questions
+    voterRegistration: z.boolean().optional(),
+    hasCriminalRecord: z.boolean().optional(),
+    
+    // Step 5: Documents - Mandatory
+    document: z.any().refine((val) => val && val.length > 0, t('errors.idRequired')),
+    documentFirstName: z.string().min(1, t('errors.firstName')),
+    documentLastName: z.string().min(1, t('errors.lastName')),
+    documentDob: z.string().min(1, t('errors.dob')),
+    documentIdNumber: z.string().min(1, t('errors.idNumber')),
+  }), [t]);
+
+  type ApplyFormValues = z.infer<typeof applySchema>;
+
   useEffect(() => {
     setMounted(true);
   }, []);
+
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
@@ -91,7 +95,7 @@ export default function ApplyWizard() {
       lastName: "",
       phone: "",
       email: "",
-      language: "",
+      language: locale,
       dob: "",
       ssn: "",
       isCitizen: true,
@@ -170,7 +174,7 @@ export default function ApplyWizard() {
         const result = await validateIDDocument(formData);
         
         if (result.success && result.isValidId) {
-          toast.success(`Document ${selectedFile.name} verified as valid ID!`);
+          toast.success(t('toasts.idVerified', { name: selectedFile.name }));
           if (result.extractedData) {
             if (result.extractedData.firstName) form.setValue("documentFirstName", result.extractedData.firstName);
             if (result.extractedData.lastName) form.setValue("documentLastName", result.extractedData.lastName);
@@ -178,7 +182,7 @@ export default function ApplyWizard() {
             if (result.extractedData.idNumber) form.setValue("documentIdNumber", result.extractedData.idNumber);
           }
         } else {
-          toast.error(result.error || "Failed to verify ID.");
+          toast.error(t('toasts.idFailed'));
           setFileName(null);
           form.setValue("document", undefined as any);
           form.setValue("documentFirstName", "");
@@ -187,7 +191,7 @@ export default function ApplyWizard() {
           form.setValue("documentIdNumber", "");
         }
       } catch (err) {
-        toast.error("An error occurred while validating the document.");
+        toast.error(t('toasts.idError'));
         setFileName(null);
         form.setValue("document", undefined as any);
         form.setValue("documentFirstName", "");
@@ -214,7 +218,7 @@ export default function ApplyWizard() {
     setIsSubmitting(false);
 
     if (result.success) {
-      toast.success("Application generated successfully!");
+      toast.success(t('toasts.success'));
       if (result.pdfBase64) {
         try {
           sessionStorage.setItem("snapal_pdf", result.pdfBase64);
@@ -224,7 +228,7 @@ export default function ApplyWizard() {
       }
       router.push(`/apply/success?eligible=${result.isLikelyEligible}&limit=${result.limit}`);
     } else {
-      toast.error(`Error: ${result.error}`);
+      toast.error(t('toasts.error', { error: result.error || 'Unknown error' }));
     }
   };
 
@@ -251,25 +255,26 @@ export default function ApplyWizard() {
         <CardHeader className="space-y-4">
           <div className="flex justify-between items-start">
             <CardTitle className="text-3xl font-bold tracking-tight text-primary">
-              {step === 1 && "About You"}
-              {step === 2 && "Where you live"}
-              {step === 3 && "Who lives with you?"}
-              {step === 4 && "Income & Money"}
-              {step === 5 && "ID Photo"}
-              {step === 6 && "Final Details"}
-              </CardTitle>
-              <div className="text-sm font-medium text-slate-400 bg-slate-50 px-3 py-1 rounded-full border">
-              Step {step} of {totalSteps}
-              </div>
-              </div>
-              <CardDescription className="text-lg text-slate-600 leading-relaxed">
-              {step === 1 && "Tell us your name and how to reach you."}
-              {step === 2 && "Tell us your address in Pennsylvania."}
-              {step === 3 && "List everyone who lives and eats food with you."}
-              {step === 4 && "Tell us about any money you or your housemates get."}
-              {step === 5 && "Take a photo of your ID. This helps us work faster."}
-              {step === 6 && "Optional questions to help finish your form."}
-              </CardDescription>        </CardHeader>
+              {step === 1 && t('steps.aboutYou')}
+              {step === 2 && t('steps.whereYouLive')}
+              {step === 3 && t('steps.whoLivesWithYou')}
+              {step === 4 && t('steps.incomeMoney')}
+              {step === 5 && t('steps.idPhoto')}
+              {step === 6 && t('steps.finalDetails')}
+            </CardTitle>
+            <div className="text-sm font-medium text-slate-400 bg-slate-50 px-3 py-1 rounded-full border">
+              {t('steps.step', { step, total: totalSteps })}
+            </div>
+          </div>
+          <CardDescription className="text-lg text-slate-600 leading-relaxed">
+            {step === 1 && t('steps.aboutYouDesc')}
+            {step === 2 && t('steps.whereYouLiveDesc')}
+            {step === 3 && t('steps.whoLivesWithYouDesc')}
+            {step === 4 && t('steps.incomeMoneyDesc')}
+            {step === 5 && t('steps.idPhotoDesc')}
+            {step === 6 && t('steps.finalDetailsDesc')}
+          </CardDescription>
+        </CardHeader>
         
         <Form {...form}>
           <form onSubmit={(e) => { e.preventDefault(); }}>
@@ -282,7 +287,7 @@ export default function ApplyWizard() {
                       name="firstName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-slate-700 font-semibold">First Name (Required)</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">{t('fields.firstName')}</FormLabel>
                           <FormControl>
                             <Input 
                               placeholder="e.g. Maria" 
@@ -300,7 +305,7 @@ export default function ApplyWizard() {
                       name="lastName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-slate-700 font-semibold">Last Name (Required)</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">{t('fields.lastName')}</FormLabel>
                           <FormControl>
                             <Input 
                               placeholder="e.g. Garcia" 
@@ -320,13 +325,13 @@ export default function ApplyWizard() {
                     render={({ field }) => (
                       <FormItem>
                         <div className="flex items-center gap-2">
-                          <FormLabel className="text-slate-700 font-semibold">Phone Number (Required)</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">{t('fields.phone')}</FormLabel>
                           <Tooltip>
                             <TooltipTrigger type="button" aria-label="More information about phone number">
                               <HelpCircle className="w-4 h-4 text-slate-400" />
                             </TooltipTrigger>
                             <TooltipContent className="max-w-[250px] bg-slate-900 text-white p-3">
-                              We use this to text you updates about your application.
+                              {t('fields.phoneTooltip')}
                             </TooltipContent>
                           </Tooltip>
                         </div>
@@ -341,7 +346,7 @@ export default function ApplyWizard() {
                           />
                         </FormControl>
                         <FormDescription className="text-slate-500">
-                          We will text you after you finish this form.
+                          {t('fields.phoneDesc')}
                         </FormDescription>
                         <FormMessage />
                       </FormItem>
@@ -353,7 +358,7 @@ export default function ApplyWizard() {
                       name="dob"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-slate-700 font-semibold">Date of Birth (Required)</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">{t('fields.dob')}</FormLabel>
                           <FormControl>
                             <Input type="date" className="h-12 border-slate-300 focus:ring-primary" {...field} />
                           </FormControl>
@@ -366,7 +371,7 @@ export default function ApplyWizard() {
                       name="ssn"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-slate-700 font-semibold">Social Security Number (Optional)</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">{t('fields.ssn')}</FormLabel>
                           <FormControl>
                             <Input type="password" placeholder="XXX-XX-XXXX" className="h-12 border-slate-300 focus:ring-primary" {...field} />
                           </FormControl>
@@ -379,11 +384,11 @@ export default function ApplyWizard() {
                       name="sex"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-slate-700 font-semibold">Sex (Required)</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">{t('fields.sex')}</FormLabel>
                           <FormControl>
                             <div className="flex gap-4 h-12 items-center">
-                              <label className="flex items-center gap-2"><input type="radio" {...field} value="M" checked={field.value === "M"} className="w-4 h-4 text-primary focus:ring-primary border-slate-300" /> Male</label>
-                              <label className="flex items-center gap-2"><input type="radio" {...field} value="F" checked={field.value === "F"} className="w-4 h-4 text-primary focus:ring-primary border-slate-300" /> Female</label>
+                              <label className="flex items-center gap-2"><input type="radio" {...field} value="M" checked={field.value === "M"} className="w-4 h-4 text-primary focus:ring-primary border-slate-300" /> {t('fields.male')}</label>
+                              <label className="flex items-center gap-2"><input type="radio" {...field} value="F" checked={field.value === "F"} className="w-4 h-4 text-primary focus:ring-primary border-slate-300" /> {t('fields.female')}</label>
                             </div>
                           </FormControl>
                           <FormMessage />
@@ -399,8 +404,8 @@ export default function ApplyWizard() {
                             <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-5 h-5 text-primary rounded border-slate-300 focus:ring-primary" />
                           </FormControl>
                           <div className="space-y-1 leading-none">
-                            <FormLabel className="text-slate-700 font-semibold">US Citizen</FormLabel>
-                            <FormDescription>Check if you are a US Citizen</FormDescription>
+                            <FormLabel className="text-slate-700 font-semibold">{t('fields.isCitizen')}</FormLabel>
+                            <FormDescription>{t('fields.isCitizenDesc')}</FormDescription>
                           </div>
                         </FormItem>
                       )}
@@ -416,7 +421,7 @@ export default function ApplyWizard() {
                     name="address"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-slate-700 font-semibold">Street Address (Required)</FormLabel>
+                        <FormLabel className="text-slate-700 font-semibold">{t('fields.address')}</FormLabel>
                         <FormControl>
                           <Input 
                             placeholder="1234 N Broad St, Apt 2" 
@@ -434,7 +439,7 @@ export default function ApplyWizard() {
                     name="zipCode"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-slate-700 font-semibold">Zip Code (Required)</FormLabel>
+                        <FormLabel className="text-slate-700 font-semibold">{t('fields.zipCode')}</FormLabel>
                         <FormControl>
                           <Input 
                             placeholder="19122" 
@@ -452,7 +457,7 @@ export default function ApplyWizard() {
                   <div className="p-4 bg-amber-50 rounded-lg border border-amber-200 flex gap-3" role="alert">
                     <Info className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
                     <p className="text-sm text-amber-800">
-                      <strong>No home?</strong> You can still apply. Use the address of a shelter or a place where you get mail.
+                      <strong>{t('fields.noHome')}</strong> {t('fields.noHomeDesc')}
                     </p>
                   </div>
                 </div>
@@ -464,7 +469,7 @@ export default function ApplyWizard() {
                     <div key={field.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-4 relative">
                       <div className="flex justify-between items-center">
                         <h4 className="font-bold text-slate-800">
-                          {index === 0 ? "You" : `Person #${index + 1}`}
+                          {index === 0 ? t('fields.you') : t('fields.person', { n: index + 1 })}
                         </h4>
                         {index > 0 && (
                           <Button 
@@ -472,7 +477,7 @@ export default function ApplyWizard() {
                             size="sm" 
                             className="text-destructive hover:bg-destructive/10"
                             onClick={() => remove(index)}
-                            aria-label={`Remove person ${index + 1}`}
+                            aria-label={t('fields.person', { n: index + 1 })}
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -484,7 +489,7 @@ export default function ApplyWizard() {
                           name={`householdMembers.${index}.firstName`}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">First Name (Required)</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.firstName')}</FormLabel>
                               <FormControl>
                                 <Input placeholder="First Name" className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
@@ -497,7 +502,7 @@ export default function ApplyWizard() {
                           name={`householdMembers.${index}.lastName`}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Last Name (Required)</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.lastName')}</FormLabel>
                               <FormControl>
                                 <Input placeholder="Last Name" className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
@@ -510,7 +515,7 @@ export default function ApplyWizard() {
                           name={`householdMembers.${index}.dob`}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Date of Birth (Required)</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.dob')}</FormLabel>
                               <FormControl>
                                 <Input type="date" className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
@@ -523,7 +528,7 @@ export default function ApplyWizard() {
                           name={`householdMembers.${index}.ssn`}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">SSN (Optional)</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.ssn')}</FormLabel>
                               <FormControl>
                                 <Input type="password" placeholder="XXX-XX-XXXX" className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
@@ -536,7 +541,7 @@ export default function ApplyWizard() {
                           name={`householdMembers.${index}.sex`}
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Sex</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.sex')}</FormLabel>
                               <FormControl>
                                 <div className="flex gap-4">
                                   <label className="flex items-center gap-1 text-sm"><input type="radio" {...field} value="M" checked={field.value === "M"} /> M</label>
@@ -555,7 +560,7 @@ export default function ApplyWizard() {
                               <FormControl>
                                 <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
                               </FormControl>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">US Citizen</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.isCitizen')}</FormLabel>
                             </FormItem>
                           )}
                         />
@@ -567,7 +572,7 @@ export default function ApplyWizard() {
                               <FormControl>
                                 <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
                               </FormControl>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Pregnant</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.pregnant')}</FormLabel>
                             </FormItem>
                           )}
                         />
@@ -579,7 +584,7 @@ export default function ApplyWizard() {
                               <FormControl>
                                 <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
                               </FormControl>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Full-time Student</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.student')}</FormLabel>
                             </FormItem>
                           )}
                         />
@@ -591,7 +596,7 @@ export default function ApplyWizard() {
                               <FormControl>
                                 <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
                               </FormControl>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Disabled/Ill</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.disabled')}</FormLabel>
                             </FormItem>
                           )}
                         />
@@ -603,7 +608,7 @@ export default function ApplyWizard() {
                               <FormControl>
                                 <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-4 h-4 text-primary rounded" />
                               </FormControl>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Foster Care at 18+</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.fosterCare')}</FormLabel>
                             </FormItem>
                           )}
                         />
@@ -612,15 +617,15 @@ export default function ApplyWizard() {
                           name={`householdMembers.${index}.maritalStatus`}
                           render={({ field }) => (
                             <FormItem className="col-span-1 sm:col-span-2">
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Marital Status (Optional)</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.maritalStatus')}</FormLabel>
                               <FormControl>
                                 <select className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" {...field}>
-                                  <option value="">Select...</option>
-                                  <option value="Single">Single</option>
-                                  <option value="Married">Married</option>
-                                  <option value="Separated">Separated</option>
-                                  <option value="Divorced">Divorced</option>
-                                  <option value="Widowed">Widowed</option>
+                                  <option value="">{t('fields.select')}</option>
+                                  <option value="Single">{t('fields.maritalOptions.single')}</option>
+                                  <option value="Married">{t('fields.maritalOptions.married')}</option>
+                                  <option value="Separated">{t('fields.maritalOptions.separated')}</option>
+                                  <option value="Divorced">{t('fields.maritalOptions.divorced')}</option>
+                                  <option value="Widowed">{t('fields.maritalOptions.widowed')}</option>
                                 </select>
                               </FormControl>
                               <FormMessage />
@@ -637,7 +642,7 @@ export default function ApplyWizard() {
                     className="w-full h-12 border-dashed border-2 hover:bg-slate-50 text-primary font-bold border-primary/20"
                     onClick={() => append({ firstName: "", lastName: "", relationship: "Other", dob: "", ssn: "", isCitizen: true, sex: "", pregnant: false, student: false, maritalStatus: "", isDisabled: false, wasInFosterCare: false })}
                   >
-                    <Plus className="w-4 h-4 mr-2" aria-hidden="true" /> Add someone who lives with you
+                    <Plus className="w-4 h-4 mr-2" aria-hidden="true" /> {t('fields.addPerson')}
                   </Button>
                 </div>
               )}
@@ -651,7 +656,7 @@ export default function ApplyWizard() {
                       <FormItem className="space-y-4">
                         <div className="space-y-1">
                           <FormLabel className="text-xl font-bold text-slate-800">
-                            Does anyone you live with get money?
+                            {t('fields.hasIncome')}
                           </FormLabel>
                         </div>
                         <FormControl>
@@ -673,7 +678,7 @@ export default function ApplyWizard() {
                                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
                                 `}
                               >
-                                <span className="font-bold text-lg">Yes</span>
+                                <span className="font-bold text-lg">{t('fields.yes')}</span>
                               </FormLabel>
                             </FormItem>
                             <FormItem>
@@ -689,7 +694,7 @@ export default function ApplyWizard() {
                                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}
                                 `}
                               >
-                                <span className="font-bold text-lg">No</span>
+                                <span className="font-bold text-lg">{t('fields.no')}</span>
                               </FormLabel>
                             </FormItem>
                           </RadioGroup>
@@ -704,7 +709,7 @@ export default function ApplyWizard() {
                       name="monthlyIncome"
                       render={({ field }) => (
                         <FormItem className="animate-in fade-in slide-in-from-top-4 duration-300">
-                          <FormLabel className="text-slate-700 font-semibold">Total monthly money (Before taxes)</FormLabel>
+                          <FormLabel className="text-slate-700 font-semibold">{t('fields.monthlyIncome')}</FormLabel>
                           <div className="relative">
                             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold" aria-hidden="true">$</span>
                             <FormControl>
@@ -732,7 +737,7 @@ export default function ApplyWizard() {
                     name="document"
                     render={({ field: { value, onChange, ...field } }) => (
                       <FormItem>
-                        <FormLabel className="text-slate-700 font-semibold">Photo of ID (Required)</FormLabel>
+                        <FormLabel className="text-slate-700 font-semibold">{t('fields.idPhotoLabel')}</FormLabel>
                         <FormControl>
                           <div className="grid w-full items-center gap-1.5">
                             <label 
@@ -748,7 +753,7 @@ export default function ApplyWizard() {
                                     <p className="mb-1 text-base text-slate-800 font-bold truncate max-w-[250px]">
                                       {fileName}
                                     </p>
-                                    <p className="text-sm text-slate-400">Success! Tap to change.</p>
+                                    <p className="text-sm text-slate-400">{t('fields.successTap')}</p>
                                   </>
                                 ) : (
                                   <>
@@ -756,9 +761,9 @@ export default function ApplyWizard() {
                                       <Camera className="w-8 h-8 text-primary" aria-hidden="true" />
                                     </div>
                                     <p className="mb-1 text-lg text-slate-700 font-bold">
-                                      {isUploading ? "Reading..." : "Tap to open camera"}
+                                      {isUploading ? t('fields.reading') : t('fields.tapCamera')}
                                     </p>
-                                    <p className="text-sm text-slate-400">Drivers license or ID card</p>
+                                    <p className="text-sm text-slate-400">{t('fields.idDesc')}</p>
                                   </>
                                 )}
                               </div>
@@ -786,7 +791,7 @@ export default function ApplyWizard() {
                     <div className="bg-primary/5 p-4 rounded-xl border border-primary/20 space-y-4 animate-in fade-in slide-in-from-top-4 duration-300">
                       <div className="flex items-center gap-2 mb-2">
                         <Info className="w-5 h-5 text-primary" />
-                        <h4 className="font-semibold text-primary">Please verify extracted information</h4>
+                        <h4 className="font-semibold text-primary">{t('fields.verifyInfo')}</h4>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <FormField
@@ -794,7 +799,7 @@ export default function ApplyWizard() {
                           name="documentFirstName"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">First Name</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.firstName')}</FormLabel>
                               <FormControl>
                                 <Input className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
@@ -807,7 +812,7 @@ export default function ApplyWizard() {
                           name="documentLastName"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Last Name</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.lastName')}</FormLabel>
                               <FormControl>
                                 <Input className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
@@ -820,7 +825,7 @@ export default function ApplyWizard() {
                           name="documentDob"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">Date of Birth</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.dob')}</FormLabel>
                               <FormControl>
                                 <Input type="date" className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
@@ -833,7 +838,7 @@ export default function ApplyWizard() {
                           name="documentIdNumber"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">ID Number</FormLabel>
+                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.idNumber')}</FormLabel>
                               <FormControl>
                                 <Input className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
@@ -858,8 +863,8 @@ export default function ApplyWizard() {
                           <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-5 h-5 mt-1 text-primary rounded border-slate-300 focus:ring-primary" />
                         </FormControl>
                         <div className="space-y-1 leading-none">
-                          <FormLabel className="text-slate-700 font-semibold">Voter Registration</FormLabel>
-                          <FormDescription>Check if you want to register to vote or update your registration.</FormDescription>
+                          <FormLabel className="text-slate-700 font-semibold">{t('fields.voterReg')}</FormLabel>
+                          <FormDescription>{t('fields.voterRegDesc')}</FormDescription>
                         </div>
                       </FormItem>
                     )}
@@ -874,8 +879,8 @@ export default function ApplyWizard() {
                           <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="w-5 h-5 mt-1 text-primary rounded border-slate-300 focus:ring-primary" />
                         </FormControl>
                         <div className="space-y-1 leading-none">
-                          <FormLabel className="text-slate-700 font-semibold">Criminal History Statement</FormLabel>
-                          <FormDescription>Check if anyone in your household has a history of welfare fraud or felony warrants.</FormDescription>
+                          <FormLabel className="text-slate-700 font-semibold">{t('fields.criminal')}</FormLabel>
+                          <FormDescription>{t('fields.criminalDesc')}</FormDescription>
                         </div>
                       </FormItem>
                     )}
@@ -885,9 +890,9 @@ export default function ApplyWizard() {
                     <div className="flex gap-2">
                       <HelpCircle className="w-5 h-5 text-amber-600" />
                       <div>
-                        <p className="text-sm font-bold text-amber-800">Why are we asking this?</p>
+                        <p className="text-sm font-bold text-amber-800">{t('fields.whyAsk')}</p>
                         <p className="text-xs text-amber-700 mt-1">
-                          The state requires these questions to process your application. You can leave them blank if you prefer, but it might slow down your application.
+                          {t('fields.whyAskDesc')}
                         </p>
                       </div>
                     </div>
@@ -907,7 +912,7 @@ export default function ApplyWizard() {
                     onClick={() => setStep(step - 1)}
                     disabled={isSubmitting}
                   >
-                    Back
+                    {t('buttons.back')}
                   </Button>
                 )}
               </div>
@@ -919,7 +924,7 @@ export default function ApplyWizard() {
                 disabled={isUploading || isSubmitting}
                 aria-live="polite"
               >
-                {isSubmitting ? "Submitting..." : (step === totalSteps ? "Submit Application" : "Next")}
+                {isSubmitting ? t('buttons.submitting') : (step === totalSteps ? t('buttons.submit') : t('buttons.next'))}
               </Button>
             </CardFooter>
           </form>
@@ -927,7 +932,7 @@ export default function ApplyWizard() {
       </Card>
 
       <p className="text-center text-xs text-slate-400 px-4">
-        Need help? Call the BenePhilly hotline at <strong>(844) 848-4376</strong>
+        {t('footer.help')}
       </p>
     </div>
   );

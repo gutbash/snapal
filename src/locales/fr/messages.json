@@ -1,27 +1,145 @@
 {
   "Home": {
-    "title": "Apply for SNAP in PA.",
-    "subtitle": "Fast, easy, and on your phone.",
-    "description": "Get help buying groceries. Takes about 10-15 minutes to apply. We'll guide you through it step-by-step.",
-    "startButton": "Start My Application",
-    "timeEstimate": "Takes 10-15 mins",
+    "title": "Demandez une aide alimentaire en PA.",
+    "subtitle": "Rapide, facile et sur votre téléphone.",
+    "description": "Obtenez de l'aide pour acheter de la nourriture. Cela prend 10 à 15 minutes. Nous vous aiderons à chaque étape.",
+    "startButton": "Démarrer",
+    "timeEstimate": "Prend 10-15 min",
     "cards": {
       "fast": {
-        "title": "Fast & Simple",
-        "description": "Answer a few questions in plain English. No confusing government jargon."
+        "title": "Rapide & Simple",
+        "description": "Répondez à quelques questions faciles. Nous n'utilisons pas de mots compliqués."
       },
       "scanner": {
-        "title": "Document Scanner",
-        "description": "Just snap a picture of your ID and pay stubs with your phone camera. We handle the rest."
+        "title": "Photo d'identité",
+        "description": "Prenez une photo de votre pièce d'identité ou de vos fiches de paie. L'appareil photo de votre téléphone suffit."
       },
       "secure": {
-        "title": "Secure & Private",
-        "description": "Your information is safe. We never sell your data and delete it after you apply."
+        "title": "Sécurisé & Privé",
+        "description": "Vos informations sont en sécurité. Nous ne vendons pas vos données. Nous les supprimons une fois terminé."
       }
     },
     "disclaimer": {
-      "bold": "SNAPAL is not a government agency.",
-      "text": "We are a community-built tool that helps you submit an application to the Pennsylvania Department of Human Services (DHS). Only PA DHS can decide if you qualify."
+      "bold": "SNAPAL n'est pas le gouvernement.",
+      "text": "Nous sommes un outil pour vous aider à envoyer votre formulaire à l'État. Seul l'État peut accepter ou refuser votre demande."
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "Étape {step} sur {total}",
+      "aboutYou": "À propos de vous",
+      "whereYouLive": "Où vous habitez",
+      "whoLivesWithYou": "Qui vit avec vous ?",
+      "incomeMoney": "Revenus & Argent",
+      "idPhoto": "Photo d'identité",
+      "finalDetails": "Détails finaux",
+      "aboutYouDesc": "Dites-nous votre nom et comment vous joindre.",
+      "whereYouLiveDesc": "Dites-nous votre adresse en Pennsylvanie.",
+      "whoLivesWithYouDesc": "Listez toutes les personnes qui vivent et mangent avec vous.",
+      "incomeMoneyDesc": "Dites-nous tout argent que vous ou vos colocataires recevez.",
+      "idPhotoDesc": "Prenez une photo de votre pièce d'identité. Cela nous aide à travailler plus vite.",
+      "finalDetailsDesc": "Questions facultatives pour aider à finaliser votre formulaire."
+    },
+    "fields": {
+      "firstName": "Prénom (Requis)",
+      "lastName": "Nom (Requis)",
+      "phone": "Numéro de téléphone (Requis)",
+      "phoneTooltip": "Nous l'utilisons pour vous envoyer des mises à jour par SMS sur votre demande.",
+      "phoneDesc": "Nous vous enverrons un SMS après avoir terminé ce formulaire.",
+      "dob": "Date de naissance (Requis)",
+      "ssn": "Numéro de sécurité sociale (Optionnel)",
+      "sex": "Sexe (Requis)",
+      "male": "Homme",
+      "female": "Femme",
+      "isCitizen": "Citoyen américain",
+      "isCitizenDesc": "Cochez si vous êtes citoyen américain",
+      "address": "Adresse (Requis)",
+      "zipCode": "Code postal (Requis)",
+      "noHome": "Sans abri ?",
+      "noHomeDesc": "Vous pouvez toujours faire une demande. Utilisez l'adresse d'un refuge ou d'un endroit où vous recevez du courrier.",
+      "you": "Vous",
+      "person": "Personne #{n}",
+      "relationship": "Relation",
+      "pregnant": "Enceinte",
+      "student": "Étudiant à temps plein",
+      "disabled": "Handicapé/Malade",
+      "fosterCare": "En famille d'accueil à 18 ans et plus",
+      "maritalStatus": "État civil (Optionnel)",
+      "select": "Sélectionner...",
+      "maritalOptions": {
+        "single": "Célibataire",
+        "married": "Marié(e)",
+        "separated": "Séparé(e)",
+        "divorced": "Divorcé(e)",
+        "widowed": "Veuf/Veuve"
+      },
+      "addPerson": "Ajouter une personne vivant avec vous",
+      "hasIncome": "Est-ce que quelqu'un avec qui vous vivez reçoit de l'argent ?",
+      "monthlyIncome": "Revenu mensuel total (Avant impôts)",
+      "yes": "Oui",
+      "no": "Non",
+      "idPhotoLabel": "Photo d'identité (Requis)",
+      "tapCamera": "Appuyez pour ouvrir l'appareil photo",
+      "idDesc": "Permis de conduire ou carte d'identité",
+      "reading": "Lecture...",
+      "successTap": "Succès ! Appuyez pour modifier.",
+      "verifyInfo": "Veuillez vérifier les informations extraites",
+      "voterReg": "Inscription électorale",
+      "voterRegDesc": "Cochez si vous souhaitez vous inscrire pour voter ou mettre à jour votre inscription.",
+      "criminal": "Déclaration d'antécédents criminels",
+      "criminalDesc": "Cochez si quelqu'un dans votre foyer a des antécédents de fraude sociale ou des mandats d'arrêt pour crime.",
+      "whyAsk": "Pourquoi demandons-nous cela ?",
+      "whyAskDesc": "L'État exige ces questions pour traiter votre demande. Vous pouvez les laisser vides si vous préférez, mais cela pourrait ralentir votre demande."
+    },
+    "buttons": {
+      "back": "Retour",
+      "next": "Suivant",
+      "submitting": "Envoi...",
+      "submit": "Soumettre la demande"
+    },
+    "footer": {
+      "help": "Besoin d'aide ? Appelez la hotline BenePhilly au (844) 848-4376"
+    },
+    "toasts": {
+      "success": "Demande générée avec succès !",
+      "error": "Erreur : {error}",
+      "idVerified": "Document {name} vérifié comme pièce d'identité valide !",
+      "idFailed": "Échec de la vérification de l'identité.",
+      "idError": "Une erreur est survenue lors de la validation du document."
+    },
+    "errors": {
+      "firstName": "Le prénom est requis",
+      "lastName": "Le nom est requis",
+      "phone": "Numéro de téléphone valide requis",
+      "email": "Email invalide",
+      "dob": "La date de naissance est requise",
+      "sex": "Le sexe est requis",
+      "zipCode": "Le code postal doit comporter exactement 5 chiffres",
+      "address": "L'adresse est requise",
+      "idRequired": "Le téléchargement de la pièce d'identité est requis",
+      "idNumber": "Le numéro d'identité est requis",
+      "generic": "Requis"
+    }
+  },
+  "Success": {
+    "title": "Demande générée !",
+    "notSubmitted": "Votre demande est prête, mais elle n'est pas encore soumise. Vous devez la télécharger et l'envoyer à l'État.",
+    "howToSubmit": "Comment soumettre votre demande",
+    "step1": "1. Télécharger et imprimer",
+    "step1Desc": "Tout d'abord, téléchargez votre demande complétée au format PDF.",
+    "downloadButton": "Télécharger ma demande",
+    "generating": "Génération du PDF... Si le bouton n'apparaît pas, veuillez essayer de remplir à nouveau le formulaire.",
+    "step2": "2. Envoyer à l'État",
+    "step2Desc": "Choisissez l'un de ces moyens pour envoyer votre formulaire au Bureau d'Assistance du Comté de Philadelphie (CAO) :",
+    "fax": "Par Fax (Le plus rapide)",
+    "faxDesc": "Faxez votre demande imprimée au siège du CAO de Philadelphie au 215-560-3214.",
+    "mail": "Par courrier",
+    "mailDesc": "Envoyez votre formulaire imprimé par courrier à votre bureau CAO local de Philadelphie.",
+    "person": "En personne",
+    "personDesc": "Déposez-le dans une boîte de dépôt du CAO de Philadelphie (ouverte 24h/24, 7j/7).",
+    "backHome": "Retour à l'accueil"
+  },
+  "SMS": {
+    "ready": "SNAPAL : Succès ! Votre formulaire est prêt. Vous DEVEZ le télécharger et le soumettre à l'État. Nous ne l'avons PAS envoyé pour vous."
   }
 }

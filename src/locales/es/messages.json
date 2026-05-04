@@ -23,5 +23,124 @@
       "bold": "SNAPAL no es una agencia gubernamental.",
       "text": "Somos una herramienta creada por la comunidad que le ayuda a enviar una solicitud al Departamento de Servicios Humanos (DHS) de Pensilvania. Solo el DHS de PA puede decidir si usted califica."
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "Paso {step} de {total}",
+      "aboutYou": "Sobre Usted",
+      "whereYouLive": "¿Dónde vive?",
+      "whoLivesWithYou": "¿Quién vive con usted?",
+      "incomeMoney": "Ingresos y Dinero",
+      "idPhoto": "Foto de Identificación",
+      "finalDetails": "Detalles Finales",
+      "aboutYouDesc": "Díganos su nombre y cómo contactarlo.",
+      "whereYouLiveDesc": "Díganos su dirección en Pensilvania.",
+      "whoLivesWithYouDesc": "Enumere a todas las personas que viven y comen con usted.",
+      "incomeMoneyDesc": "Díganos sobre el dinero que recibe usted o sus compañeros de casa.",
+      "idPhotoDesc": "Tome una foto de su identificación. Esto nos ayuda a trabajar más rápido.",
+      "finalDetailsDesc": "Preguntas opcionales para ayudar a terminar su formulario."
+    },
+    "fields": {
+      "firstName": "Nombre (Obligatorio)",
+      "lastName": "Apellido (Obligatorio)",
+      "phone": "Número de Teléfono (Obligatorio)",
+      "phoneTooltip": "Usamos esto para enviarle actualizaciones por mensaje de texto sobre su solicitud.",
+      "phoneDesc": "Le enviaremos un mensaje de texto después de que termine este formulario.",
+      "dob": "Fecha de Nacimiento (Obligatorio)",
+      "ssn": "Número de Seguro Social (Opcional)",
+      "sex": "Sexo (Obligatorio)",
+      "male": "Hombre",
+      "female": "Mujer",
+      "isCitizen": "Ciudadano de EE. UU.",
+      "isCitizenDesc": "Marque si es ciudadano de los EE. UU.",
+      "address": "Dirección (Obligatorio)",
+      "zipCode": "Código Postal (Obligatorio)",
+      "noHome": "¿Sin hogar?",
+      "noHomeDesc": "Aún puede presentar la solicitud. Use la dirección de un refugio o un lugar donde reciba correo.",
+      "you": "Usted",
+      "person": "Persona #{n}",
+      "relationship": "Parentesco",
+      "pregnant": "Embarazada",
+      "student": "Estudiante de tiempo completo",
+      "disabled": "Discapacitado/Enfermo",
+      "fosterCare": "Cuidado de crianza a los 18+",
+      "maritalStatus": "Estado Civil (Opcional)",
+      "select": "Seleccionar...",
+      "maritalOptions": {
+        "single": "Soltero/a",
+        "married": "Casado/a",
+        "separated": "Separado/a",
+        "divorced": "Divorciado/a",
+        "widowed": "Viudo/a"
+      },
+      "addPerson": "Agregar a alguien que viva con usted",
+      "hasIncome": "¿Alguien con quien vive recibe dinero?",
+      "monthlyIncome": "Dinero mensual total (Antes de impuestos)",
+      "yes": "Sí",
+      "no": "No",
+      "idPhotoLabel": "Foto de Identificación (Obligatorio)",
+      "tapCamera": "Toque para abrir la cámara",
+      "idDesc": "Licencia de conducir o tarjeta de identificación",
+      "reading": "Leyendo...",
+      "successTap": "¡Éxito! Toque para cambiar.",
+      "verifyInfo": "Por favor verifique la información extraída",
+      "voterReg": "Registro de Votantes",
+      "voterRegDesc": "Marque si desea registrarse para votar o actualizar su registro.",
+      "criminal": "Declaración de Antecedentes Penales",
+      "criminalDesc": "Marque si alguien en su hogar tiene antecedentes de fraude de bienestar o órdenes de arresto por delitos graves.",
+      "whyAsk": "¿Por qué preguntamos esto?",
+      "whyAskDesc": "El estado requiere estas preguntas para procesar su solicitud. Puede dejarlas en blanco si lo prefiere, pero podría retrasar su solicitud."
+    },
+    "buttons": {
+      "back": "Atrás",
+      "next": "Siguiente",
+      "submitting": "Enviando...",
+      "submit": "Enviar Solicitud"
+    },
+    "footer": {
+      "help": "¿Necesita ayuda? Llame a la línea directa de BenePhilly al (844) 848-4376"
+    },
+    "toasts": {
+      "success": "¡Solicitud generada con éxito!",
+      "error": "Error: {error}",
+      "idVerified": "¡Documento {name} verificado como identificación válida!",
+      "idFailed": "Error al verificar la identificación.",
+      "idError": "Ocurrió un error al validar el documento."
+    },
+    "errors": {
+      "firstName": "El nombre es obligatorio",
+      "lastName": "El apellido es obligatorio",
+      "phone": "Se requiere un número de teléfono válido",
+      "email": "Correo electrónico no válido",
+      "dob": "La fecha de nacimiento es obligatoria",
+      "sex": "El sexo es obligatorio",
+      "zipCode": "El código postal debe tener exactamente 5 dígitos",
+      "address": "La dirección es obligatoria",
+      "idRequired": "Se requiere cargar la identificación",
+      "idNumber": "El número de identificación es obligatorio",
+      "generic": "Obligatorio"
+    }
+  },
+  "Success": {
+    "title": "¡Solicitud Generada!",
+    "notSubmitted": "Su solicitud está lista, pero aún no ha sido enviada. Debe descargarla y enviarla al estado.",
+    "howToSubmit": "Cómo enviar su solicitud",
+    "step1": "1. Descargar e Imprimir",
+    "step1Desc": "Primero, descargue su solicitud completa como un PDF.",
+    "downloadButton": "Descargar mi Solicitud",
+    "generating": "Generando PDF... Si el botón no aparece, intente completar el formulario nuevamente.",
+    "step2": "2. Enviar al Estado",
+    "step2Desc": "Elija una de estas formas de enviar su formulario a la Oficina de Asistencia del Condado (CAO) de Filadelfia:",
+    "fax": "Por Fax (Más rápido)",
+    "faxDesc": "Envíe su solicitud impresa por fax a la sede de la CAO de Filadelfia al 215-560-3214.",
+    "mail": "Por Correo",
+    "mailDesc": "Envíe por correo su formulario impreso a su oficina local de la CAO de Filadelfia.",
+    "person": "En Persona",
+    "personDesc": "Entréguelo en un buzón de la CAO de Filadelfia (abierto las 24 horas, los 7 días de la semana).",
+    "backHome": "Volver al Inicio"
+  },
+  "SMS": {
+    "ready": "SNAPAL: ¡Éxito! Su formulario está listo. DEBE descargarlo y enviarlo al estado. Nosotros NO lo enviamos por usted."
   }
 }
+

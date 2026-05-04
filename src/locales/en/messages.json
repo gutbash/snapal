@@ -23,5 +23,124 @@
       "bold": "SNAPAL is not the government.",
       "text": "We are a tool to help you send your form to the state. Only the state can say yes or no to your application."
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "Step {step} of {total}",
+      "aboutYou": "About You",
+      "whereYouLive": "Where you live",
+      "whoLivesWithYou": "Who lives with you?",
+      "incomeMoney": "Income & Money",
+      "idPhoto": "ID Photo",
+      "finalDetails": "Final Details",
+      "aboutYouDesc": "Tell us your name and how to reach you.",
+      "whereYouLiveDesc": "Tell us your address in Pennsylvania.",
+      "whoLivesWithYouDesc": "List everyone who lives and eats food with you.",
+      "incomeMoneyDesc": "Tell us about any money you or your housemates get.",
+      "idPhotoDesc": "Take a photo of your ID. This helps us work faster.",
+      "finalDetailsDesc": "Optional questions to help finish your form."
+    },
+    "fields": {
+      "firstName": "First Name (Required)",
+      "lastName": "Last Name (Required)",
+      "phone": "Phone Number (Required)",
+      "phoneTooltip": "We use this to text you updates about your application.",
+      "phoneDesc": "We will text you after you finish this form.",
+      "dob": "Date of Birth (Required)",
+      "ssn": "Social Security Number (Optional)",
+      "sex": "Sex (Required)",
+      "male": "Male",
+      "female": "Female",
+      "isCitizen": "US Citizen",
+      "isCitizenDesc": "Check if you are a US Citizen",
+      "address": "Street Address (Required)",
+      "zipCode": "Zip Code (Required)",
+      "noHome": "No home?",
+      "noHomeDesc": "You can still apply. Use the address of a shelter or a place where you get mail.",
+      "you": "You",
+      "person": "Person #{n}",
+      "relationship": "Relationship",
+      "pregnant": "Pregnant",
+      "student": "Full-time Student",
+      "disabled": "Disabled/Ill",
+      "fosterCare": "Foster Care at 18+",
+      "maritalStatus": "Marital Status (Optional)",
+      "select": "Select...",
+      "maritalOptions": {
+        "single": "Single",
+        "married": "Married",
+        "separated": "Separated",
+        "divorced": "Divorced",
+        "widowed": "Widowed"
+      },
+      "addPerson": "Add someone who lives with you",
+      "hasIncome": "Does anyone you live with get money?",
+      "monthlyIncome": "Total monthly money (Before taxes)",
+      "yes": "Yes",
+      "no": "No",
+      "idPhotoLabel": "Photo of ID (Required)",
+      "tapCamera": "Tap to open camera",
+      "idDesc": "Drivers license or ID card",
+      "reading": "Reading...",
+      "successTap": "Success! Tap to change.",
+      "verifyInfo": "Please verify extracted information",
+      "voterReg": "Voter Registration",
+      "voterRegDesc": "Check if you want to register to vote or update your registration.",
+      "criminal": "Criminal History Statement",
+      "criminalDesc": "Check if anyone in your household has a history of welfare fraud or felony warrants.",
+      "whyAsk": "Why are we asking this?",
+      "whyAskDesc": "The state requires these questions to process your application. You can leave them blank if you prefer, but it might slow down your application."
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Next",
+      "submitting": "Submitting...",
+      "submit": "Submit Application"
+    },
+    "footer": {
+      "help": "Need help? Call the BenePhilly hotline at (844) 848-4376"
+    },
+    "toasts": {
+      "success": "Application generated successfully!",
+      "error": "Error: {error}",
+      "idVerified": "Document {name} verified as valid ID!",
+      "idFailed": "Failed to verify ID.",
+      "idError": "An error occurred while validating the document."
+    },
+    "errors": {
+      "firstName": "First name is required",
+      "lastName": "Last name is required",
+      "phone": "Valid phone number required",
+      "email": "Invalid email",
+      "dob": "Date of birth is required",
+      "sex": "Sex is required",
+      "zipCode": "ZIP code must be exactly 5 digits",
+      "address": "Address is required",
+      "idRequired": "ID upload is required",
+      "idNumber": "ID number is required",
+      "generic": "Required"
+    }
+  },
+  "Success": {
+    "title": "Application Generated!",
+    "notSubmitted": "Your application is ready, but it is not submitted yet. You must download and send it to the state.",
+    "howToSubmit": "How to submit your application",
+    "step1": "1. Download and Print",
+    "step1Desc": "First, download your completed application as a PDF.",
+    "downloadButton": "Download My Application",
+    "generating": "Generating PDF... If button doesn't appear, please try filling out the form again.",
+    "step2": "2. Send to the State",
+    "step2Desc": "Choose one of these ways to send your form to the Philadelphia County Assistance Office (CAO):",
+    "fax": "By Fax (Fastest)",
+    "faxDesc": "Fax your printed application to the Philadelphia CAO Headquarters at 215-560-3214.",
+    "mail": "By Mail",
+    "mailDesc": "Mail your printed form to your local Philadelphia CAO office.",
+    "person": "In Person",
+    "personDesc": "Drop it off at a Philadelphia CAO drop box (open 24/7).",
+    "backHome": "Back to Home"
+  },
+  "SMS": {
+    "ready": "SNAPAL: Success! Your form is ready. You MUST download and submit it to the state. We did NOT send it for you."
   }
 }
+

@@ -7,6 +7,7 @@ import { generateApplicationPDF } from "@/services/pdf";
 import { sendApplicationEmail } from "@/services/email";
 
 import { extractTextFromDocument } from "@/services/ocr";
+import { getTranslations } from "next-intl/server";
 
 export async function validateIDDocument(formData: FormData) {
   const file = formData.get("document") as File;
@@ -85,8 +86,28 @@ export async function submitApplication(formData: {
   }
 
   // 3. Generate PDF Application
+  const pdfLanguageMap: Record<string, string> = {
+    'en': 'English',
+    'es': 'Spanish',
+    'zh': 'Chinese',
+    'vi': 'Vietnamese',
+    'ht': 'Haitian Creole',
+    'ar': 'Arabic',
+    'km': 'Khmer',
+    'ru': 'Russian',
+    'pt': 'Portuguese',
+    'fr': 'French',
+    'wo': 'Wolof',
+    'ff': 'Pulaar',
+    'sw': 'Swahili',
+    'ne': 'Nepali',
+    'my': 'Burmese',
+    'uk': 'Ukrainian'
+  };
+
   const pdfBuffer = await generateApplicationPDF({
     ...formData,
+    language: formData.language ? (pdfLanguageMap[formData.language] || formData.language) : 'English',
     monthlyIncome,
     isLikelyEligible: eligibility.isLikelyEligible
   });
@@ -100,9 +121,11 @@ export async function submitApplication(formData: {
 
   // 5. Trigger SMS notification to Applicant
   if (formData.phone) {
-    const message = eligibility.isLikelyEligible 
-      ? `SNAPAL: Success! Your form is ready. You MUST download and submit it to the state. We did NOT send it for you.`
-      : `SNAPAL: Your form is ready. You MUST download and submit it to the state. We did NOT send it for you.`;
+    const tSms = await getTranslations({
+      locale: formData.language || 'en',
+      namespace: 'SMS'
+    });
+    const message = tSms('ready');
     
     await sendSMS(formData.phone, message);
   }

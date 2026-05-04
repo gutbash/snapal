@@ -5,8 +5,10 @@ import { CheckCircle2, Download, Printer } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function SuccessPage() {
+  const t = useTranslations('Success');
   const [pdfBase64, setPdfBase64] = useState<string | null>(null);
 
   useEffect(() => {
@@ -38,44 +40,44 @@ export default function SuccessPage() {
       </div>
       
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold text-primary">Application Generated!</h1>
+        <h1 className="text-3xl font-bold text-primary">{t('title')}</h1>
         <p className="text-lg text-slate-600 max-w-md mx-auto font-medium">
-          Your application is ready, but <span className="text-red-600 font-bold uppercase underline">it is not submitted yet</span>. You must download and send it to the state.
+          {t('notSubmitted')}
         </p>
       </div>
 
       <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 text-left w-full max-w-md">
-        <h3 className="font-semibold text-primary mb-4 text-xl">How to submit your application</h3>
+        <h3 className="font-semibold text-primary mb-4 text-xl">{t('howToSubmit')}</h3>
         
         <div className="space-y-6">
           <div className="space-y-3">
-            <h4 className="font-bold text-slate-800 text-lg border-b pb-1">1. Download and Print</h4>
-            <p className="text-sm text-slate-600">First, download your completed application as a PDF.</p>
+            <h4 className="font-bold text-slate-800 text-lg border-b pb-1">{t('step1')}</h4>
+            <p className="text-sm text-slate-600">{t('step1Desc')}</p>
             {pdfBase64 ? (
               <Button onClick={handleDownload} className="w-full bg-emerald-600 hover:bg-emerald-700">
-                <Download className="mr-2 h-5 w-5" /> Download My Application
+                <Download className="mr-2 h-5 w-5" /> {t('downloadButton')}
               </Button>
             ) : (
-              <p className="text-sm text-amber-600 italic">Generating PDF... If button doesn't appear, please try filling out the form again.</p>
+              <p className="text-sm text-amber-600 italic">{t('generating')}</p>
             )}
           </div>
 
           <div className="space-y-3">
-            <h4 className="font-bold text-slate-800 text-lg border-b pb-1">2. Send to the State</h4>
-            <p className="text-sm text-slate-600 mb-2">Choose <span className="font-bold">one</span> of these ways to send your form to the Philadelphia County Assistance Office (CAO):</p>
+            <h4 className="font-bold text-slate-800 text-lg border-b pb-1">{t('step2')}</h4>
+            <p className="text-sm text-slate-600 mb-2">{t('step2Desc')}</p>
             
             <ul className="text-slate-700 space-y-4 text-sm">
               <li className="bg-white p-3 rounded shadow-sm border border-slate-100">
-                <span className="font-bold text-primary flex items-center gap-2 mb-1"><Printer className="h-4 w-4"/> By Fax (Fastest)</span>
-                Fax your printed application to the Philadelphia CAO Headquarters at <span className="font-bold">215-560-3214</span>.
+                <span className="font-bold text-primary flex items-center gap-2 mb-1"><Printer className="h-4 w-4"/> {t('fax')}</span>
+                {t('faxDesc')}
               </li>
               <li className="bg-white p-3 rounded shadow-sm border border-slate-100">
-                <span className="font-bold text-primary flex items-center gap-2 mb-1">📫 By Mail</span>
-                Mail your printed form to your local Philadelphia CAO office.
+                <span className="font-bold text-primary flex items-center gap-2 mb-1">📫 {t('mail')}</span>
+                {t('mailDesc')}
               </li>
               <li className="bg-white p-3 rounded shadow-sm border border-slate-100">
-                <span className="font-bold text-primary flex items-center gap-2 mb-1">🏢 In Person</span>
-                Drop it off at a Philadelphia CAO drop box (open 24/7).
+                <span className="font-bold text-primary flex items-center gap-2 mb-1">🏢 {t('person')}</span>
+                {t('personDesc')}
               </li>
             </ul>
           </div>
@@ -84,7 +86,7 @@ export default function SuccessPage() {
 
       <Link href="/">
         <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary/5">
-          Back to Home
+          {t('backHome')}
         </Button>
       </Link>
     </div>

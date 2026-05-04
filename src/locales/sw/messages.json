@@ -1,27 +1,145 @@
 {
   "Home": {
-    "title": "Apply for SNAP in PA.",
-    "subtitle": "Fast, easy, and on your phone.",
-    "description": "Get help buying groceries. Takes about 10-15 minutes to apply. We'll guide you through it step-by-step.",
-    "startButton": "Start My Application",
-    "timeEstimate": "Takes 10-15 mins",
+    "title": "Omba msaada wa chakula huko PA.",
+    "subtitle": "Haraka, rahisi, na kwenye simu yako.",
+    "description": "Pata msaada wa kununua chakula. Inachukua dakika 10 hadi 15. Tutakusaidia kila hatua.",
+    "startButton": "Anza",
+    "timeEstimate": "Inachukua dakika 10-15",
     "cards": {
       "fast": {
-        "title": "Fast & Simple",
-        "description": "Answer a few questions in plain English. No confusing government jargon."
+        "title": "Haraka na Rahisi",
+        "description": "Jibu maswali machache rahisi. Hatutumii maneno magumu."
       },
       "scanner": {
-        "title": "Document Scanner",
-        "description": "Just snap a picture of your ID and pay stubs with your phone camera. We handle the rest."
+        "title": "Picha ya Kitambulisho",
+        "description": "Piga picha kitambulisho chako au risiti za mshahara. Kamera ya simu yako ndiyo unayohitaji tu."
       },
       "secure": {
-        "title": "Secure & Private",
-        "description": "Your information is safe. We never sell your data and delete it after you apply."
+        "title": "Salama na Binafsi",
+        "description": "Habari zako ziko salama. Hatuziuzi data zako. Tunazifuta unapomaliza."
       }
     },
     "disclaimer": {
-      "bold": "SNAPAL is not a government agency.",
-      "text": "We are a community-built tool that helps you submit an application to the Pennsylvania Department of Human Services (DHS). Only PA DHS can decide if you qualify."
+      "bold": "SNAPAL siyo serikali.",
+      "text": "Sisi ni chombo cha kukusaidia kutuma fomu yako kwa serikali ya jimbo. Ni serikali tu inayoweza kukubali au kukataa maombi yako."
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "Hatua ya {step} kati ya {total}",
+      "aboutYou": "Kuhusu Wewe",
+      "whereYouLive": "Mahali unapoishi",
+      "whoLivesWithYou": "Nani anaishi nawe?",
+      "incomeMoney": "Mapato na Pesa",
+      "idPhoto": "Picha ya Kitambulisho",
+      "finalDetails": "Maelezo ya Mwisho",
+      "aboutYouDesc": "Tuambie jina lako na jinsi ya kukupata.",
+      "whereYouLiveDesc": "Tuambie anwani yako huko Pennsylvania.",
+      "whoLivesWithYouDesc": "Orodhesha kila mtu anayeishi na kula chakula nawe.",
+      "incomeMoneyDesc": "Tuambie kuhusu pesa yoyote unayopata wewe au wenzako wa nyumbani.",
+      "idPhotoDesc": "Piga picha kitambulisho chako. Hii inatusaidia kufanya kazi haraka zaidi.",
+      "finalDetailsDesc": "Maswali ya hiari ili kusaidia kumaliza fomu yako."
+    },
+    "fields": {
+      "firstName": "Jina la Kwanza (Lazima)",
+      "lastName": "Jina la Mwisho (Lazima)",
+      "phone": "Nambari ya Simu (Lazima)",
+      "phoneTooltip": "Tunatumia hii kukutumia ujumbe mfupi wa sasisho kuhusu maombi yako.",
+      "phoneDesc": "Tutakutumia ujumbe mfupi baada ya kumaliza fomu hii.",
+      "dob": "Tarehe ya Kuzaliwa (Lazima)",
+      "ssn": "Nambari ya Usalama wa Jamii (Hiari)",
+      "sex": "Jinsia (Lazima)",
+      "male": "Mume",
+      "female": "Mke",
+      "isCitizen": "Raia wa Marekani",
+      "isCitizenDesc": "Weka alama ikiwa wewe ni Raia wa Marekani",
+      "address": "Anwani ya Mtaa (Lazima)",
+      "zipCode": "Nambari ya Posta (Lazima)",
+      "noHome": "Huna nyumba?",
+      "noHomeDesc": "Bado unaweza kuomba. Tumia anwani ya makazi ya muda au mahali unapopokelea barua.",
+      "you": "Wewe",
+      "person": "Mtu #{n}",
+      "relationship": "Uhusiano",
+      "pregnant": "Mjamzito",
+      "student": "Mwanafunzi wa kutwa",
+      "disabled": "Mlemavu/Mgonjwa",
+      "fosterCare": "Malezi ya kambo ukiwa na miaka 18+",
+      "maritalStatus": "Hali ya Ndoa (Hiari)",
+      "select": "Chagua...",
+      "maritalOptions": {
+        "single": "Hujaolewa/Hujaoa",
+        "married": "Umeolewa/Umeoa",
+        "separated": "Mmetengana",
+        "divorced": "Mmeachana",
+        "widowed": "Mjane"
+      },
+      "addPerson": "Ongeza mtu anayeishi nawe",
+      "hasIncome": "Je, kuna mtu yeyote unayeishi naye anapata pesa?",
+      "monthlyIncome": "Jumla ya pesa ya kila mwezi (Kabla ya kodi)",
+      "yes": "Ndiyo",
+      "no": "Hapana",
+      "idPhotoLabel": "Picha ya Kitambulisho (Lazima)",
+      "tapCamera": "Gusa ili kufungua kamera",
+      "idDesc": "Leseni ya udereva au kadi ya kitambulisho",
+      "reading": "Inasoma...",
+      "successTap": "Imefanikiwa! Gusa ili ubadilishe.",
+      "verifyInfo": "Tafadhali kagua habari iliyotolewa",
+      "voterReg": "Usajili wa Wapiga Kura",
+      "voterRegDesc": "Weka alama ikiwa unataka kujiandikisha kupiga kura au kusasisha usajili wako.",
+      "criminal": "Taarifa ya Historia ya Jinai",
+      "criminalDesc": "Weka alama ikiwa kuna mtu yeyote katika kaya yako ana historia ya udanganyifu wa ustawi au vibali vya kukamatwa kwa makosa ya jinai.",
+      "whyAsk": "Kwa nini tunauliza hili?",
+      "whyAskDesc": "Serikali ya jimbo inahitaji maswali haya ili kushughulikia maombi yako. Unaweza kuyaacha wazi ukipenda, lakini inaweza kuchelewesha maombi yako."
+    },
+    "buttons": {
+      "back": "Nyuma",
+      "next": "Inayofuata",
+      "submitting": "Inatuma...",
+      "submit": "Tuma Maombi"
+    },
+    "footer": {
+      "help": "Unahitaji msaada? Piga simu kwa BenePhilly kwa (844) 848-4376"
+    },
+    "toasts": {
+      "success": "Maombi yameandaliwa kwa mafanikio!",
+      "error": "Hitilafu: {error}",
+      "idVerified": "Hati {name} imethibitishwa kama kitambulisho halali!",
+      "idFailed": "Imeshindwa kuthibitisha kitambulisho.",
+      "idError": "Hitilafu imetokea wakati wa kuhakiki hati."
+    },
+    "errors": {
+      "firstName": "Jina la kwanza linahitajika",
+      "lastName": "Jina la mwisho linahitajika",
+      "phone": "Nambari halali ya simu inahitajika",
+      "email": "Barua pepe siyo halali",
+      "dob": "Tarehe ya kuzaliwa inahitajika",
+      "sex": "Jinsia inahitajika",
+      "zipCode": "Nambari ya posta lazima iwe na tarakimu 5 haswa",
+      "address": "Anwani inahitajika",
+      "idRequired": "Upakiaji wa kitambulisho unahitajika",
+      "idNumber": "Nambari ya kitambulisho inahitajika",
+      "generic": "Lazima"
+    }
+  },
+  "Success": {
+    "title": "Maombi Yameandaliwa!",
+    "notSubmitted": "Maombi yako yako tayari, lakini bado hayajatwa. Lazima upakue na uyatume kwa serikali ya jimbo.",
+    "howToSubmit": "Jinsi ya kutuma maombi yako",
+    "step1": "1. Pakua na Uchapishe",
+    "step1Desc": "Kwanza, pakua maombi yako yaliyokamilika kama PDF.",
+    "downloadButton": "Pakua Maombi Yangu",
+    "generating": "Inaandaa PDF... Ikiwa kitufe hakionekani, tafadhali jaribu kujaza fomu tena.",
+    "step2": "2. Tuma kwa Serikali ya Jimbo",
+    "step2Desc": "Chagua moja ya njia hizi kutuma fomu yako kwa Ofisi ya Msaada ya Kaunti ya Philadelphia (CAO):",
+    "fax": "Kwa Faksi (Haraka zaidi)",
+    "faxDesc": "Tuma maombi yako yaliyochapishwa kwa faksi kwa Makao Makuu ya CAO ya Philadelphia kwa 215-560-3214.",
+    "mail": "Kwa Barua",
+    "mailDesc": "Tuma fomu yako iliyochapishwa kwa barua kwa ofisi yako ya CAO ya Philadelphia ya karibu.",
+    "person": "Mwenyewe",
+    "personDesc": "Iweke kwenye sanduku la CAO la Philadelphia (hufunguliwa 24/7).",
+    "backHome": "Rudi Nyumbani"
+  },
+  "SMS": {
+    "ready": "SNAPAL: Mafanikio! Fomu yako iko tayari. LAZIMA upakue na uitume kwa serikali ya jimbo. Hatukuituma kwa ajili yako."
   }
 }

@@ -1,27 +1,145 @@
 {
   "Home": {
-    "title": "Apply for SNAP in PA.",
-    "subtitle": "Fast, easy, and on your phone.",
-    "description": "Get help buying groceries. Takes about 10-15 minutes to apply. We'll guide you through it step-by-step.",
-    "startButton": "Start My Application",
-    "timeEstimate": "Takes 10-15 mins",
+    "title": "Đăng ký hỗ trợ thực phẩm tại PA.",
+    "subtitle": "Nhanh chóng, dễ dàng và ngay trên điện thoại của bạn.",
+    "description": "Nhận hỗ trợ mua thực phẩm. Chỉ mất từ 10 đến 15 phút. Chúng tôi sẽ hỗ trợ bạn từng bước.",
+    "startButton": "Bắt đầu",
+    "timeEstimate": "Mất khoảng 10-15 phút",
     "cards": {
       "fast": {
-        "title": "Fast & Simple",
-        "description": "Answer a few questions in plain English. No confusing government jargon."
+        "title": "Nhanh chóng & Đơn giản",
+        "description": "Trả lời một vài câu hỏi dễ. Chúng tôi không dùng từ khó."
       },
       "scanner": {
-        "title": "Document Scanner",
-        "description": "Just snap a picture of your ID and pay stubs with your phone camera. We handle the rest."
+        "title": "Ảnh ID",
+        "description": "Chụp ảnh ID hoặc cuống lương của bạn. Chỉ cần camera điện thoại là đủ."
       },
       "secure": {
-        "title": "Secure & Private",
-        "description": "Your information is safe. We never sell your data and delete it after you apply."
+        "title": "An toàn & Riêng tư",
+        "description": "Thông tin của bạn được an toàn. Chúng tôi không bán dữ liệu của bạn. Chúng tôi sẽ xóa nó khi bạn hoàn tất."
       }
     },
     "disclaimer": {
-      "bold": "SNAPAL is not a government agency.",
-      "text": "We are a community-built tool that helps you submit an application to the Pennsylvania Department of Human Services (DHS). Only PA DHS can decide if you qualify."
+      "bold": "SNAPAL không phải là chính phủ.",
+      "text": "Chúng tôi là công cụ giúp bạn gửi đơn đến tiểu bang. Chỉ tiểu bang mới có quyền quyết định đơn đăng ký của bạn."
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "Bước {step} trên {total}",
+      "aboutYou": "Về bạn",
+      "whereYouLive": "Nơi bạn sống",
+      "whoLivesWithYou": "Ai sống cùng bạn?",
+      "incomeMoney": "Thu nhập & Tiền bạc",
+      "idPhoto": "Ảnh ID",
+      "finalDetails": "Chi tiết cuối cùng",
+      "aboutYouDesc": "Cho chúng tôi biết tên và cách liên lạc với bạn.",
+      "whereYouLiveDesc": "Cho chúng tôi biết địa chỉ của bạn ở Pennsylvania.",
+      "whoLivesWithYouDesc": "Liệt kê tất cả những người sống và ăn cùng bạn.",
+      "incomeMoneyDesc": "Cho chúng tôi biết về bất kỳ khoản tiền nào bạn hoặc người trong nhà nhận được.",
+      "idPhotoDesc": "Chụp ảnh ID của bạn. Điều này giúp chúng tôi làm việc nhanh hơn.",
+      "finalDetailsDesc": "Các câu hỏi tùy chọn để hoàn tất đơn của bạn."
+    },
+    "fields": {
+      "firstName": "Tên (Bắt buộc)",
+      "lastName": "Họ (Bắt buộc)",
+      "phone": "Số điện thoại (Bắt buộc)",
+      "phoneTooltip": "Chúng tôi dùng số này để nhắn tin cập nhật về đơn đăng ký của bạn.",
+      "phoneDesc": "Chúng tôi sẽ nhắn tin cho bạn sau khi bạn hoàn tất đơn này.",
+      "dob": "Ngày sinh (Bắt buộc)",
+      "ssn": "Số An sinh Xã hội (Tùy chọn)",
+      "sex": "Giới tính (Bắt buộc)",
+      "male": "Nam",
+      "female": "Nữ",
+      "isCitizen": "Công dân Hoa Kỳ",
+      "isCitizenDesc": "Đánh dấu nếu bạn là Công dân Hoa Kỳ",
+      "address": "Địa chỉ đường (Bắt buộc)",
+      "zipCode": "Mã ZIP (Bắt buộc)",
+      "noHome": "Không có nhà?",
+      "noHomeDesc": "Bạn vẫn có thể đăng ký. Sử dụng địa chỉ của nhà tạm lánh hoặc nơi bạn nhận thư.",
+      "you": "Bạn",
+      "person": "Người #{n}",
+      "relationship": "Mối quan hệ",
+      "pregnant": "Đang mang thai",
+      "student": "Sinh viên toàn thời gian",
+      "disabled": "Khuyết tật/Bệnh tật",
+      "fosterCare": "Chăm sóc thay thế khi 18 tuổi trở lên",
+      "maritalStatus": "Tình trạng hôn nhân (Tùy chọn)",
+      "select": "Chọn...",
+      "maritalOptions": {
+        "single": "Độc thân",
+        "married": "Đã kết hôn",
+        "separated": "Ly thân",
+        "divorced": "Ly hôn",
+        "widowed": "Góa"
+      },
+      "addPerson": "Thêm người sống cùng bạn",
+      "hasIncome": "Có ai sống cùng bạn nhận được tiền không?",
+      "monthlyIncome": "Tổng số tiền hàng tháng (Trước thuế)",
+      "yes": "Có",
+      "no": "Không",
+      "idPhotoLabel": "Ảnh ID (Bắt buộc)",
+      "tapCamera": "Chạm để mở camera",
+      "idDesc": "Bằng lái xe hoặc thẻ ID",
+      "reading": "Đang đọc...",
+      "successTap": "Thành công! Chạm để thay đổi.",
+      "verifyInfo": "Vui lòng xác minh thông tin đã trích xuất",
+      "voterReg": "Đăng ký cử tri",
+      "voterRegDesc": "Đánh dấu nếu bạn muốn đăng ký bỏ phiếu hoặc cập nhật đăng ký của mình.",
+      "criminal": "Tuyên bố tiền án tiền sự",
+      "criminalDesc": "Đánh dấu nếu có bất kỳ ai trong hộ gia đình bạn có tiền sử gian lận phúc lợi hoặc lệnh truy nã tội phạm.",
+      "whyAsk": "Tại sao chúng tôi hỏi điều này?",
+      "whyAskDesc": "Tiểu bang yêu cầu những câu hỏi này để xử lý đơn đăng ký của bạn. Bạn có thể để trống nếu muốn, nhưng điều đó có thể làm chậm quá trình xử lý đơn."
+    },
+    "buttons": {
+      "back": "Quay lại",
+      "next": "Tiếp theo",
+      "submitting": "Đang gửi...",
+      "submit": "Gửi đơn đăng ký"
+    },
+    "footer": {
+      "help": "Cần giúp đỡ? Gọi đường dây nóng BenePhilly tại (844) 848-4376"
+    },
+    "toasts": {
+      "success": "Đã tạo đơn đăng ký thành công!",
+      "error": "Lỗi: {error}",
+      "idVerified": "Tài liệu {name} được xác minh là ID hợp lệ!",
+      "idFailed": "Không thể xác minh ID.",
+      "idError": "Đã xảy ra lỗi khi xác thực tài liệu."
+    },
+    "errors": {
+      "firstName": "Tên là bắt buộc",
+      "lastName": "Họ là bắt buộc",
+      "phone": "Số điện thoại hợp lệ là bắt buộc",
+      "email": "Email không hợp lệ",
+      "dob": "Ngày sinh là bắt buộc",
+      "sex": "Giới tính là bắt buộc",
+      "zipCode": "Mã ZIP phải có đúng 5 chữ số",
+      "address": "Địa chỉ là bắt buộc",
+      "idRequired": "Bắt buộc phải tải lên ID",
+      "idNumber": "Số ID là bắt buộc",
+      "generic": "Bắt buộc"
+    }
+  },
+  "Success": {
+    "title": "Đơn đăng ký đã được tạo!",
+    "notSubmitted": "Đơn của bạn đã sẵn sàng, nhưng vẫn chưa được gửi đi. Bạn phải tải xuống và gửi cho tiểu bang.",
+    "howToSubmit": "Cách gửi đơn đăng ký của bạn",
+    "step1": "1. Tải xuống và In",
+    "step1Desc": "Đầu tiên, tải đơn đăng ký đã hoàn tất của bạn dưới dạng PDF.",
+    "downloadButton": "Tải xuống đơn của tôi",
+    "generating": "Đang tạo PDF... Nếu nút không xuất hiện, vui lòng thử điền lại đơn.",
+    "step2": "2. Gửi cho Tiểu bang",
+    "step2Desc": "Chọn một trong những cách sau để gửi đơn đến Văn phòng Hỗ trợ Quận Philadelphia (CAO):",
+    "fax": "Qua Fax (Nhanh nhất)",
+    "faxDesc": "Fax đơn đã in của bạn đến Trụ sở chính Philadelphia CAO tại số 215-560-3214.",
+    "mail": "Qua Thư",
+    "mailDesc": "Gửi đơn đã in của bạn đến văn phòng Philadelphia CAO tại địa phương.",
+    "person": "Trực tiếp",
+    "personDesc": "Gửi tại thùng thư của Philadelphia CAO (mở cửa 24/7).",
+    "backHome": "Quay lại Trang chủ"
+  },
+  "SMS": {
+    "ready": "SNAPAL: Thành công! Đơn của bạn đã sẵn sàng. Bạn PHẢI tải xuống và gửi cho tiểu bang. Chúng tôi KHÔNG gửi thay cho bạn."
   }
 }

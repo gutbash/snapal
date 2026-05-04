@@ -23,5 +23,123 @@
       "bold": "SNAPAL 不是政府机构。",
       "text": "我们是一个社区构建的工具，旨在帮助您向宾夕法尼亚州人类服务部 (DHS) 提交申请。只有宾夕法尼亚州人类服务部可以决定您是否符合条件。"
     }
+  },
+  "Apply": {
+    "steps": {
+      "step": "第 {step} 步（共 {total} 步）",
+      "aboutYou": "关于您",
+      "whereYouLive": "居住地址",
+      "whoLivesWithYou": "共同居住者",
+      "incomeMoney": "收入与资产",
+      "idPhoto": "身份证照片",
+      "finalDetails": "最后细节",
+      "aboutYouDesc": "请告诉我们您的姓名以及如何联系您。",
+      "whereYouLiveDesc": "请提供您在宾夕法尼亚州的地址。",
+      "whoLivesWithYouDesc": "列出所有与您居住并共同用餐的人。",
+      "incomeMoneyDesc": "请告知您或您的室友获得的任何资金收入。",
+      "idPhotoDesc": "请拍摄您的身份证照片。这能帮助我们加快处理速度。",
+      "finalDetailsDesc": "可选问题，以帮助完成您的表格。"
+    },
+    "fields": {
+      "firstName": "名字（必填）",
+      "lastName": "姓氏（必填）",
+      "phone": "电话号码（必填）",
+      "phoneTooltip": "我们使用此号码通过短信向您发送申请进度更新。",
+      "phoneDesc": "完成此表单后，我们将给您发送短信。",
+      "dob": "出生日期（必填）",
+      "ssn": "社会安全号码（选填）",
+      "sex": "性别（必填）",
+      "male": "男",
+      "female": "女",
+      "isCitizen": "美国公民",
+      "isCitizenDesc": "如果您是美国公民，请勾选",
+      "address": "街道地址（必填）",
+      "zipCode": "邮政编码（必填）",
+      "noHome": "没有固定住所？",
+      "noHomeDesc": "您仍然可以申请。请使用收容所或您可以收到信件的地址。",
+      "you": "您",
+      "person": "第 #{n} 个人",
+      "relationship": "关系",
+      "pregnant": "怀孕",
+      "student": "全日制学生",
+      "disabled": "残障/疾病",
+      "fosterCare": "18岁或以上时曾处于寄养状态",
+      "maritalStatus": "婚姻状况（选填）",
+      "select": "请选择...",
+      "maritalOptions": {
+        "single": "未婚",
+        "married": "已婚",
+        "separated": "分居",
+        "divorced": "离异",
+        "widowed": "丧偶"
+      },
+      "addPerson": "添加共同居住者",
+      "hasIncome": "共同居住的人中有谁有收入吗？",
+      "monthlyIncome": "每月总收入（税前）",
+      "yes": "是",
+      "no": "否",
+      "idPhotoLabel": "身份证照片（必填）",
+      "tapCamera": "点击开启摄像头",
+      "idDesc": "驾照或身份证卡",
+      "reading": "正在读取...",
+      "successTap": "成功！点击以更换。",
+      "verifyInfo": "请核对提取的信息",
+      "voterReg": "选民登记",
+      "voterRegDesc": "如果您想登记投票或更新您的登记信息，请勾选。",
+      "criminal": "刑事纪录声明",
+      "criminalDesc": "如果您家庭成员中有福利欺诈或重罪逮捕令记录，请勾选。",
+      "whyAsk": "为什么要问这些？",
+      "whyAskDesc": "州政府要求提供这些信息以处理您的申请。您可以选择不填，但这可能会减慢您的申请处理速度。"
+    },
+    "buttons": {
+      "back": "返回",
+      "next": "下一步",
+      "submitting": "正在提交...",
+      "submit": "提交申请"
+    },
+    "footer": {
+      "help": "需要帮助？请拨打 BenePhilly 热线：(844) 848-4376"
+    },
+    "toasts": {
+      "success": "申请表生成成功！",
+      "error": "错误：{error}",
+      "idVerified": "文件 {name} 已通过验证为有效 ID！",
+      "idFailed": "身份验证失败。",
+      "idError": "验证文件时出错。"
+    },
+    "errors": {
+      "firstName": "必须填写名字",
+      "lastName": "必须填写姓氏",
+      "phone": "需要有效的电话号码",
+      "email": "电子邮件地址无效",
+      "dob": "必须填写出生日期",
+      "sex": "必须选择性别",
+      "zipCode": "邮政编码必须是5位数字",
+      "address": "必须填写地址",
+      "idRequired": "必须上传身份证照片",
+      "idNumber": "必须填写身份证号码",
+      "generic": "必填"
+    }
+  },
+  "Success": {
+    "title": "申请表已生成！",
+    "notSubmitted": "您的申请表已准备就绪，但尚未提交。您必须下载并将其发送给州政府。",
+    "howToSubmit": "如何提交您的申请",
+    "step1": "1. 下载并打印",
+    "step1Desc": "首先，将填写好的申请表下载为 PDF 文件。",
+    "downloadButton": "下载我的申请表",
+    "generating": "正在生成 PDF... 如果按钮没有出现，请尝试重新填写表单。",
+    "step2": "2. 发送给州政府",
+    "step2Desc": "请选择以下方式之一将您的表格发送至费城县援助办公室 (CAO)：",
+    "fax": "通过传真（最快）",
+    "faxDesc": "将打印好的申请表传真至费城 CAO 总部：215-560-3214。",
+    "mail": "通过邮寄",
+    "mailDesc": "将打印好的表格邮寄到您当地的费城 CAO 办公室。",
+    "person": "亲临提交",
+    "personDesc": "将其投入费城 CAO 的投递箱（24/7 开放）。",
+    "backHome": "返回首页"
+  },
+  "SMS": {
+    "ready": "SNAPAL：成功！您的表格已准备就绪。您必须下载并提交给州政府。我们没有为您发送。"
   }
 }
