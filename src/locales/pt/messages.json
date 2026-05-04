@@ -38,7 +38,9 @@
       "whoLivesWithYouDesc": "Liste todos que moram e comem com você.",
       "incomeMoneyDesc": "Conte-nos sobre qualquer dinheiro que você ou seus colegas de casa recebam.",
       "idPhotoDesc": "Tire uma foto do seu documento de identidade. Isso nos ajuda a trabalhar mais rápido.",
-      "finalDetailsDesc": "Perguntas opcionais para ajudar a finalizar seu formulário."
+      "finalDetailsDesc": "Perguntas opcionais para ajudar a finalizar seu formulário.",
+      "signature": "Assine seu formulário",
+      "signatureDesc": "Por favor, assine abaixo para finalizar sua inscrição."
     },
     "fields": {
       "firstName": "Nome (Obrigatório)",
@@ -89,7 +91,9 @@
       "criminal": "Declaração de Antecedentes Criminais",
       "criminalDesc": "Marque se alguém em sua casa tiver histórico de fraude assistencial ou mandados por crimes graves.",
       "whyAsk": "Por que estamos perguntando isso?",
-      "whyAskDesc": "O estado exige essas perguntas para processar sua solicitação. Você pode deixá-las em branco se preferir, mas isso pode atrasar o processo."
+      "whyAskDesc": "O estado exige essas perguntas para processar sua solicitação. Você pode deixá-las em branco se preferir, mas isso pode atrasar o processo.",
+      "signature": "Sua assinatura (Obrigatório)",
+      "clear": "Limpar"
     },
     "buttons": {
       "back": "Voltar",
@@ -118,7 +122,8 @@
       "address": "Endereço é obrigatório",
       "idRequired": "O upload do ID é obrigatório",
       "idNumber": "O número do ID é obrigatório",
-      "generic": "Obrigatório"
+      "generic": "Obrigatório",
+      "signatureRequired": "A assinatura é obrigatória"
     }
   },
   "Success": {

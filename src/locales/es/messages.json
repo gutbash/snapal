@@ -89,7 +89,9 @@
       "criminal": "Declaración de Antecedentes Penales",
       "criminalDesc": "Marque si alguien en su hogar tiene antecedentes de fraude de bienestar o órdenes de arresto por delitos graves.",
       "whyAsk": "¿Por qué preguntamos esto?",
-      "whyAskDesc": "El estado requiere estas preguntas para procesar su solicitud. Puede dejarlas en blanco si lo prefiere, pero podría retrasar su solicitud."
+      "whyAskDesc": "El estado requiere estas preguntas para procesar su solicitud. Puede dejarlas en blanco si lo prefiere, pero podría retrasar su solicitud.",
+      "signature": "Su firma (Obligatorio)",
+      "clear": "Borrar"
     },
     "buttons": {
       "back": "Atrás",
@@ -141,6 +143,10 @@
   },
   "SMS": {
     "ready": "SNAPAL: ¡Éxito! Su formulario está listo. DEBE descargarlo y enviarlo al estado. Nosotros NO lo enviamos por usted."
+  }
+}
+
+iarlo al estado. Nosotros NO lo enviamos por usted."
   }
 }
 

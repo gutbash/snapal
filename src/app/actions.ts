@@ -49,6 +49,7 @@ export async function submitApplication(formData: {
   documentLastName?: string;
   documentDob?: string;
   documentIdNumber?: string;
+  signature?: string;
 }) {
   const supabase = await createClient();
   const householdSize = parseInt(formData.householdSize) || 1;
@@ -109,7 +110,8 @@ export async function submitApplication(formData: {
     ...formData,
     language: formData.language ? (pdfLanguageMap[formData.language] || formData.language) : 'English',
     monthlyIncome,
-    isLikelyEligible: eligibility.isLikelyEligible
+    isLikelyEligible: eligibility.isLikelyEligible,
+    signature: formData.signature
   });
 
   // 4. Bypass Email (Not officially supported/secure for PA 600)

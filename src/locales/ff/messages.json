@@ -38,7 +38,9 @@
       "whoLivesWithYouDesc": "Doggol kala mo njoddi-ɗon kadi nyaamdata-ɗon.",
       "incomeMoneyDesc": "Haalan min baɗte kaalis mo nganndu-ɗaa walla ɓe njoddi-ɗon ina heɓa.",
       "idPhotoDesc": "Heɓ natal karte maa. Ɗum ina balla min ngam gollorde yaawre.",
-      "finalDetailsDesc": "Naamne cuɓaaɗe ngam wallude hantude deftere maa."
+      "finalDetailsDesc": "Naamne cuɓaaɗe ngam wallude hantude deftere maa.",
+      "signature": "Siinyu mbindu maa",
+      "signatureDesc": "Tiiɗno siinyu les ɗoo mbele a timmina ɗaɓɓannde maa."
     },
     "fields": {
       "firstName": "Innde (Ina waajibi)",
@@ -89,7 +91,9 @@
       "criminal": "Kabaaruuji jowitiiɗi e sariya",
       "criminalDesc": "Maanto so neɗɗo e galle hee ina jogii kabaaruuji e sàccugol kaalis ballal walla ina ɗaɓɓee e sariya.",
       "whyAsk": "Ko mbadi njaagor-ɗen lii?",
-      "whyAskDesc": "Dowla oo ina ɗaɓɓi naamne ɗee ngam dogginde ɗaɓɓannde maa. A hene waawi accude ɗum, kono ɗum ina waawi yaawnude ɗaɓɓannde maa."
+      "whyAskDesc": "Dowla oo ina ɗaɓɓi naamne ɗee ngam dogginde ɗaɓɓannde maa. A hene waawi accude ɗum, kono ɗum ina waawi yaawnude ɗaɓɓannde maa.",
+      "signature": "Siinyu maa (Ina waajibi)",
+      "clear": "Momtu"
     },
     "buttons": {
       "back": "Caggal",
@@ -118,7 +122,8 @@
       "address": "Ñiiɓirde ndee ina waajibi",
       "idRequired": "Neldude karte ID ina waajibi",
       "idNumber": "Limre karte ID ina waajibi",
-      "generic": "Ina waajibi"
+      "generic": "Ina waajibi",
+      "signatureRequired": "Siinyu ina waajibi"
     }
   },
   "Success": {

@@ -33,12 +33,14 @@
       "incomeMoney": "Income & Money",
       "idPhoto": "ID Photo",
       "finalDetails": "Final Details",
+      "signature": "Sign Your Form",
       "aboutYouDesc": "Tell us your name and how to reach you.",
       "whereYouLiveDesc": "Tell us your address in Pennsylvania.",
       "whoLivesWithYouDesc": "List everyone who lives and eats food with you.",
       "incomeMoneyDesc": "Tell us about any money you or your housemates get.",
       "idPhotoDesc": "Take a photo of your ID. This helps us work faster.",
-      "finalDetailsDesc": "Optional questions to help finish your form."
+      "finalDetailsDesc": "Optional questions to help finish your form.",
+      "signatureDesc": "Please sign below to finish your application."
     },
     "fields": {
       "firstName": "First Name (Required)",

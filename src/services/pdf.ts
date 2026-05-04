@@ -31,11 +31,48 @@ export async function generateApplicationPDF(data: {
   documentDob?: string;
   documentIdNumber?: string;
   isLikelyEligible: boolean;
+  signature?: string;
 }) {
   const templatePath = path.join(process.cwd(), 'public', 'PA-600.pdf');
   const pdfBytes = fs.readFileSync(templatePath);
   const pdfDoc = await PDFDocument.load(pdfBytes);
   const form = pdfDoc.getForm();
+
+  // Signature Embedding
+  if (data.signature) {
+    try {
+      // Data URL format: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...
+      const base64Data = data.signature.split(',')[1];
+      const signatureBuffer = Buffer.from(base64Data, 'base64');
+      const signatureImage = await pdfDoc.embedPng(signatureBuffer);
+      
+      const pages = pdfDoc.getPages();
+      const firstPage = pages[0];
+      
+      // PA-600 Signature often on Page 1 (Bottom Right for Quick SNAP) 
+      // and Page 15 (Affidavit). For MVP, we'll place it on Page 1.
+      // Coordinates are approximate and may need tuning based on the specific PA-600 version.
+      firstPage.drawImage(signatureImage, {
+        x: 400,
+        y: 100,
+        width: 150,
+        height: 50,
+      });
+      
+      // If the form is many pages, also place it at the end
+      if (pages.length > 1) {
+        const lastPage = pages[pages.length - 1];
+        lastPage.drawImage(signatureImage, {
+          x: 100,
+          y: 150,
+          width: 200,
+          height: 60,
+        });
+      }
+    } catch (e) {
+      console.error("Error embedding signature:", e);
+    }
+  }
 
   const safeSetText = (name: string, value: string) => {
     try { form.getTextField(name).setText(value); } catch(e) {}

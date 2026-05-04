@@ -38,7 +38,9 @@
       "whoLivesWithYouDesc": "列出所有与您居住并共同用餐的人。",
       "incomeMoneyDesc": "请告知您或您的室友获得的任何资金收入。",
       "idPhotoDesc": "请拍摄您的身份证照片。这能帮助我们加快处理速度。",
-      "finalDetailsDesc": "可选问题，以帮助完成您的表格。"
+      "finalDetailsDesc": "可选问题，以帮助完成您的表格。",
+      "signature": "签署您的表格",
+      "signatureDesc": "请在下面签名以完成您的申请。"
     },
     "fields": {
       "firstName": "名字（必填）",
@@ -89,7 +91,9 @@
       "criminal": "刑事纪录声明",
       "criminalDesc": "如果您家庭成员中有福利欺诈或重罪逮捕令记录，请勾选。",
       "whyAsk": "为什么要问这些？",
-      "whyAskDesc": "州政府要求提供这些信息以处理您的申请。您可以选择不填，但这可能会减慢您的申请处理速度。"
+      "whyAskDesc": "州政府要求提供这些信息以处理您的申请。您可以选择不填，但这可能会减慢您的申请处理速度。",
+      "signature": "您的签名（必填）",
+      "clear": "清除"
     },
     "buttons": {
       "back": "返回",
@@ -118,7 +122,8 @@
       "address": "必须填写地址",
       "idRequired": "必须上传身份证照片",
       "idNumber": "必须填写身份证号码",
-      "generic": "必填"
+      "generic": "必填",
+      "signatureRequired": "必须签名"
     }
   },
   "Success": {

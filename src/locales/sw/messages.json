@@ -38,7 +38,9 @@
       "whoLivesWithYouDesc": "Orodhesha kila mtu anayeishi na kula chakula nawe.",
       "incomeMoneyDesc": "Tuambie kuhusu pesa yoyote unayopata wewe au wenzako wa nyumbani.",
       "idPhotoDesc": "Piga picha kitambulisho chako. Hii inatusaidia kufanya kazi haraka zaidi.",
-      "finalDetailsDesc": "Maswali ya hiari ili kusaidia kumaliza fomu yako."
+      "finalDetailsDesc": "Maswali ya hiari ili kusaidia kumaliza fomu yako.",
+      "signature": "Weka Sahihi Kwenye Fomu Yako",
+      "signatureDesc": "Tafadhali weka sahihi hapa chini ili kukamilisha ombi lako."
     },
     "fields": {
       "firstName": "Jina la Kwanza (Lazima)",
@@ -89,7 +91,9 @@
       "criminal": "Taarifa ya Historia ya Jinai",
       "criminalDesc": "Weka alama ikiwa kuna mtu yeyote katika kaya yako ana historia ya udanganyifu wa ustawi au vibali vya kukamatwa kwa makosa ya jinai.",
       "whyAsk": "Kwa nini tunauliza hili?",
-      "whyAskDesc": "Serikali ya jimbo inahitaji maswali haya ili kushughulikia maombi yako. Unaweza kuyaacha wazi ukipenda, lakini inaweza kuchelewesha maombi yako."
+      "whyAskDesc": "Serikali ya jimbo inahitaji maswali haya ili kushughulikia maombi yako. Unaweza kuyaacha wazi ukipenda, lakini inaweza kuchelewesha maombi yako.",
+      "signature": "Sahihi Yako (Lazima)",
+      "clear": "Futa"
     },
     "buttons": {
       "back": "Nyuma",
@@ -118,7 +122,8 @@
       "address": "Anwani inahitajika",
       "idRequired": "Upakiaji wa kitambulisho unahitajika",
       "idNumber": "Nambari ya kitambulisho inahitajika",
-      "generic": "Lazima"
+      "generic": "Lazima",
+      "signatureRequired": "Sahihi inahitajika"
     }
   },
   "Success": {

@@ -38,7 +38,9 @@
       "whoLivesWithYouDesc": "Mete non tout moun ki rete epi ki manje ansanm avè w.",
       "incomeMoneyDesc": "Di nou sou nenpòt lajan ou menm oswa moun k ap viv avè w jwenn.",
       "idPhotoDesc": "Pran yon foto ID ou. Sa ap ede nou travay pi vit.",
-      "finalDetailsDesc": "Kesyon si ou vle pou ede fini fòm ou an."
+      "finalDetailsDesc": "Kesyon si ou vle pou ede fini fòm ou an.",
+      "signature": "Siyen Fòm Ou",
+      "signatureDesc": "Tanpri siyen anba a pou fini aplikasyon w lan."
     },
     "fields": {
       "firstName": "Prenon (Obligatwa)",
@@ -89,7 +91,9 @@
       "criminal": "Deklarasyon Istwa Kriminèl",
       "criminalDesc": "Tcheke si gen nenpòt moun nan kay la ki gen yon istwa fwòd byennèt oswa manda pou krim.",
       "whyAsk": "Poukisa n ap mande sa?",
-      "whyAskDesc": "Leta mande kesyon sa yo pou trete aplikasyon w lan. Ou ka kite yo vid si w prefere, men sa ka rann aplikasyon w lan pran plis tan."
+      "whyAskDesc": "Leta mande kesyon sa yo pou trete aplikasyon w lan. Ou ka kite yo vid si w prefere, men sa ka rann aplikasyon w lan pran plis tan.",
+      "signature": "Siyati Ou (Obligatwa)",
+      "clear": "Efase"
     },
     "buttons": {
       "back": "Retounen",
@@ -118,7 +122,8 @@
       "address": "Adrès obligatwa",
       "idRequired": "Chaje ID a obligatwa",
       "idNumber": "Nimewo ID obligatwa",
-      "generic": "Obligatwa"
+      "generic": "Obligatwa",
+      "signatureRequired": "Siyati obligatwa"
     }
   },
   "Success": {

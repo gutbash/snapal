@@ -38,7 +38,9 @@
       "whoLivesWithYouDesc": "Listez toutes les personnes qui vivent et mangent avec vous.",
       "incomeMoneyDesc": "Dites-nous tout argent que vous ou vos colocataires recevez.",
       "idPhotoDesc": "Prenez une photo de votre pièce d'identité. Cela nous aide à travailler plus vite.",
-      "finalDetailsDesc": "Questions facultatives pour aider à finaliser votre formulaire."
+      "finalDetailsDesc": "Questions facultatives pour aider à finaliser votre formulaire.",
+      "signature": "Signez votre formulaire",
+      "signatureDesc": "Veuillez signer ci-dessous pour terminer votre demande."
     },
     "fields": {
       "firstName": "Prénom (Requis)",
@@ -89,7 +91,9 @@
       "criminal": "Déclaration d'antécédents criminels",
       "criminalDesc": "Cochez si quelqu'un dans votre foyer a des antécédents de fraude sociale ou des mandats d'arrêt pour crime.",
       "whyAsk": "Pourquoi demandons-nous cela ?",
-      "whyAskDesc": "L'État exige ces questions pour traiter votre demande. Vous pouvez les laisser vides si vous préférez, mais cela pourrait ralentir votre demande."
+      "whyAskDesc": "L'État exige ces questions pour traiter votre demande. Vous pouvez les laisser vides si vous préférez, mais cela pourrait ralentir votre demande.",
+      "signature": "Votre signature (Requis)",
+      "clear": "Effacer"
     },
     "buttons": {
       "back": "Retour",
@@ -118,7 +122,8 @@
       "address": "L'adresse est requise",
       "idRequired": "Le téléchargement de la pièce d'identité est requis",
       "idNumber": "Le numéro d'identité est requis",
-      "generic": "Requis"
+      "generic": "Requis",
+      "signatureRequired": "La signature est requise"
     }
   },
   "Success": {

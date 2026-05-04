@@ -38,7 +38,9 @@
       "whoLivesWithYouDesc": "Liệt kê tất cả những người sống và ăn cùng bạn.",
       "incomeMoneyDesc": "Cho chúng tôi biết về bất kỳ khoản tiền nào bạn hoặc người trong nhà nhận được.",
       "idPhotoDesc": "Chụp ảnh ID của bạn. Điều này giúp chúng tôi làm việc nhanh hơn.",
-      "finalDetailsDesc": "Các câu hỏi tùy chọn để hoàn tất đơn của bạn."
+      "finalDetailsDesc": "Các câu hỏi tùy chọn để hoàn tất đơn của bạn.",
+      "signature": "Ký tên vào mẫu của bạn",
+      "signatureDesc": "Vui lòng ký tên bên dưới để hoàn tất đơn đăng ký của bạn."
     },
     "fields": {
       "firstName": "Tên (Bắt buộc)",
@@ -89,7 +91,9 @@
       "criminal": "Tuyên bố tiền án tiền sự",
       "criminalDesc": "Đánh dấu nếu có bất kỳ ai trong hộ gia đình bạn có tiền sử gian lận phúc lợi hoặc lệnh truy nã tội phạm.",
       "whyAsk": "Tại sao chúng tôi hỏi điều này?",
-      "whyAskDesc": "Tiểu bang yêu cầu những câu hỏi này để xử lý đơn đăng ký của bạn. Bạn có thể để trống nếu muốn, nhưng điều đó có thể làm chậm quá trình xử lý đơn."
+      "whyAskDesc": "Tiểu bang yêu cầu những câu hỏi này để xử lý đơn đăng ký của bạn. Bạn có thể để trống nếu muốn, nhưng điều đó có thể làm chậm quá trình xử lý đơn.",
+      "signature": "Chữ ký của bạn (Bắt buộc)",
+      "clear": "Xóa"
     },
     "buttons": {
       "back": "Quay lại",
@@ -118,7 +122,8 @@
       "address": "Địa chỉ là bắt buộc",
       "idRequired": "Bắt buộc phải tải lên ID",
       "idNumber": "Số ID là bắt buộc",
-      "generic": "Bắt buộc"
+      "generic": "Bắt buộc",
+      "signatureRequired": "Cần có chữ ký"
     }
   },
   "Success": {

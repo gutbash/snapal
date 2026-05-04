@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -18,12 +18,108 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 
+function SignaturePad({ value, onChange, placeholder, clearLabel }: { 
+  value?: string, 
+  onChange: (val: string) => void,
+  placeholder: string,
+  clearLabel: string
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isDrawing, setIsDrawing] = useState(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * window.devicePixelRatio;
+    canvas.height = rect.height * window.devicePixelRatio;
+    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+  }, []);
+
+  const startDrawing = (e: React.MouseEvent | React.TouchEvent) => {
+    setIsDrawing(true);
+    draw(e);
+  };
+
+  const stopDrawing = () => {
+    setIsDrawing(false);
+    const canvas = canvasRef.current;
+    if (canvas) {
+      onChange(canvas.toDataURL('image/png'));
+    }
+  };
+
+  const draw = (e: React.MouseEvent | React.TouchEvent) => {
+    if (!isDrawing) return;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const rect = canvas.getBoundingClientRect();
+    let x, y;
+
+    if ('touches' in e) {
+      x = e.touches[0].clientX - rect.left;
+      y = e.touches[0].clientY - rect.top;
+    } else {
+      x = e.clientX - rect.left;
+      y = e.clientY - rect.top;
+    }
+
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+  };
+
+  const clear = () => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    onChange("");
+  };
+
+  return (
+    <div className="space-y-2">
+      <div className="relative border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 overflow-hidden touch-none">
+        <canvas
+          ref={canvasRef}
+          onMouseDown={startDrawing}
+          onMouseUp={stopDrawing}
+          onMouseMove={draw}
+          onTouchStart={startDrawing}
+          onTouchEnd={stopDrawing}
+          onTouchMove={draw}
+          className="w-full h-48 cursor-crosshair"
+        />
+        {!value && (
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-slate-400 font-medium">
+            {placeholder}
+          </div>
+        )}
+      </div>
+      <Button type="button" variant="outline" size="sm" onClick={clear}>
+        {clearLabel}
+      </Button>
+    </div>
+  );
+}
+
 export default function ApplyWizard() {
   const t = useTranslations('Apply');
   const locale = useLocale();
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState(1);
-  const totalSteps = 6;
+  const totalSteps = 7;
 
   const applySchema = useMemo(() => z.object({
     // Step 1: Basics
@@ -65,7 +161,7 @@ export default function ApplyWizard() {
     utilities: z.string().optional(),
     bankBalance: z.string().optional(),
 
-    // Step 6 (new): Additional Questions
+    // Step 6: Additional Questions
     voterRegistration: z.boolean().optional(),
     hasCriminalRecord: z.boolean().optional(),
     
@@ -75,6 +171,9 @@ export default function ApplyWizard() {
     documentLastName: z.string().min(1, t('errors.lastName')),
     documentDob: z.string().min(1, t('errors.dob')),
     documentIdNumber: z.string().min(1, t('errors.idNumber')),
+
+    // Step 7: Signature
+    signature: z.string().min(1, t('errors.signatureRequired')),
   }), [t]);
 
   type ApplyFormValues = z.infer<typeof applySchema>;
@@ -132,8 +231,9 @@ export default function ApplyWizard() {
     if (step === 4) fieldsToValidate = ["hasIncome", "monthlyIncome", "rentMortgage", "utilities", "bankBalance"];
     if (step === 5) fieldsToValidate = ["document", "documentFirstName", "documentLastName", "documentDob", "documentIdNumber"];
     if (step === 6) fieldsToValidate = ["voterRegistration", "hasCriminalRecord"];
+    if (step === 7) fieldsToValidate = ["signature"];
 
-    const isStepValid = await form.trigger(fieldsToValidate);
+    const isStepValid = await form.trigger(fieldsToValidate as any);
     if (isStepValid) {
       if (step === 1) {
         const values = form.getValues();
@@ -261,6 +361,7 @@ export default function ApplyWizard() {
               {step === 4 && t('steps.incomeMoney')}
               {step === 5 && t('steps.idPhoto')}
               {step === 6 && t('steps.finalDetails')}
+              {step === 7 && t('steps.signature')}
             </CardTitle>
             <div className="text-sm font-medium text-slate-400 bg-slate-50 px-3 py-1 rounded-full border">
               {t('steps.step', { step, total: totalSteps })}
@@ -273,6 +374,7 @@ export default function ApplyWizard() {
             {step === 4 && t('steps.incomeMoneyDesc')}
             {step === 5 && t('steps.idPhotoDesc')}
             {step === 6 && t('steps.finalDetailsDesc')}
+            {step === 7 && t('steps.signatureDesc')}
           </CardDescription>
         </CardHeader>
         
@@ -896,6 +998,35 @@ export default function ApplyWizard() {
                         </p>
                       </div>
                     </div>
+                  </div>
+                </div>
+              )}
+
+              {step === 7 && (
+                <div className="space-y-6">
+                  <FormField
+                    control={form.control}
+                    name="signature"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-slate-700 font-semibold">{t('fields.signature')}</FormLabel>
+                        <FormControl>
+                          <SignaturePad 
+                            value={field.value} 
+                            onChange={field.onChange}
+                            placeholder={t('fields.signature')}
+                            clearLabel={t('fields.clear')}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <p className="text-xs text-slate-500 italic">
+                      By signing above, I certify that all information provided is true and correct to the best of my knowledge. I understand that providing false information can lead to penalties or prosecution.
+                    </p>
                   </div>
                 </div>
               )}

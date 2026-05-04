@@ -38,7 +38,9 @@
       "whoLivesWithYouDesc": "Limal ñépp ñi dëkk ak yow te di lekk ak yow.",
       "incomeMoneyDesc": "Wax ñu ci koppar yu yow walla ñi nga dëkkal di jot.",
       "idPhotoDesc": "Nataalal sa kayitu karange. Loolu dina ñu jappale ñu liggéey bu gaaw.",
-      "finalDetailsDesc": "Ay laaj yu amul doole ngir jappale ñu matal sa dëkkalé bi."
+      "finalDetailsDesc": "Ay laaj yu amul doole ngir jappale ñu matal sa dëkkalé bi.",
+      "signature": "Sinyé sa sàrt",
+      "signatureDesc": "Sinyél ci suuf ngir pareel sa tàndu."
     },
     "fields": {
       "firstName": "Tur (Laaj na ko)",
@@ -89,7 +91,9 @@
       "criminal": "Sartu say xibaar yu yoon",
       "criminalDesc": "Cokkal bu fekke am na ci sa kër ku am yoon walla ku ñu sàkku ci wàllu sàcc kopparu ndimbal.",
       "whyAsk": "Lu tax ñuy laaj lii?",
-      "whyAskDesc": "Nguur gi moo laaj laaj yi ngir doxal sa sàkku-ndimbal bi. Mën nga ko bàyyi rekk bu la neexee, waaye mën na tax sa sàkku-ndimbal bi yeex."
+      "whyAskDesc": "Nguur gi moo laaj laaj yi ngir doxal sa sàkku-ndimbal bi. Mën nga ko bàyyi rekk bu la neexee, waaye mën na tax sa sàkku-ndimbal bi yeex.",
+      "signature": "Sa siñatiru (Laaj na ko)",
+      "clear": "Far"
     },
     "buttons": {
       "back": "Ginnaaw",
@@ -118,7 +122,8 @@
       "address": "Dëkkuwaay bi laaj na ko",
       "idRequired": "Nataalu kayitu karange laaj na ko",
       "idNumber": "Nimero kayitu karange laaj na ko",
-      "generic": "Laaj na ko"
+      "generic": "Laaj na ko",
+      "signatureRequired": "Siñatiru dafa war"
     }
   },
   "Success": {
