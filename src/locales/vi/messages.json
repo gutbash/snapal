@@ -92,6 +92,7 @@
       "criminalDesc": "Đánh dấu nếu có bất kỳ ai trong hộ gia đình bạn có tiền sử gian lận phúc lợi hoặc lệnh truy nã tội phạm.",
       "whyAsk": "Tại sao chúng tôi hỏi điều này?",
       "whyAskDesc": "Tiểu bang yêu cầu những câu hỏi này để xử lý đơn đăng ký của bạn. Bạn có thể để trống nếu muốn, nhưng điều đó có thể làm chậm quá trình xử lý đơn.",
+      "idNumber": "Số căn cước",
       "signature": "Chữ ký của bạn (Bắt buộc)",
       "clear": "Xóa"
     },

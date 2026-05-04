@@ -91,7 +91,10 @@
       "criminal": "Criminal History Statement",
       "criminalDesc": "Check if anyone in your household has a history of welfare fraud or felony warrants.",
       "whyAsk": "Why are we asking this?",
-      "whyAskDesc": "The state requires these questions to process your application. You can leave them blank if you prefer, but it might slow down your application."
+      "whyAskDesc": "The state requires these questions to process your application. You can leave them blank if you prefer, but it might slow down your application.",
+      "idNumber": "ID Number",
+      "signature": "Your Signature (Required)",
+      "clear": "Clear"
     },
     "buttons": {
       "back": "Back",

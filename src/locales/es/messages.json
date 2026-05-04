@@ -90,6 +90,7 @@
       "criminalDesc": "Marque si alguien en su hogar tiene antecedentes de fraude de bienestar o órdenes de arresto por delitos graves.",
       "whyAsk": "¿Por qué preguntamos esto?",
       "whyAskDesc": "El estado requiere estas preguntas para procesar su solicitud. Puede dejarlas en blanco si lo prefiere, pero podría retrasar su solicitud.",
+      "idNumber": "Número de Identificación",
       "signature": "Su firma (Obligatorio)",
       "clear": "Borrar"
     },

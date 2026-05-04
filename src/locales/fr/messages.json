@@ -92,6 +92,7 @@
       "criminalDesc": "Cochez si quelqu'un dans votre foyer a des antécédents de fraude sociale ou des mandats d'arrêt pour crime.",
       "whyAsk": "Pourquoi demandons-nous cela ?",
       "whyAskDesc": "L'État exige ces questions pour traiter votre demande. Vous pouvez les laisser vides si vous préférez, mais cela pourrait ralentir votre demande.",
+      "idNumber": "Numéro d'identité",
       "signature": "Votre signature (Requis)",
       "clear": "Effacer"
     },

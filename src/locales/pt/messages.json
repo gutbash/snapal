@@ -92,6 +92,7 @@
       "criminalDesc": "Marque se alguém em sua casa tiver histórico de fraude assistencial ou mandados por crimes graves.",
       "whyAsk": "Por que estamos perguntando isso?",
       "whyAskDesc": "O estado exige essas perguntas para processar sua solicitação. Você pode deixá-las em branco se preferir, mas isso pode atrasar o processo.",
+      "idNumber": "Número de Identidade",
       "signature": "Sua assinatura (Obrigatório)",
       "clear": "Limpar"
     },
