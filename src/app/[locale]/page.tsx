@@ -79,7 +79,7 @@ export default function Home() {
 
       <main className="flex-1 flex flex-col items-center justify-center p-6 md:p-12 max-w-4xl mx-auto w-full">
         <div className="text-center space-y-6 max-w-2xl mx-auto mb-12">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-primary leading-tight">
             {t('title').split('.')[0]}. <br className="hidden md:block" />
             <span className="text-secondary">{t('subtitle')}</span>
           </h2>
