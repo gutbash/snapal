@@ -80,7 +80,7 @@
       "monthlyIncome": "Total lajan chak mwa (Anvan taks)",
       "yes": "Wi",
       "no": "Non",
-      "idPhotoLabel": "Foto ID (Obligatwa)",
+      "idPhotoLabel": "Foto ID (Si ou vle)",
       "tapCamera": "Peze pou louvri kamera",
       "idDesc": "Lisans kondi oswa kat ID",
       "reading": "Ap li...",
@@ -118,7 +118,6 @@
       "sex": "Sèks obligatwa",
       "zipCode": "Kòd postal dwe gen egzakteman 5 chif",
       "address": "Adrès obligatwa",
-      "idRequired": "Chaje ID a obligatwa",
       "generic": "Obligatwa",
       "signatureRequired": "Siyati obligatwa"
     }

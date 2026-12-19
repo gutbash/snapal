@@ -80,7 +80,7 @@
       "monthlyIncome": "Mbooloo koppar yi ngeen di jot ci weer bi (Lataas yu ñu ciy nattu)",
       "yes": "Waw",
       "no": "Deet",
-      "idPhotoLabel": "Nataalu Kayitu Karange (Laaj na ko)",
+      "idPhotoLabel": "Nataalu Kayitu Karange (Mën na ñakk)",
       "tapCamera": "Cokk ngir ubil kamera bi",
       "idDesc": "Permi walla kayitu karange",
       "reading": "Mu ngi jàng...",
@@ -118,7 +118,6 @@
       "sex": "Gox bi laaj na ko",
       "zipCode": "Kod postaal bi fawu mu am 5 siffar",
       "address": "Dëkkuwaay bi laaj na ko",
-      "idRequired": "Nataalu kayitu karange laaj na ko",
       "generic": "Laaj na ko",
       "signatureRequired": "Siñatiru dafa war"
     }

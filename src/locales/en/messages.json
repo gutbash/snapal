@@ -80,7 +80,7 @@
       "monthlyIncome": "Total monthly money (Before taxes)",
       "yes": "Yes",
       "no": "No",
-      "idPhotoLabel": "Photo of ID (Required)",
+      "idPhotoLabel": "Photo of ID (Optional)",
       "tapCamera": "Tap to open camera",
       "idDesc": "Drivers license or ID card",
       "reading": "Reading...",
@@ -118,7 +118,6 @@
       "sex": "Sex is required",
       "zipCode": "ZIP code must be exactly 5 digits",
       "address": "Address is required",
-      "idRequired": "ID upload is required",
       "generic": "Required",
       "signatureRequired": "Signature is required"
     }

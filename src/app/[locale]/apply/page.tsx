@@ -174,8 +174,9 @@ export default function ApplyWizard() {
     voterRegistration: z.boolean().optional(),
     hasCriminalRecord: z.boolean().optional(),
     
-    // Step 5: Documents - Mandatory
-    document: z.any().refine((val) => val && val.length > 0, t('errors.idRequired')),
+    // Step 5: ID photo - optional. The state verifies identity separately,
+    // so applicants without an ID to hand can still file.
+    document: z.any().optional(),
 
     // Step 7: Signature
     signature: z.string().min(1, t('errors.signatureRequired')),

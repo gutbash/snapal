@@ -80,7 +80,7 @@
       "monthlyIncome": "Kala kaalis lebbi (Lande tagooji nattude)",
       "yes": "Eey",
       "no": "O'o",
-      "idPhotoLabel": "Natal ID (Ina waajibi)",
+      "idPhotoLabel": "Natal ID (Hene waawi ñakkude)",
       "tapCamera": "Meemu ngam ubdude kamera",
       "idDesc": "Permi walla karte ID",
       "reading": "Ina janga...",
@@ -118,7 +118,6 @@
       "sex": "Gorko/Debbo ina waajibi",
       "zipCode": "Kod postaal oo fawu waɗa siffar 5",
       "address": "Ñiiɓirde ndee ina waajibi",
-      "idRequired": "Neldude karte ID ina waajibi",
       "generic": "Ina waajibi",
       "signatureRequired": "Siinyu ina waajibi"
     }

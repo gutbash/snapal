@@ -80,7 +80,7 @@
       "monthlyIncome": "Jumla ya pesa ya kila mwezi (Kabla ya kodi)",
       "yes": "Ndiyo",
       "no": "Hapana",
-      "idPhotoLabel": "Picha ya Kitambulisho (Lazima)",
+      "idPhotoLabel": "Picha ya Kitambulisho (Hiari)",
       "tapCamera": "Gusa ili kufungua kamera",
       "idDesc": "Leseni ya udereva au kadi ya kitambulisho",
       "reading": "Inasoma...",
@@ -118,7 +118,6 @@
       "sex": "Jinsia inahitajika",
       "zipCode": "Nambari ya posta lazima iwe na tarakimu 5 haswa",
       "address": "Anwani inahitajika",
-      "idRequired": "Upakiaji wa kitambulisho unahitajika",
       "generic": "Lazima",
       "signatureRequired": "Sahihi inahitajika"
     }

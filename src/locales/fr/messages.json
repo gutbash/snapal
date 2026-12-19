@@ -80,7 +80,7 @@
       "monthlyIncome": "Revenu mensuel total (Avant impôts)",
       "yes": "Oui",
       "no": "Non",
-      "idPhotoLabel": "Photo d'identité (Requis)",
+      "idPhotoLabel": "Photo d'identité (Optionnel)",
       "tapCamera": "Appuyez pour ouvrir l'appareil photo",
       "idDesc": "Permis de conduire ou carte d'identité",
       "reading": "Lecture...",
@@ -118,7 +118,6 @@
       "sex": "Le sexe est requis",
       "zipCode": "Le code postal doit comporter exactement 5 chiffres",
       "address": "L'adresse est requise",
-      "idRequired": "Le téléchargement de la pièce d'identité est requis",
       "generic": "Requis",
       "signatureRequired": "La signature est requise"
     }

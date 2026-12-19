@@ -80,7 +80,7 @@
       "monthlyIncome": "每月总收入（税前）",
       "yes": "是",
       "no": "否",
-      "idPhotoLabel": "身份证照片（必填）",
+      "idPhotoLabel": "身份证照片（选填）",
       "tapCamera": "点击开启摄像头",
       "idDesc": "驾照或身份证卡",
       "reading": "正在读取...",
@@ -118,7 +118,6 @@
       "sex": "必须选择性别",
       "zipCode": "邮政编码必须是5位数字",
       "address": "必须填写地址",
-      "idRequired": "必须上传身份证照片",
       "generic": "必填",
       "signatureRequired": "必须签名"
     }

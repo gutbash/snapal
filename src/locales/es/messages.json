@@ -80,7 +80,7 @@
       "monthlyIncome": "Dinero mensual total (Antes de impuestos)",
       "yes": "Sí",
       "no": "No",
-      "idPhotoLabel": "Foto de Identificación (Obligatorio)",
+      "idPhotoLabel": "Foto de Identificación (Opcional)",
       "tapCamera": "Toque para abrir la cámara",
       "idDesc": "Licencia de conducir o tarjeta de identificación",
       "reading": "Leyendo...",
@@ -118,7 +118,6 @@
       "sex": "El sexo es obligatorio",
       "zipCode": "El código postal debe tener exactamente 5 dígitos",
       "address": "La dirección es obligatoria",
-      "idRequired": "Se requiere cargar la identificación",
       "generic": "Obligatorio",
       "signatureRequired": "La firma es obligatoria"
     }

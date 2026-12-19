@@ -80,7 +80,7 @@
       "monthlyIncome": "Tổng số tiền hàng tháng (Trước thuế)",
       "yes": "Có",
       "no": "Không",
-      "idPhotoLabel": "Ảnh ID (Bắt buộc)",
+      "idPhotoLabel": "Ảnh ID (Tùy chọn)",
       "tapCamera": "Chạm để mở camera",
       "idDesc": "Bằng lái xe hoặc thẻ ID",
       "reading": "Đang đọc...",
@@ -118,7 +118,6 @@
       "sex": "Giới tính là bắt buộc",
       "zipCode": "Mã ZIP phải có đúng 5 chữ số",
       "address": "Địa chỉ là bắt buộc",
-      "idRequired": "Bắt buộc phải tải lên ID",
       "generic": "Bắt buộc",
       "signatureRequired": "Cần có chữ ký"
     }
