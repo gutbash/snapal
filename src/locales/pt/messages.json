@@ -11,8 +11,8 @@
         "description": "Responda a algumas perguntas fáceis. Não usamos palavras difíceis."
       },
       "scanner": {
-        "title": "Foto do ID",
-        "description": "Tire uma foto do seu documento de identidade ou comprovantes de pagamento. A câmera do seu telefone é tudo o que você precisa."
+        "title": "Escaneie seu documento",
+        "description": "Escaneie o verso da sua carteira de motorista ou identidade estadual para preencher seus dados. Você só precisa da câmera do telefone."
       },
       "secure": {
         "title": "Seguro e Privado",
@@ -31,13 +31,11 @@
       "whereYouLive": "Onde você mora",
       "whoLivesWithYou": "Quem mora com você?",
       "incomeMoney": "Renda e Dinheiro",
-      "idPhoto": "Foto do ID",
       "finalDetails": "Detalhes Finais",
       "aboutYouDesc": "Conte-nos seu nome e como entrar em contato com você.",
       "whereYouLiveDesc": "Informe seu endereço na Pensilvânia.",
       "whoLivesWithYouDesc": "Liste todos que moram e comem com você.",
       "incomeMoneyDesc": "Conte-nos sobre qualquer dinheiro que você ou seus colegas de casa recebam.",
-      "idPhotoDesc": "Tire uma foto do seu documento de identidade. Ela fica no seu telefone e é adicionada ao seu formulário.",
       "finalDetailsDesc": "Perguntas opcionais para ajudar a finalizar seu formulário.",
       "signature": "Assine seu formulário",
       "signatureDesc": "Por favor, assine abaixo para finalizar sua inscrição."
@@ -80,11 +78,7 @@
       "monthlyIncome": "Dinheiro mensal total (Antes dos impostos)",
       "yes": "Sim",
       "no": "Não",
-      "idPhotoLabel": "Foto do ID (Opcional)",
-      "tapCamera": "Toque para abrir a câmera",
-      "idDesc": "Carteira de motorista ou cartão de identidade",
       "reading": "Lendo...",
-      "successTap": "Sucesso! Toque para alterar.",
       "voterReg": "Registro de Eleitor",
       "voterRegDesc": "Marque se deseja se registrar para votar ou atualizar seu registro.",
       "criminal": "Declaração de Antecedentes Criminais",
@@ -106,8 +100,6 @@
     "toasts": {
       "success": "Solicitação gerada com sucesso!",
       "error": "Erro: {error}",
-      "idVerified": "Foto adicionada ao seu formulário.",
-      "idFailed": "Não conseguimos ler essa foto. Tente de novo.",
       "scanSuccess": "Preenchemos seus dados. Por favor, confira.",
       "scanFailed": "Não conseguimos ler o código de barras. Tente de novo com mais luz ou digite seus dados."
     },
@@ -150,6 +142,7 @@
     "mailDesc": "Envie seu formulário impresso por correio para o escritório local do CAO da Filadélfia.",
     "person": "Pessoalmente",
     "personDesc": "Deixe-o em uma caixa de coleta do CAO da Filadélfia (aberta 24 horas por dia, 7 dias por semana).",
-    "backHome": "Voltar para o Início"
+    "backHome": "Voltar para o Início",
+    "identityNote": "O estado vai pedir uma prova de quem você é, como um documento com foto. A forma mais fácil de enviar é o aplicativo gratuito myCOMPASS PA."
   }
 }

@@ -11,8 +11,8 @@
         "description": "Reponn kèk kesyon fasil. Nou pa sèvi ak mo ki difisil."
       },
       "scanner": {
-        "title": "Foto ID",
-        "description": "Pran yon foto kat idantite w oswa fèy peman w. Kamera telefòn ou se sèl sa w bezwen."
+        "title": "Eskane kat idantite ou",
+        "description": "Eskane do lisans ou oswa kat idantite eta a pou ranpli enfòmasyon ou yo. Se kamera telefòn ou sèlman ou bezwen."
       },
       "secure": {
         "title": "Sekirize ak Prive",
@@ -31,13 +31,11 @@
       "whereYouLive": "Kote w rete",
       "whoLivesWithYou": "Kiyès ki rete avèk ou?",
       "incomeMoney": "Revni ak Lajan",
-      "idPhoto": "Foto ID",
       "finalDetails": "Dènye Detay yo",
       "aboutYouDesc": "Di nou non w ak fason pou nou kontakte w.",
       "whereYouLiveDesc": "Di nou adrès ou nan Pennsylvania.",
       "whoLivesWithYouDesc": "Mete non tout moun ki rete epi ki manje ansanm avè w.",
       "incomeMoneyDesc": "Di nou sou nenpòt lajan ou menm oswa moun k ap viv avè w jwenn.",
-      "idPhotoDesc": "Pran yon foto pyès idantite ou. Li rete sou telefòn ou epi li ajoute nan fòm ou.",
       "finalDetailsDesc": "Kesyon si ou vle pou ede fini fòm ou an.",
       "signature": "Siyen Fòm Ou",
       "signatureDesc": "Tanpri siyen anba a pou fini aplikasyon w lan."
@@ -80,11 +78,7 @@
       "monthlyIncome": "Total lajan chak mwa (Anvan taks)",
       "yes": "Wi",
       "no": "Non",
-      "idPhotoLabel": "Foto ID (Si ou vle)",
-      "tapCamera": "Peze pou louvri kamera",
-      "idDesc": "Lisans kondi oswa kat ID",
       "reading": "Ap li...",
-      "successTap": "Siksè! Peze pou chanje.",
       "voterReg": "Enskripsyon Elektoral",
       "voterRegDesc": "Tcheke si w vle enskri pou vote oswa mete enskripsyon w ajou.",
       "criminal": "Deklarasyon Istwa Kriminèl",
@@ -106,8 +100,6 @@
     "toasts": {
       "success": "Aplikasyon an fèt avèk siksè!",
       "error": "Erè: {error}",
-      "idVerified": "Foto a ajoute nan fòm ou.",
-      "idFailed": "Nou pa t kapab li foto sa a. Tanpri eseye ankò.",
       "scanSuccess": "Nou ranpli enfòmasyon ou yo. Tanpri verifye yo.",
       "scanFailed": "Nou pa t kapab li kòd ba a. Eseye ankò ak plis limyè, oswa tape enfòmasyon ou yo."
     },
@@ -150,6 +142,7 @@
     "mailDesc": "Voye fòm ou an ki enprime a pa lapòs nan biwo Philadelphia CAO ki pi pre w la.",
     "person": "An Pèsòn",
     "personDesc": "Depoze l nan yon bwat depozisyon Philadelphia CAO (louvri 24/24).",
-    "backHome": "Tounen nan Akèy"
+    "backHome": "Tounen nan Akèy",
+    "identityNote": "Leta ap mande ou prèv ki montre kiyès ou ye, tankou yon pyès idantite ak foto. Fason ki pi fasil pou voye li se aplikasyon gratis myCOMPASS PA a."
   }
 }

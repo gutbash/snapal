@@ -11,8 +11,8 @@
         "description": "Répondez à quelques questions faciles. Nous n'utilisons pas de mots compliqués."
       },
       "scanner": {
-        "title": "Photo d'identité",
-        "description": "Prenez une photo de votre pièce d'identité ou de vos fiches de paie. L'appareil photo de votre téléphone suffit."
+        "title": "Scannez votre pièce d'identité",
+        "description": "Scannez le dos de votre permis ou de votre carte d'identité de l'État pour remplir vos informations. L'appareil photo de votre téléphone suffit."
       },
       "secure": {
         "title": "Sécurisé & Privé",
@@ -31,13 +31,11 @@
       "whereYouLive": "Où vous habitez",
       "whoLivesWithYou": "Qui vit avec vous ?",
       "incomeMoney": "Revenus & Argent",
-      "idPhoto": "Photo d'identité",
       "finalDetails": "Détails finaux",
       "aboutYouDesc": "Dites-nous votre nom et comment vous joindre.",
       "whereYouLiveDesc": "Dites-nous votre adresse en Pennsylvanie.",
       "whoLivesWithYouDesc": "Listez toutes les personnes qui vivent et mangent avec vous.",
       "incomeMoneyDesc": "Dites-nous tout argent que vous ou vos colocataires recevez.",
-      "idPhotoDesc": "Prenez une photo de votre pièce d'identité. Elle reste sur votre téléphone et est ajoutée à votre formulaire.",
       "finalDetailsDesc": "Questions facultatives pour aider à finaliser votre formulaire.",
       "signature": "Signez votre formulaire",
       "signatureDesc": "Veuillez signer ci-dessous pour terminer votre demande."
@@ -80,11 +78,7 @@
       "monthlyIncome": "Revenu mensuel total (Avant impôts)",
       "yes": "Oui",
       "no": "Non",
-      "idPhotoLabel": "Photo d'identité (Optionnel)",
-      "tapCamera": "Appuyez pour ouvrir l'appareil photo",
-      "idDesc": "Permis de conduire ou carte d'identité",
       "reading": "Lecture...",
-      "successTap": "Succès ! Appuyez pour modifier.",
       "voterReg": "Inscription électorale",
       "voterRegDesc": "Cochez si vous souhaitez vous inscrire pour voter ou mettre à jour votre inscription.",
       "criminal": "Déclaration d'antécédents criminels",
@@ -106,8 +100,6 @@
     "toasts": {
       "success": "Demande générée avec succès !",
       "error": "Erreur : {error}",
-      "idVerified": "Photo ajoutée à votre formulaire.",
-      "idFailed": "Nous n'avons pas pu lire cette photo. Veuillez réessayer.",
       "scanSuccess": "Nous avons rempli vos informations. Veuillez les vérifier.",
       "scanFailed": "Nous n'avons pas pu lire le code-barres. Réessayez avec plus de lumière ou saisissez vos informations."
     },
@@ -150,6 +142,7 @@
     "mailDesc": "Envoyez votre formulaire imprimé par courrier à votre bureau CAO local de Philadelphie.",
     "person": "En personne",
     "personDesc": "Déposez-le dans une boîte de dépôt du CAO de Philadelphie (ouverte 24h/24, 7j/7).",
-    "backHome": "Retour à l'accueil"
+    "backHome": "Retour à l'accueil",
+    "identityNote": "L'État vous demandera une preuve de votre identité, comme une pièce d'identité avec photo. Le plus simple pour l'envoyer est l'application gratuite myCOMPASS PA."
   }
 }

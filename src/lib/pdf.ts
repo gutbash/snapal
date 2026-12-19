@@ -1,4 +1,4 @@
-import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { PDFDocument } from 'pdf-lib';
 import { formatUSPhone } from './phone';
 
 function base64ToBytes(base64: string) {
@@ -68,8 +68,6 @@ export async function generateApplicationPDF(data: {
   voterRegistration?: boolean;
   hasCriminalRecord?: boolean;
   signature?: string;
-  /** JPEG bytes of the applicant's photo ID, attached as proof of identity. */
-  idPhoto?: Uint8Array;
 }): Promise<Uint8Array> {
   const res = await fetch('/PA-600.pdf');
   if (!res.ok) throw new Error(`Could not load the form template (${res.status})`);
@@ -270,18 +268,6 @@ export async function generateApplicationPDF(data: {
   }
 
   form.flatten();
-
-  // Attach the photo ID as an extra page so proof of identity travels with the form.
-  if (data.idPhoto) {
-    const image = await pdfDoc.embedJpg(data.idPhoto);
-    const page = pdfDoc.addPage([612, 792]);
-    const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-    page.drawText('Proof of identity (photo ID)', { x: 54, y: 730, size: 14, font });
-    const scale = Math.min(504 / image.width, 640 / image.height, 1);
-    const width = image.width * scale;
-    const height = image.height * scale;
-    page.drawImage(image, { x: (612 - width) / 2, y: 710 - height, width, height });
-  }
 
   return pdfDoc.save();
 }

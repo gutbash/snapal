@@ -11,7 +11,6 @@ Consumer-friendly SNAP app assistant for Pennsylvania. Multilingual, mobile-firs
 ## Privacy Architecture
 Everything the applicant enters stays on their device.
 - The PA 600 is filled in the browser (`src/lib/pdf.ts`). There is no backend, database, or third-party API.
-- The ID photo is re-encoded on the device (`src/lib/id-photo.ts`) and attached to the PDF as proof of identity.
 - Optional autofill reads the barcode on the back of a license or state ID (`src/lib/id-barcode.ts`) with a self-hosted WebAssembly decoder. That photo is discarded after reading.
 - The finished PDF is held in memory only (`src/lib/application-store.ts`): no cookies, web storage, or disk.
 - A Content Security Policy (`next.config.ts`) restricts pages to this origin, so the browser blocks any attempt to send data elsewhere.

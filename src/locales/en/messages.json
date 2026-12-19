@@ -11,8 +11,8 @@
         "description": "Answer a few easy questions. We do not use hard words."
       },
       "scanner": {
-        "title": "ID Photo",
-        "description": "Take a photo of your ID or pay stubs. Your phone's camera is all you need."
+        "title": "Scan Your ID",
+        "description": "Scan the back of your license or state ID to fill in your details. Your phone's camera is all you need."
       },
       "secure": {
         "title": "Secure & Private",
@@ -31,14 +31,12 @@
       "whereYouLive": "Where you live",
       "whoLivesWithYou": "Who lives with you?",
       "incomeMoney": "Income & Money",
-      "idPhoto": "ID Photo",
       "finalDetails": "Final Details",
       "signature": "Sign Your Form",
       "aboutYouDesc": "Tell us your name and how to reach you.",
       "whereYouLiveDesc": "Tell us your address in Pennsylvania.",
       "whoLivesWithYouDesc": "List everyone who lives and eats food with you.",
       "incomeMoneyDesc": "Tell us about any money you or your housemates get.",
-      "idPhotoDesc": "Take a photo of your ID. It stays on your phone and is added to your form.",
       "finalDetailsDesc": "Optional questions to help finish your form.",
       "signatureDesc": "Please sign below to finish your application."
     },
@@ -80,11 +78,7 @@
       "monthlyIncome": "Total monthly money (Before taxes)",
       "yes": "Yes",
       "no": "No",
-      "idPhotoLabel": "Photo of ID (Optional)",
-      "tapCamera": "Tap to open camera",
-      "idDesc": "Drivers license or ID card",
       "reading": "Reading...",
-      "successTap": "Success! Tap to change.",
       "voterReg": "Voter Registration",
       "voterRegDesc": "Check if you want to register to vote or update your registration.",
       "criminal": "Criminal History Statement",
@@ -106,8 +100,6 @@
     "toasts": {
       "success": "Application generated successfully!",
       "error": "Error: {error}",
-      "idVerified": "Photo added to your form.",
-      "idFailed": "We could not read that photo. Please try again.",
       "scanSuccess": "We filled in your details. Please check them.",
       "scanFailed": "We could not read the barcode. Try again with more light, or type your details."
     },
@@ -150,6 +142,7 @@
     "mailDesc": "Mail your printed form to your local Philadelphia CAO office.",
     "person": "In Person",
     "personDesc": "Drop it off at a Philadelphia CAO drop box (open 24/7).",
-    "backHome": "Back to Home"
+    "backHome": "Back to Home",
+    "identityNote": "The state will ask for proof of who you are, like a photo ID. The easiest way to send it is the free myCOMPASS PA app."
   }
 }

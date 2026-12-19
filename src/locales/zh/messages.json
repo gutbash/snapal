@@ -11,8 +11,8 @@
         "description": "用简单的语言回答几个问题。没有令人困惑的政府术语。"
       },
       "scanner": {
-        "title": "文档扫描仪",
-        "description": "只需用手机摄像头拍下您的身份证和工资单。剩下的交给我们。"
+        "title": "扫描证件",
+        "description": "扫描驾照或州身份证的背面，即可自动填写您的信息。只需要手机相机。"
       },
       "secure": {
         "title": "安全隐私",
@@ -31,13 +31,11 @@
       "whereYouLive": "居住地址",
       "whoLivesWithYou": "共同居住者",
       "incomeMoney": "收入与资产",
-      "idPhoto": "身份证照片",
       "finalDetails": "最后细节",
       "aboutYouDesc": "请告诉我们您的姓名以及如何联系您。",
       "whereYouLiveDesc": "请提供您在宾夕法尼亚州的地址。",
       "whoLivesWithYouDesc": "列出所有与您居住并共同用餐的人。",
       "incomeMoneyDesc": "请告知您或您的室友获得的任何资金收入。",
-      "idPhotoDesc": "请给您的身份证件拍照。照片只留在您的手机上，并会加到您的表格中。",
       "finalDetailsDesc": "可选问题，以帮助完成您的表格。",
       "signature": "签署您的表格",
       "signatureDesc": "请在下面签名以完成您的申请。"
@@ -80,11 +78,7 @@
       "monthlyIncome": "每月总收入（税前）",
       "yes": "是",
       "no": "否",
-      "idPhotoLabel": "身份证照片（选填）",
-      "tapCamera": "点击开启摄像头",
-      "idDesc": "驾照或身份证卡",
       "reading": "正在读取...",
-      "successTap": "成功！点击以更换。",
       "voterReg": "选民登记",
       "voterRegDesc": "如果您想登记投票或更新您的登记信息，请勾选。",
       "criminal": "刑事纪录声明",
@@ -106,8 +100,6 @@
     "toasts": {
       "success": "申请表生成成功！",
       "error": "错误：{error}",
-      "idVerified": "照片已加到您的表格中。",
-      "idFailed": "我们无法读取这张照片。请再试一次。",
       "scanSuccess": "我们已填好您的信息。请检查。",
       "scanFailed": "我们无法读取条形码。请在更亮的地方再试一次，或手动填写。"
     },
@@ -150,6 +142,7 @@
     "mailDesc": "将打印好的表格邮寄到您当地的费城 CAO 办公室。",
     "person": "亲临提交",
     "personDesc": "将其投入费城 CAO 的投递箱（24/7 开放）。",
-    "backHome": "返回首页"
+    "backHome": "返回首页",
+    "identityNote": "州政府会要求您提供身份证明，例如带照片的证件。最简单的提交方式是使用免费的 myCOMPASS PA 应用。"
   }
 }

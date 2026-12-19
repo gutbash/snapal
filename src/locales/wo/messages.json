@@ -11,8 +11,8 @@
         "description": "Tontu ci ay laaj yu yomb. Duñu jëfandiko baat yu rëy."
       },
       "scanner": {
-        "title": "Nataalu Kayitu Karange",
-        "description": "Nataalal sa kayitu karange walla sa nijaayu pay. Sa kamera telepon rekk la laaj."
+        "title": "Eskaneel sa kàrt dàntite",
+        "description": "Eskaneel ginnaaw sa permi walla sa kàrt dàntite bu nguur gi ngir bind sa xibaar. Kamera sa telefon rekk nga soxla."
       },
       "secure": {
         "title": "Wóor na & Sutura na",
@@ -31,13 +31,11 @@
       "whereYouLive": "Fa nga dëkk",
       "whoLivesWithYou": "Ñan ñoo dëkk ak yow?",
       "incomeMoney": "Koppar yu duggaat",
-      "idPhoto": "Nataalu Kayitu Karange",
       "finalDetails": "Xibaar yu mujj yi",
       "aboutYouDesc": "Wax ñu sa tur ak nan lañu la mën a jote.",
       "whereYouLiveDesc": "Wax ñu sa dëkkuwaay ci Pennsylvania.",
       "whoLivesWithYouDesc": "Limal ñépp ñi dëkk ak yow te di lekk ak yow.",
       "incomeMoneyDesc": "Wax ñu ci koppar yu yow walla ñi nga dëkkal di jot.",
-      "idPhotoDesc": "Jëlal nataalu sa kàrt dàntite. Dafay des ci sa telefon te dañu koy yokk ci sa formulaire.",
       "finalDetailsDesc": "Ay laaj yu amul doole ngir jappale ñu matal sa dëkkalé bi.",
       "signature": "Sinyé sa sàrt",
       "signatureDesc": "Sinyél ci suuf ngir pareel sa tàndu."
@@ -80,11 +78,7 @@
       "monthlyIncome": "Mbooloo koppar yi ngeen di jot ci weer bi (Lataas yu ñu ciy nattu)",
       "yes": "Waw",
       "no": "Deet",
-      "idPhotoLabel": "Nataalu Kayitu Karange (Mën na ñakk)",
-      "tapCamera": "Cokk ngir ubil kamera bi",
-      "idDesc": "Permi walla kayitu karange",
       "reading": "Mu ngi jàng...",
-      "successTap": "Bax na! Cokk ngir soppi.",
       "voterReg": "Bindu ngir wote",
       "voterRegDesc": "Cokkal bu fekke bëgg nga bindi walla soppi sa nattal-wote.",
       "criminal": "Sartu say xibaar yu yoon",
@@ -106,8 +100,6 @@
     "toasts": {
       "success": "Sàkku-ndimbal bi mat na!",
       "error": "Njuumte: {error}",
-      "idVerified": "Yokk nañu nataal bi ci sa formulaire.",
-      "idFailed": "Mënunu woon jàng nataal boobu. Jéemaatal.",
       "scanSuccess": "Bind nanu sa xibaar. Seetaatal ko.",
       "scanFailed": "Mënunu woon jàng kod-baar bi. Jéemaatal ci leer gu gën, walla nga bind sa xibaar."
     },
@@ -150,6 +142,7 @@
     "mailDesc": "Yonneel sa dëkkalé bi nga imprime ci lataar ci bérëbu Philadelphia CAO bi la gën a jege.",
     "person": "Yow ci sa bopp",
     "personDesc": "Yobbu ko ci bérëbu Philadelphia CAO (uuju 24h/24).",
-    "backHome": "Dellu ci Njàlbéen bi"
+    "backHome": "Dellu ci Njàlbéen bi",
+    "identityNote": "Nguur gi dina la laaj firnde ju wone ki nga doon, ni kàrt dàntite bu am nataal. Yoon wi gën a yomb ngir yónnee ko mooy aplikaasioŋ myCOMPASS PA bi, te du fey."
   }
 }

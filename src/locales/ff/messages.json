@@ -11,8 +11,8 @@
         "description": "Jaabo naamne weeɓɗe seeɗa. Min kuutortaako kelme tiiɗɗe."
       },
       "scanner": {
-        "title": "Natal ID",
-        "description": "Heɓ natal karte maa walla jantiije njoɓdi maa. Kamera telefon maa ko kañum tan njiɗ-ɗaa."
+        "title": "Eskanu kartal maa dantite",
+        "description": "Eskanu caggal permi maa walla kartal maa dantite laamu ngam winndude humpito maa. Ko kameraa telefoŋ maa tan haani."
       },
       "secure": {
         "title": "Hoolnaare & Sutura",
@@ -31,13 +31,11 @@
       "whereYouLive": "Ɗo njoddi-ɗaa",
       "whoLivesWithYou": "Hol ɓe njoddi-ɗon?",
       "incomeMoney": "Ngalu & Kaalis",
-      "idPhoto": "Natal ID",
       "finalDetails": "Kabaaruuji gadiɗi",
       "aboutYouDesc": "Haalan min innde maa e no min njottorto-ma.",
       "whereYouLiveDesc": "Haalan min ñiiɓirde maa e Pennsylvania.",
       "whoLivesWithYouDesc": "Doggol kala mo njoddi-ɗon kadi nyaamdata-ɗon.",
       "incomeMoneyDesc": "Haalan min baɗte kaalis mo nganndu-ɗaa walla ɓe njoddi-ɗon ina heɓa.",
-      "idPhotoDesc": "Ƴettu natal kartal maa dantite. Ngal heddoto e telefoŋ maa, ngal ɓeydete e formileer maa.",
       "finalDetailsDesc": "Naamne cuɓaaɗe ngam wallude hantude deftere maa.",
       "signature": "Siinyu mbindu maa",
       "signatureDesc": "Tiiɗno siinyu les ɗoo mbele a timmina ɗaɓɓannde maa."
@@ -80,11 +78,7 @@
       "monthlyIncome": "Kala kaalis lebbi (Lande tagooji nattude)",
       "yes": "Eey",
       "no": "O'o",
-      "idPhotoLabel": "Natal ID (Hene waawi ñakkude)",
-      "tapCamera": "Meemu ngam ubdude kamera",
-      "idDesc": "Permi walla karte ID",
       "reading": "Ina janga...",
-      "successTap": "Ina hanti! Meemu ngam waylude.",
       "voterReg": "Winnditande woote",
       "voterRegDesc": "Maanto so a njiɗi winnditaade ngam wootude walla waylude winnditande maa.",
       "criminal": "Kabaaruuji jowitiiɗi e sariya",
@@ -106,8 +100,6 @@
     "toasts": {
       "success": "Ɗaɓɓannde ndee hantiima no moƴƴi!",
       "error": "Juumre: {error}",
-      "idVerified": "Natal ngal ɓeydaama e formileer maa.",
-      "idFailed": "Min mbaawaani tarde ngal natal. Tiiɗno fuɗɗito.",
       "scanSuccess": "Min mbinndii humpito maa. Tiiɗno ƴeewto ɗum.",
       "scanFailed": "Min mbaawaani tarde kod-baar oo. Fuɗɗito e nokku ɓurɗo jalbude, walla winndu humpito maa."
     },
@@ -150,6 +142,7 @@
     "mailDesc": "Neldu deftere maa nde mbindu-ɗaa ndee e ɓatake e biro Philadelphia CAO ɓurɗo ma ɓadaade.",
     "person": "An e koye maa",
     "personDesc": "Nabbinal ɗum e kase Philadelphia CAO (ina ubti hojom 24/24).",
-    "backHome": "Rutto e Fuɗɗoode"
+    "backHome": "Rutto e Fuɗɗoode",
+    "identityNote": "Laamu ngu naamnoto ma seedantaagal hollirngal mo ngon-ɗaa, hono kartal dantite jogiingal natal. Laawol ɓurngol weeɓde ngam neldude ɗum ko aplikaasioŋ myCOMPASS PA, mo yoɓetaake."
   }
 }

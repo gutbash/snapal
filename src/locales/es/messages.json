@@ -11,8 +11,8 @@
         "description": "Responda algunas preguntas en lenguaje sencillo. Sin jerga gubernamental confusa."
       },
       "scanner": {
-        "title": "Escáner de Documentos",
-        "description": "Simplemente tome una foto de su identificación y recibos de pago con su teléfono. Nosotros nos encargamos del resto."
+        "title": "Escanee su identificación",
+        "description": "Escanee el reverso de su licencia o identificación estatal para llenar sus datos. Solo necesita la cámara de su teléfono."
       },
       "secure": {
         "title": "Seguro y Privado",
@@ -31,13 +31,11 @@
       "whereYouLive": "¿Dónde vive?",
       "whoLivesWithYou": "¿Quién vive con usted?",
       "incomeMoney": "Ingresos y Dinero",
-      "idPhoto": "Foto de Identificación",
       "finalDetails": "Detalles Finales",
       "aboutYouDesc": "Díganos su nombre y cómo contactarlo.",
       "whereYouLiveDesc": "Díganos su dirección en Pensilvania.",
       "whoLivesWithYouDesc": "Enumere a todas las personas que viven y comen con usted.",
       "incomeMoneyDesc": "Díganos sobre el dinero que recibe usted o sus compañeros de casa.",
-      "idPhotoDesc": "Tome una foto de su identificación. Se queda en su teléfono y se agrega a su formulario.",
       "finalDetailsDesc": "Preguntas opcionales para ayudar a terminar su formulario.",
       "signature": "Firme su formulario",
       "signatureDesc": "Firme abajo para terminar su solicitud."
@@ -80,11 +78,7 @@
       "monthlyIncome": "Dinero mensual total (Antes de impuestos)",
       "yes": "Sí",
       "no": "No",
-      "idPhotoLabel": "Foto de Identificación (Opcional)",
-      "tapCamera": "Toque para abrir la cámara",
-      "idDesc": "Licencia de conducir o tarjeta de identificación",
       "reading": "Leyendo...",
-      "successTap": "¡Éxito! Toque para cambiar.",
       "voterReg": "Registro de Votantes",
       "voterRegDesc": "Marque si desea registrarse para votar o actualizar su registro.",
       "criminal": "Declaración de Antecedentes Penales",
@@ -106,8 +100,6 @@
     "toasts": {
       "success": "¡Solicitud generada con éxito!",
       "error": "Error: {error}",
-      "idVerified": "Foto agregada a su formulario.",
-      "idFailed": "No pudimos leer esa foto. Inténtelo de nuevo.",
       "scanSuccess": "Llenamos sus datos. Por favor revíselos.",
       "scanFailed": "No pudimos leer el código de barras. Inténtelo de nuevo con más luz o escriba sus datos."
     },
@@ -150,6 +142,7 @@
     "mailDesc": "Envíe por correo su formulario impreso a su oficina local de la CAO de Filadelfia.",
     "person": "En Persona",
     "personDesc": "Entréguelo en un buzón de la CAO de Filadelfia (abierto las 24 horas, los 7 días de la semana).",
-    "backHome": "Volver al Inicio"
+    "backHome": "Volver al Inicio",
+    "identityNote": "El estado le pedirá una prueba de quién es usted, como una identificación con foto. La forma más fácil de enviarla es la aplicación gratuita myCOMPASS PA."
   }
 }

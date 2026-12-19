@@ -83,6 +83,10 @@ export default function SuccessPage() {
               </li>
             </ul>
           </div>
+
+          <p className="text-sm text-slate-700 bg-white p-3 rounded shadow-sm border border-slate-100">
+            {t('identityNote')}
+          </p>
         </div>
       </div>
 

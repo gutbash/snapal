@@ -11,8 +11,8 @@
         "description": "Trả lời một vài câu hỏi dễ. Chúng tôi không dùng từ khó."
       },
       "scanner": {
-        "title": "Ảnh ID",
-        "description": "Chụp ảnh ID hoặc cuống lương của bạn. Chỉ cần camera điện thoại là đủ."
+        "title": "Quét giấy tờ của bạn",
+        "description": "Quét mặt sau bằng lái xe hoặc thẻ căn cước tiểu bang để điền thông tin của bạn. Bạn chỉ cần máy ảnh trên điện thoại."
       },
       "secure": {
         "title": "An toàn & Riêng tư",
@@ -31,13 +31,11 @@
       "whereYouLive": "Nơi bạn sống",
       "whoLivesWithYou": "Ai sống cùng bạn?",
       "incomeMoney": "Thu nhập & Tiền bạc",
-      "idPhoto": "Ảnh ID",
       "finalDetails": "Chi tiết cuối cùng",
       "aboutYouDesc": "Cho chúng tôi biết tên và cách liên lạc với bạn.",
       "whereYouLiveDesc": "Cho chúng tôi biết địa chỉ của bạn ở Pennsylvania.",
       "whoLivesWithYouDesc": "Liệt kê tất cả những người sống và ăn cùng bạn.",
       "incomeMoneyDesc": "Cho chúng tôi biết về bất kỳ khoản tiền nào bạn hoặc người trong nhà nhận được.",
-      "idPhotoDesc": "Chụp ảnh giấy tờ tùy thân của bạn. Ảnh ở lại trên điện thoại của bạn và được thêm vào đơn.",
       "finalDetailsDesc": "Các câu hỏi tùy chọn để hoàn tất đơn của bạn.",
       "signature": "Ký tên vào mẫu của bạn",
       "signatureDesc": "Vui lòng ký tên bên dưới để hoàn tất đơn đăng ký của bạn."
@@ -80,11 +78,7 @@
       "monthlyIncome": "Tổng số tiền hàng tháng (Trước thuế)",
       "yes": "Có",
       "no": "Không",
-      "idPhotoLabel": "Ảnh ID (Tùy chọn)",
-      "tapCamera": "Chạm để mở camera",
-      "idDesc": "Bằng lái xe hoặc thẻ ID",
       "reading": "Đang đọc...",
-      "successTap": "Thành công! Chạm để thay đổi.",
       "voterReg": "Đăng ký cử tri",
       "voterRegDesc": "Đánh dấu nếu bạn muốn đăng ký bỏ phiếu hoặc cập nhật đăng ký của mình.",
       "criminal": "Tuyên bố tiền án tiền sự",
@@ -106,8 +100,6 @@
     "toasts": {
       "success": "Đã tạo đơn đăng ký thành công!",
       "error": "Lỗi: {error}",
-      "idVerified": "Đã thêm ảnh vào đơn của bạn.",
-      "idFailed": "Chúng tôi không đọc được ảnh đó. Vui lòng thử lại.",
       "scanSuccess": "Chúng tôi đã điền thông tin của bạn. Vui lòng kiểm tra lại.",
       "scanFailed": "Chúng tôi không đọc được mã vạch. Hãy thử lại ở nơi sáng hơn, hoặc tự nhập thông tin."
     },
@@ -150,6 +142,7 @@
     "mailDesc": "Gửi đơn đã in của bạn đến văn phòng Philadelphia CAO tại địa phương.",
     "person": "Trực tiếp",
     "personDesc": "Gửi tại thùng thư của Philadelphia CAO (mở cửa 24/7).",
-    "backHome": "Quay lại Trang chủ"
+    "backHome": "Quay lại Trang chủ",
+    "identityNote": "Tiểu bang sẽ yêu cầu giấy tờ chứng minh bạn là ai, chẳng hạn như giấy tờ tùy thân có ảnh. Cách dễ nhất để gửi là dùng ứng dụng miễn phí myCOMPASS PA."
   }
 }
