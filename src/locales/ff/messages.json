@@ -125,8 +125,13 @@
     },
     "scan": {
       "title": "Aɗa jogii permi walla kartal dantite laamu?",
-      "description": "Ƴettu natal kod-baar gonɗo caggal kartal ngal. Min mbinndante innde maa e ñiiɓirde maa. Natal ngal heddoto e telefoŋ maa.",
-      "button": "Eskanu caggal kartal am"
+      "description": "Tiindin kameraa oo e kod-baar gonɗo caggal kartal ngal. Min mbinndante innde maa e ñiiɓirde maa. Hay huunde yaltataa e telefoŋ maa.",
+      "button": "Eskanu caggal kartal am",
+      "hint": "Jogo kod-baar gonɗo caggal kartal maa nder kaare oo.",
+      "cancel": "Haaytu",
+      "usePhoto": "Ƴettu natal",
+      "cameraError": "Min mbaawaani udditde kameraa oo. Aɗa waawi ƴettude natal.",
+      "light": "Fooyre"
     }
   },
   "Success": {

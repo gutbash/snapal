@@ -125,8 +125,13 @@
     },
     "scan": {
       "title": "Avez-vous un permis de conduire ou une carte d'identité de l'État ?",
-      "description": "Prenez une photo du code-barres au dos. Nous remplirons votre nom et votre adresse pour vous. La photo reste sur votre téléphone.",
-      "button": "Scanner le dos de ma pièce d'identité"
+      "description": "Pointez l'appareil photo vers le code-barres au dos. Nous remplirons votre nom et votre adresse pour vous. Rien ne quitte votre téléphone.",
+      "button": "Scanner le dos de ma pièce d'identité",
+      "hint": "Gardez le code-barres au dos de votre pièce d'identité dans le cadre.",
+      "cancel": "Annuler",
+      "usePhoto": "Prendre une photo",
+      "cameraError": "Nous n'avons pas pu ouvrir l'appareil photo. Vous pouvez prendre une photo.",
+      "light": "Lumière"
     }
   },
   "Success": {

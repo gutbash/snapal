@@ -125,8 +125,13 @@
     },
     "scan": {
       "title": "Bạn có bằng lái xe hoặc thẻ căn cước tiểu bang không?",
-      "description": "Chụp ảnh mã vạch ở mặt sau. Chúng tôi sẽ điền tên và địa chỉ giúp bạn. Ảnh ở lại trên điện thoại của bạn.",
-      "button": "Quét mặt sau giấy tờ của tôi"
+      "description": "Hướng máy ảnh vào mã vạch ở mặt sau. Chúng tôi sẽ điền tên và địa chỉ giúp bạn. Không có gì rời khỏi điện thoại của bạn.",
+      "button": "Quét mặt sau giấy tờ của tôi",
+      "hint": "Giữ mã vạch ở mặt sau giấy tờ của bạn nằm trong khung.",
+      "cancel": "Hủy",
+      "usePhoto": "Chụp ảnh thay thế",
+      "cameraError": "Chúng tôi không mở được máy ảnh. Bạn có thể chụp ảnh thay thế.",
+      "light": "Đèn"
     }
   },
   "Success": {

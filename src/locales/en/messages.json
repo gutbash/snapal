@@ -125,8 +125,13 @@
     },
     "scan": {
       "title": "Have a driver's license or state ID?",
-      "description": "Take a photo of the barcode on the back. We will fill in your name and address for you. The photo stays on your phone.",
-      "button": "Scan the back of my ID"
+      "description": "Point your camera at the barcode on the back. We will fill in your name and address for you. Nothing leaves your phone.",
+      "button": "Scan the back of my ID",
+      "hint": "Hold the barcode on the back of your ID inside the box.",
+      "cancel": "Cancel",
+      "usePhoto": "Take a photo instead",
+      "cameraError": "We could not open the camera. You can take a photo instead.",
+      "light": "Light"
     }
   },
   "Success": {

@@ -14,6 +14,8 @@ import { Camera, FileCheck, HelpCircle, Plus, Trash2, Info, ScanLine } from "luc
 import { generateApplicationPDF } from "@/lib/pdf";
 import { prepareIdPhoto } from "@/lib/id-photo";
 import { scanIdBarcode } from "@/lib/id-barcode";
+import type { IdBarcodeData } from "@/lib/aamva";
+import { BarcodeScanner } from "@/components/barcode-scanner";
 import { normalizeUSPhone, formatUSPhone } from "@/lib/phone";
 import { checkSnapEligibility } from "@/lib/eligibility";
 import { setGeneratedPdf } from "@/lib/application-store";
@@ -106,7 +108,7 @@ function SignaturePad({ value, onChange, placeholder, clearLabel }: {
           onTouchMove={draw}
           className="w-full h-48 cursor-crosshair"
         />
-        {!value && (
+        {!value && !isDrawing && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-slate-400 font-medium">
             {placeholder}
           </div>
@@ -195,6 +197,8 @@ export default function ApplyWizard() {
   const [fileName, setFileName] = useState<string | null>(null);
   const idPhotoRef = useRef<Uint8Array | null>(null);
   const [isScanning, setIsScanning] = useState(false);
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const barcodePhotoInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
   const form = useForm<ApplyFormValues>({
@@ -287,7 +291,21 @@ export default function ApplyWizard() {
     }
   };
 
-  const handleBarcodeScan = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const applyIdData = (id: IdBarcodeData) => {
+    const fill = (name: "firstName" | "lastName" | "dob" | "sex" | "address" | "zipCode", value?: string) => {
+      if (value) form.setValue(name, value, { shouldValidate: true, shouldDirty: true });
+    };
+    fill("firstName", id.firstName);
+    fill("lastName", id.lastName);
+    fill("dob", id.dob);
+    fill("sex", id.sex);
+    fill("address", id.address);
+    fill("zipCode", id.zipCode);
+    toast.success(t('toasts.scanSuccess'));
+  };
+
+  // Fallback when the live camera is unavailable: read a single photo.
+  const handleBarcodePhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const photo = e.target.files?.[0];
     e.target.value = "";
     if (!photo) return;
@@ -295,20 +313,8 @@ export default function ApplyWizard() {
     try {
       // Decoded on this device. The photo is not uploaded or kept.
       const id = await scanIdBarcode(photo);
-      if (!id) {
-        toast.error(t('toasts.scanFailed'));
-        return;
-      }
-      const fill = (name: "firstName" | "lastName" | "dob" | "sex" | "address" | "zipCode", value?: string) => {
-        if (value) form.setValue(name, value, { shouldValidate: true, shouldDirty: true });
-      };
-      fill("firstName", id.firstName);
-      fill("lastName", id.lastName);
-      fill("dob", id.dob);
-      fill("sex", id.sex);
-      fill("address", id.address);
-      fill("zipCode", id.zipCode);
-      toast.success(t('toasts.scanSuccess'));
+      if (id) applyIdData(id);
+      else toast.error(t('toasts.scanFailed'));
     } catch {
       toast.error(t('toasts.scanFailed'));
     } finally {
@@ -399,23 +405,40 @@ export default function ApplyWizard() {
                         <p className="text-sm text-slate-600 mt-1">{t('scan.description')}</p>
                       </div>
                     </div>
-                    <label
-                      htmlFor="id-barcode-scan"
-                      aria-busy={isScanning}
-                      className={`flex items-center justify-center gap-2 w-full h-12 rounded-lg border border-primary bg-white text-primary font-semibold cursor-pointer hover:bg-primary/5 focus-within:ring-2 focus-within:ring-primary ${isScanning ? 'opacity-60 pointer-events-none' : ''}`}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full h-12 border-primary bg-white text-primary font-semibold hover:bg-primary/5 hover:text-primary"
+                      disabled={isScanning}
+                      onClick={() => setScannerOpen(true)}
                     >
-                      <Camera className="w-5 h-5" aria-hidden="true" />
+                      <Camera className="w-5 h-5 mr-2" aria-hidden="true" />
                       {isScanning ? t('fields.reading') : t('scan.button')}
-                      <input
-                        id="id-barcode-scan"
-                        type="file"
-                        accept="image/*"
-                        capture="environment"
-                        className="sr-only"
-                        disabled={isScanning}
-                        onChange={handleBarcodeScan}
+                    </Button>
+                    <input
+                      ref={barcodePhotoInputRef}
+                      id="id-barcode-scan"
+                      type="file"
+                      accept="image/*"
+                      capture="environment"
+                      className="sr-only"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      onChange={handleBarcodePhoto}
+                    />
+                    {scannerOpen && (
+                      <BarcodeScanner
+                        onResult={(id) => {
+                          setScannerOpen(false);
+                          applyIdData(id);
+                        }}
+                        onClose={() => setScannerOpen(false)}
+                        onUsePhoto={() => {
+                          setScannerOpen(false);
+                          barcodePhotoInputRef.current?.click();
+                        }}
                       />
-                    </label>
+                    )}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField

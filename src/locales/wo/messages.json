@@ -125,8 +125,13 @@
     },
     "scan": {
       "title": "Ndax am nga permi walla kàrt dàntite bu nguur gi?",
-      "description": "Jëlal nataalu kod-baar bi nekk ci ginnaaw kàrt bi. Dinanu la bindal sa tur ak sa adrees. Nataal bi dafay des ci sa telefon.",
-      "button": "Eskaneel ginnaaw sama kàrt"
+      "description": "Jubal kamera bi ci kod-baar bi nekk ci ginnaaw kàrt bi. Dinanu la bindal sa tur ak sa adrees. Dara du génn sa telefon.",
+      "button": "Eskaneel ginnaaw sama kàrt",
+      "hint": "Téyeel kod-baar bi nekk ci ginnaaw sa kàrt ci biir kare bi.",
+      "cancel": "Neenal",
+      "usePhoto": "Jël nataal",
+      "cameraError": "Mënunu woon ubbi kamera bi. Mën nga jël nataal.",
+      "light": "Leer"
     }
   },
   "Success": {

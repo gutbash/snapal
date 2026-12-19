@@ -125,8 +125,13 @@
     },
     "scan": {
       "title": "Je, una leseni ya udereva au kitambulisho cha jimbo?",
-      "description": "Piga picha ya msimbo pau ulio nyuma ya kitambulisho. Tutakujazia jina na anwani yako. Picha inabaki kwenye simu yako.",
-      "button": "Changanua nyuma ya kitambulisho changu"
+      "description": "Elekeza kamera kwenye msimbo pau ulio nyuma ya kitambulisho. Tutakujazia jina na anwani yako. Hakuna kinachoondoka kwenye simu yako.",
+      "button": "Changanua nyuma ya kitambulisho changu",
+      "hint": "Shikilia msimbo pau ulio nyuma ya kitambulisho chako ndani ya kisanduku.",
+      "cancel": "Ghairi",
+      "usePhoto": "Piga picha badala yake",
+      "cameraError": "Hatukuweza kufungua kamera. Unaweza kupiga picha badala yake.",
+      "light": "Mwanga"
     }
   },
   "Success": {

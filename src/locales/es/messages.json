@@ -125,8 +125,13 @@
     },
     "scan": {
       "title": "¿Tiene licencia de conducir o identificación estatal?",
-      "description": "Tome una foto del código de barras que está al reverso. Llenaremos su nombre y dirección por usted. La foto se queda en su teléfono.",
-      "button": "Escanear el reverso de mi identificación"
+      "description": "Apunte la cámara al código de barras del reverso. Llenaremos su nombre y dirección por usted. Nada sale de su teléfono.",
+      "button": "Escanear el reverso de mi identificación",
+      "hint": "Mantenga el código de barras del reverso de su identificación dentro del recuadro.",
+      "cancel": "Cancelar",
+      "usePhoto": "Tomar una foto",
+      "cameraError": "No pudimos abrir la cámara. Puede tomar una foto.",
+      "light": "Luz"
     }
   },
   "Success": {

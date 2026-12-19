@@ -125,8 +125,13 @@
     },
     "scan": {
       "title": "Tem carteira de motorista ou identidade estadual?",
-      "description": "Tire uma foto do código de barras no verso. Vamos preencher seu nome e endereço para você. A foto fica no seu telefone.",
-      "button": "Escanear o verso do meu documento"
+      "description": "Aponte a câmera para o código de barras no verso. Vamos preencher seu nome e endereço para você. Nada sai do seu telefone.",
+      "button": "Escanear o verso do meu documento",
+      "hint": "Mantenha o código de barras do verso do seu documento dentro do quadro.",
+      "cancel": "Cancelar",
+      "usePhoto": "Tirar uma foto",
+      "cameraError": "Não conseguimos abrir a câmera. Você pode tirar uma foto.",
+      "light": "Luz"
     }
   },
   "Success": {

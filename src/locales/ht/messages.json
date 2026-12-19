@@ -125,8 +125,13 @@
     },
     "scan": {
       "title": "Èske ou gen yon lisans kondwi oswa yon kat idantite eta a?",
-      "description": "Pran yon foto kòd ba ki dèyè kat la. N ap ranpli non ou ak adrès ou pou ou. Foto a rete sou telefòn ou.",
-      "button": "Eskane do kat idantite mwen"
+      "description": "Vize kamera a sou kòd ba ki dèyè kat la. N ap ranpli non ou ak adrès ou pou ou. Anyen pa kite telefòn ou.",
+      "button": "Eskane do kat idantite mwen",
+      "hint": "Kenbe kòd ba ki dèyè kat ou a anndan kare a.",
+      "cancel": "Anile",
+      "usePhoto": "Pran yon foto pito",
+      "cameraError": "Nou pa t kapab louvri kamera a. Ou ka pran yon foto pito.",
+      "light": "Limyè"
     }
   },
   "Success": {
