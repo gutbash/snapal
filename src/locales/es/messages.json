@@ -16,7 +16,7 @@
       },
       "secure": {
         "title": "Seguro y Privado",
-        "description": "Su información está segura. Nunca vendemos sus datos y los eliminamos después de que usted los solicite."
+        "description": "Su información nunca sale de su teléfono. No la guardamos y no podemos verla."
       }
     },
     "disclaimer": {
@@ -37,15 +37,17 @@
       "whereYouLiveDesc": "Díganos su dirección en Pensilvania.",
       "whoLivesWithYouDesc": "Enumere a todas las personas que viven y comen con usted.",
       "incomeMoneyDesc": "Díganos sobre el dinero que recibe usted o sus compañeros de casa.",
-      "idPhotoDesc": "Tome una foto de su identificación. Esto nos ayuda a trabajar más rápido.",
-      "finalDetailsDesc": "Preguntas opcionales para ayudar a terminar su formulario."
+      "idPhotoDesc": "Tome una foto de su identificación. Se queda en su teléfono y se agrega a su formulario.",
+      "finalDetailsDesc": "Preguntas opcionales para ayudar a terminar su formulario.",
+      "signature": "Firme su formulario",
+      "signatureDesc": "Firme abajo para terminar su solicitud."
     },
     "fields": {
       "firstName": "Nombre (Obligatorio)",
       "lastName": "Apellido (Obligatorio)",
       "phone": "Número de Teléfono (Obligatorio)",
-      "phoneTooltip": "Usamos esto para enviarle actualizaciones por mensaje de texto sobre su solicitud.",
-      "phoneDesc": "Le enviaremos un mensaje de texto después de que termine este formulario.",
+      "phoneTooltip": "El estado usa este número para comunicarse con usted sobre su solicitud.",
+      "phoneDesc": "Esto va en su formulario para que el estado pueda llamarle.",
       "dob": "Fecha de Nacimiento (Obligatorio)",
       "ssn": "Número de Seguro Social (Opcional)",
       "sex": "Sexo (Obligatorio)",
@@ -83,14 +85,12 @@
       "idDesc": "Licencia de conducir o tarjeta de identificación",
       "reading": "Leyendo...",
       "successTap": "¡Éxito! Toque para cambiar.",
-      "verifyInfo": "Por favor verifique la información extraída",
       "voterReg": "Registro de Votantes",
       "voterRegDesc": "Marque si desea registrarse para votar o actualizar su registro.",
       "criminal": "Declaración de Antecedentes Penales",
       "criminalDesc": "Marque si alguien en su hogar tiene antecedentes de fraude de bienestar o órdenes de arresto por delitos graves.",
       "whyAsk": "¿Por qué preguntamos esto?",
       "whyAskDesc": "El estado requiere estas preguntas para procesar su solicitud. Puede dejarlas en blanco si lo prefiere, pero podría retrasar su solicitud.",
-      "idNumber": "Número de Identificación",
       "signature": "Su firma (Obligatorio)",
       "clear": "Borrar"
     },
@@ -106,9 +106,8 @@
     "toasts": {
       "success": "¡Solicitud generada con éxito!",
       "error": "Error: {error}",
-      "idVerified": "¡Documento {name} verificado como identificación válida!",
-      "idFailed": "Error al verificar la identificación.",
-      "idError": "Ocurrió un error al validar el documento."
+      "idVerified": "Foto agregada a su formulario.",
+      "idFailed": "No pudimos leer esa foto. Inténtelo de nuevo."
     },
     "errors": {
       "firstName": "El nombre es obligatorio",
@@ -120,8 +119,8 @@
       "zipCode": "El código postal debe tener exactamente 5 dígitos",
       "address": "La dirección es obligatoria",
       "idRequired": "Se requiere cargar la identificación",
-      "idNumber": "El número de identificación es obligatorio",
-      "generic": "Obligatorio"
+      "generic": "Obligatorio",
+      "signatureRequired": "La firma es obligatoria"
     }
   },
   "Success": {
@@ -141,13 +140,5 @@
     "person": "En Persona",
     "personDesc": "Entréguelo en un buzón de la CAO de Filadelfia (abierto las 24 horas, los 7 días de la semana).",
     "backHome": "Volver al Inicio"
-  },
-  "SMS": {
-    "ready": "SNAPAL: ¡Éxito! Su formulario está listo. DEBE descargarlo y enviarlo al estado. Nosotros NO lo enviamos por usted."
   }
 }
-
-iarlo al estado. Nosotros NO lo enviamos por usted."
-  }
-}
-

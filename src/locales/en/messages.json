@@ -16,7 +16,7 @@
       },
       "secure": {
         "title": "Secure & Private",
-        "description": "Your information is safe. We do not sell your data. We delete it when you are done."
+        "description": "Your information never leaves your phone. We do not store it and we cannot see it."
       }
     },
     "disclaimer": {
@@ -38,7 +38,7 @@
       "whereYouLiveDesc": "Tell us your address in Pennsylvania.",
       "whoLivesWithYouDesc": "List everyone who lives and eats food with you.",
       "incomeMoneyDesc": "Tell us about any money you or your housemates get.",
-      "idPhotoDesc": "Take a photo of your ID. This helps us work faster.",
+      "idPhotoDesc": "Take a photo of your ID. It stays on your phone and is added to your form.",
       "finalDetailsDesc": "Optional questions to help finish your form.",
       "signatureDesc": "Please sign below to finish your application."
     },
@@ -46,8 +46,8 @@
       "firstName": "First Name (Required)",
       "lastName": "Last Name (Required)",
       "phone": "Phone Number (Required)",
-      "phoneTooltip": "We use this to text you updates about your application.",
-      "phoneDesc": "We will text you after you finish this form.",
+      "phoneTooltip": "The state uses this number to reach you about your application.",
+      "phoneDesc": "This goes on your form so the state can call you.",
       "dob": "Date of Birth (Required)",
       "ssn": "Social Security Number (Optional)",
       "sex": "Sex (Required)",
@@ -85,14 +85,12 @@
       "idDesc": "Drivers license or ID card",
       "reading": "Reading...",
       "successTap": "Success! Tap to change.",
-      "verifyInfo": "Please verify extracted information",
       "voterReg": "Voter Registration",
       "voterRegDesc": "Check if you want to register to vote or update your registration.",
       "criminal": "Criminal History Statement",
       "criminalDesc": "Check if anyone in your household has a history of welfare fraud or felony warrants.",
       "whyAsk": "Why are we asking this?",
       "whyAskDesc": "The state requires these questions to process your application. You can leave them blank if you prefer, but it might slow down your application.",
-      "idNumber": "ID Number",
       "signature": "Your Signature (Required)",
       "clear": "Clear"
     },
@@ -108,9 +106,8 @@
     "toasts": {
       "success": "Application generated successfully!",
       "error": "Error: {error}",
-      "idVerified": "Document {name} verified as valid ID!",
-      "idFailed": "Failed to verify ID.",
-      "idError": "An error occurred while validating the document."
+      "idVerified": "Photo added to your form.",
+      "idFailed": "We could not read that photo. Please try again."
     },
     "errors": {
       "firstName": "First name is required",
@@ -122,8 +119,8 @@
       "zipCode": "ZIP code must be exactly 5 digits",
       "address": "Address is required",
       "idRequired": "ID upload is required",
-      "idNumber": "ID number is required",
-      "generic": "Required"
+      "generic": "Required",
+      "signatureRequired": "Signature is required"
     }
   },
   "Success": {
@@ -143,9 +140,5 @@
     "person": "In Person",
     "personDesc": "Drop it off at a Philadelphia CAO drop box (open 24/7).",
     "backHome": "Back to Home"
-  },
-  "SMS": {
-    "ready": "SNAPAL: Success! Your form is ready. You MUST download and submit it to the state. We did NOT send it for you."
   }
 }
-

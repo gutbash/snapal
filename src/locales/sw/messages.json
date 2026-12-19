@@ -16,7 +16,7 @@
       },
       "secure": {
         "title": "Salama na Binafsi",
-        "description": "Habari zako ziko salama. Hatuziuzi data zako. Tunazifuta unapomaliza."
+        "description": "Taarifa zako haziondoki kamwe kwenye simu yako. Hatuzihifadhi na hatuwezi kuziona."
       }
     },
     "disclaimer": {
@@ -37,7 +37,7 @@
       "whereYouLiveDesc": "Tuambie anwani yako huko Pennsylvania.",
       "whoLivesWithYouDesc": "Orodhesha kila mtu anayeishi na kula chakula nawe.",
       "incomeMoneyDesc": "Tuambie kuhusu pesa yoyote unayopata wewe au wenzako wa nyumbani.",
-      "idPhotoDesc": "Piga picha kitambulisho chako. Hii inatusaidia kufanya kazi haraka zaidi.",
+      "idPhotoDesc": "Piga picha ya kitambulisho chako. Inabaki kwenye simu yako na inaongezwa kwenye fomu yako.",
       "finalDetailsDesc": "Maswali ya hiari ili kusaidia kumaliza fomu yako.",
       "signature": "Weka Sahihi Kwenye Fomu Yako",
       "signatureDesc": "Tafadhali weka sahihi hapa chini ili kukamilisha ombi lako."
@@ -46,8 +46,8 @@
       "firstName": "Jina la Kwanza (Lazima)",
       "lastName": "Jina la Mwisho (Lazima)",
       "phone": "Nambari ya Simu (Lazima)",
-      "phoneTooltip": "Tunatumia hii kukutumia ujumbe mfupi wa sasisho kuhusu maombi yako.",
-      "phoneDesc": "Tutakutumia ujumbe mfupi baada ya kumaliza fomu hii.",
+      "phoneTooltip": "Jimbo hutumia namba hii kuwasiliana nawe kuhusu ombi lako.",
+      "phoneDesc": "Namba hii inawekwa kwenye fomu yako ili jimbo liweze kukupigia simu.",
       "dob": "Tarehe ya Kuzaliwa (Lazima)",
       "ssn": "Nambari ya Usalama wa Jamii (Hiari)",
       "sex": "Jinsia (Lazima)",
@@ -85,14 +85,12 @@
       "idDesc": "Leseni ya udereva au kadi ya kitambulisho",
       "reading": "Inasoma...",
       "successTap": "Imefanikiwa! Gusa ili ubadilishe.",
-      "verifyInfo": "Tafadhali kagua habari iliyotolewa",
       "voterReg": "Usajili wa Wapiga Kura",
       "voterRegDesc": "Weka alama ikiwa unataka kujiandikisha kupiga kura au kusasisha usajili wako.",
       "criminal": "Taarifa ya Historia ya Jinai",
       "criminalDesc": "Weka alama ikiwa kuna mtu yeyote katika kaya yako ana historia ya udanganyifu wa ustawi au vibali vya kukamatwa kwa makosa ya jinai.",
       "whyAsk": "Kwa nini tunauliza hili?",
       "whyAskDesc": "Serikali ya jimbo inahitaji maswali haya ili kushughulikia maombi yako. Unaweza kuyaacha wazi ukipenda, lakini inaweza kuchelewesha maombi yako.",
-      "idNumber": "Nambari ya kitambulisho",
       "signature": "Sahihi Yako (Lazima)",
       "clear": "Futa"
     },
@@ -108,9 +106,8 @@
     "toasts": {
       "success": "Maombi yameandaliwa kwa mafanikio!",
       "error": "Hitilafu: {error}",
-      "idVerified": "Hati {name} imethibitishwa kama kitambulisho halali!",
-      "idFailed": "Imeshindwa kuthibitisha kitambulisho.",
-      "idError": "Hitilafu imetokea wakati wa kuhakiki hati."
+      "idVerified": "Picha imeongezwa kwenye fomu yako.",
+      "idFailed": "Hatukuweza kusoma picha hiyo. Tafadhali jaribu tena."
     },
     "errors": {
       "firstName": "Jina la kwanza linahitajika",
@@ -122,7 +119,6 @@
       "zipCode": "Nambari ya posta lazima iwe na tarakimu 5 haswa",
       "address": "Anwani inahitajika",
       "idRequired": "Upakiaji wa kitambulisho unahitajika",
-      "idNumber": "Nambari ya kitambulisho inahitajika",
       "generic": "Lazima",
       "signatureRequired": "Sahihi inahitajika"
     }
@@ -144,8 +140,5 @@
     "person": "Mwenyewe",
     "personDesc": "Iweke kwenye sanduku la CAO la Philadelphia (hufunguliwa 24/7).",
     "backHome": "Rudi Nyumbani"
-  },
-  "SMS": {
-    "ready": "SNAPAL: Mafanikio! Fomu yako iko tayari. LAZIMA upakue na uitume kwa serikali ya jimbo. Hatukuituma kwa ajili yako."
   }
 }

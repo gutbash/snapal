@@ -1,10 +1,16 @@
-import { PDFDocument } from 'pdf-lib';
-import fs from 'fs';
-import path from 'path';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
+
+function base64ToBytes(base64: string) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
 
 /**
- * Generates a formal SNAP Application PDF summary.
- * Uses the official PA 600 FS form template.
+ * Fills the official PA 600 form entirely in the browser.
+ * The only network request is for the blank template from this site;
+ * nothing the applicant typed is ever sent anywhere.
  */
 export async function generateApplicationPDF(data: {
   firstName: string;
@@ -26,25 +32,20 @@ export async function generateApplicationPDF(data: {
   bankBalance?: string;
   voterRegistration?: boolean;
   hasCriminalRecord?: boolean;
-  documentFirstName?: string;
-  documentLastName?: string;
-  documentDob?: string;
-  documentIdNumber?: string;
-  isLikelyEligible: boolean;
   signature?: string;
-}) {
-  const templatePath = path.join(process.cwd(), 'public', 'PA-600.pdf');
-  const pdfBytes = fs.readFileSync(templatePath);
-  const pdfDoc = await PDFDocument.load(pdfBytes);
+  /** JPEG bytes of the applicant's photo ID, attached as proof of identity. */
+  idPhoto?: Uint8Array;
+}): Promise<Uint8Array> {
+  const res = await fetch('/PA-600.pdf');
+  if (!res.ok) throw new Error(`Could not load the form template (${res.status})`);
+  const pdfDoc = await PDFDocument.load(await res.arrayBuffer());
   const form = pdfDoc.getForm();
 
   // Signature Embedding
   if (data.signature) {
     try {
       // Data URL format: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...
-      const base64Data = data.signature.split(',')[1];
-      const signatureBuffer = Buffer.from(base64Data, 'base64');
-      const signatureImage = await pdfDoc.embedPng(signatureBuffer);
+      const signatureImage = await pdfDoc.embedPng(base64ToBytes(data.signature.split(',')[1]));
       
       const pages = pdfDoc.getPages();
       const firstPage = pages[0];
@@ -86,11 +87,10 @@ export async function generateApplicationPDF(data: {
     try { form.getCheckBox(name).check(); } catch(e) {}
   };
 
-  // Resolve Primary Identity (favoring verified OCR data if provided)
-  const finalFirstName = data.documentFirstName || data.firstName;
-  const finalLastName = data.documentLastName || data.lastName;
-  const finalDob = data.documentDob || data.dob;
-  const finalSsn = data.documentIdNumber || data.ssn;
+  const finalFirstName = data.firstName;
+  const finalLastName = data.lastName;
+  const finalDob = data.dob;
+  const finalSsn = data.ssn;
 
   // Application Type (The checkbox next to Cash/Health is the SNAP checkbox)
   safeCheck('What do you want to apply for?');
@@ -245,5 +245,18 @@ export async function generateApplicationPDF(data: {
   }
 
   form.flatten();
-  return Buffer.from(await pdfDoc.save());
+
+  // Attach the photo ID as an extra page so proof of identity travels with the form.
+  if (data.idPhoto) {
+    const image = await pdfDoc.embedJpg(data.idPhoto);
+    const page = pdfDoc.addPage([612, 792]);
+    const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+    page.drawText('Proof of identity (photo ID)', { x: 54, y: 730, size: 14, font });
+    const scale = Math.min(504 / image.width, 640 / image.height, 1);
+    const width = image.width * scale;
+    const height = image.height * scale;
+    page.drawImage(image, { x: (612 - width) / 2, y: 710 - height, width, height });
+  }
+
+  return pdfDoc.save();
 }

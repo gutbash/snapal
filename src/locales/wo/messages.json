@@ -16,7 +16,7 @@
       },
       "secure": {
         "title": "Wóor na & Sutura na",
-        "description": "Sa xibaar yi mu ngi ci karange. Duñu jaay sa xibaar yi. Dinan ko faf fawu bu ñu pare."
+        "description": "Sa xibaar du génn sa telefon mukk. Dunu ko denc te mënunu ko gis."
       }
     },
     "disclaimer": {
@@ -37,7 +37,7 @@
       "whereYouLiveDesc": "Wax ñu sa dëkkuwaay ci Pennsylvania.",
       "whoLivesWithYouDesc": "Limal ñépp ñi dëkk ak yow te di lekk ak yow.",
       "incomeMoneyDesc": "Wax ñu ci koppar yu yow walla ñi nga dëkkal di jot.",
-      "idPhotoDesc": "Nataalal sa kayitu karange. Loolu dina ñu jappale ñu liggéey bu gaaw.",
+      "idPhotoDesc": "Jëlal nataalu sa kàrt dàntite. Dafay des ci sa telefon te dañu koy yokk ci sa formulaire.",
       "finalDetailsDesc": "Ay laaj yu amul doole ngir jappale ñu matal sa dëkkalé bi.",
       "signature": "Sinyé sa sàrt",
       "signatureDesc": "Sinyél ci suuf ngir pareel sa tàndu."
@@ -46,8 +46,8 @@
       "firstName": "Tur (Laaj na ko)",
       "lastName": "Sant (Laaj na ko)",
       "phone": "Nimero Telepon (Laaj na ko)",
-      "phoneTooltip": "Lii lañuy jëfandiko ngir yonne la ay xibaar ci sa sàkku-ndimbal bi.",
-      "phoneDesc": "Dinan la yonne mesaas bu ñu paree ci dëkkalé bi.",
+      "phoneTooltip": "Nguur gi dafay jëfandikoo nimero bii ngir jokkoo ak yaw ci sa laaj.",
+      "phoneDesc": "Lii dafay dem ci sa formulaire ngir nguur gi mën la woo.",
       "dob": "Besu Juddu (Laaj na ko)",
       "ssn": "Nimero Sekirite Sosyal (Mën na ñakk)",
       "sex": "Gox (Laaj na ko)",
@@ -85,14 +85,12 @@
       "idDesc": "Permi walla kayitu karange",
       "reading": "Mu ngi jàng...",
       "successTap": "Bax na! Cokk ngir soppi.",
-      "verifyInfo": "Sélalël xibaar yi ñu jële ci nataal bi",
       "voterReg": "Bindu ngir wote",
       "voterRegDesc": "Cokkal bu fekke bëgg nga bindi walla soppi sa nattal-wote.",
       "criminal": "Sartu say xibaar yu yoon",
       "criminalDesc": "Cokkal bu fekke am na ci sa kër ku am yoon walla ku ñu sàkku ci wàllu sàcc kopparu ndimbal.",
       "whyAsk": "Lu tax ñuy laaj lii?",
       "whyAskDesc": "Nguur gi moo laaj laaj yi ngir doxal sa sàkku-ndimbal bi. Mën nga ko bàyyi rekk bu la neexee, waaye mën na tax sa sàkku-ndimbal bi yeex.",
-      "idNumber": "Nimero ID",
       "signature": "Sa siñatiru (Laaj na ko)",
       "clear": "Far"
     },
@@ -108,9 +106,8 @@
     "toasts": {
       "success": "Sàkku-ndimbal bi mat na!",
       "error": "Njuumte: {error}",
-      "idVerified": "Kayit bi {name} wóor na ne kayitu karange la!",
-      "idFailed": "Mënul a sélal kayitu karange bi.",
-      "idError": "Am na njuumte bu am bi ñuy sélal kayit bi."
+      "idVerified": "Yokk nañu nataal bi ci sa formulaire.",
+      "idFailed": "Mënunu woon jàng nataal boobu. Jéemaatal."
     },
     "errors": {
       "firstName": "Tur bi laaj na ko",
@@ -122,7 +119,6 @@
       "zipCode": "Kod postaal bi fawu mu am 5 siffar",
       "address": "Dëkkuwaay bi laaj na ko",
       "idRequired": "Nataalu kayitu karange laaj na ko",
-      "idNumber": "Nimero kayitu karange laaj na ko",
       "generic": "Laaj na ko",
       "signatureRequired": "Siñatiru dafa war"
     }
@@ -144,8 +140,5 @@
     "person": "Yow ci sa bopp",
     "personDesc": "Yobbu ko ci bérëbu Philadelphia CAO (uuju 24h/24).",
     "backHome": "Dellu ci Njàlbéen bi"
-  },
-  "SMS": {
-    "ready": "SNAPAL: Waw! Sa dëkkalé pare na. Fawu nga waccé ko te yonne ko ci nguur gi. Yonneeluñu ko ci sa tur."
   }
 }

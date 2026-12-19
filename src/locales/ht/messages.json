@@ -16,7 +16,7 @@
       },
       "secure": {
         "title": "Sekirize ak Prive",
-        "description": "Enfòmasyon w yo an sekirite. Nou pa vann done w yo. Nou efase yo lè w fini."
+        "description": "Enfòmasyon ou pa janm kite telefòn ou. Nou pa sere li epi nou pa ka wè li."
       }
     },
     "disclaimer": {
@@ -37,7 +37,7 @@
       "whereYouLiveDesc": "Di nou adrès ou nan Pennsylvania.",
       "whoLivesWithYouDesc": "Mete non tout moun ki rete epi ki manje ansanm avè w.",
       "incomeMoneyDesc": "Di nou sou nenpòt lajan ou menm oswa moun k ap viv avè w jwenn.",
-      "idPhotoDesc": "Pran yon foto ID ou. Sa ap ede nou travay pi vit.",
+      "idPhotoDesc": "Pran yon foto pyès idantite ou. Li rete sou telefòn ou epi li ajoute nan fòm ou.",
       "finalDetailsDesc": "Kesyon si ou vle pou ede fini fòm ou an.",
       "signature": "Siyen Fòm Ou",
       "signatureDesc": "Tanpri siyen anba a pou fini aplikasyon w lan."
@@ -46,8 +46,8 @@
       "firstName": "Prenon (Obligatwa)",
       "lastName": "Nom Fanmi (Obligatwa)",
       "phone": "Nimewo Telefòn (Obligatwa)",
-      "phoneTooltip": "Nou sèvi ak sa pou voye dènye nouvèl sou aplikasyon w lan pa tèks.",
-      "phoneDesc": "N ap voye yon tèks ba ou apre w fin ranpli fòm sa a.",
+      "phoneTooltip": "Leta sèvi ak nimewo sa a pou kontakte ou sou aplikasyon ou.",
+      "phoneDesc": "Sa ale sou fòm ou pou leta ka rele ou.",
       "dob": "Dat Nesans (Obligatwa)",
       "ssn": "Nimewo Sekirite Sosyal (Si ou vle)",
       "sex": "Sèks (Obligatwa)",
@@ -85,14 +85,12 @@
       "idDesc": "Lisans kondi oswa kat ID",
       "reading": "Ap li...",
       "successTap": "Siksè! Peze pou chanje.",
-      "verifyInfo": "Tanpri verifye enfòmasyon yo pran yo",
       "voterReg": "Enskripsyon Elektoral",
       "voterRegDesc": "Tcheke si w vle enskri pou vote oswa mete enskripsyon w ajou.",
       "criminal": "Deklarasyon Istwa Kriminèl",
       "criminalDesc": "Tcheke si gen nenpòt moun nan kay la ki gen yon istwa fwòd byennèt oswa manda pou krim.",
       "whyAsk": "Poukisa n ap mande sa?",
       "whyAskDesc": "Leta mande kesyon sa yo pou trete aplikasyon w lan. Ou ka kite yo vid si w prefere, men sa ka rann aplikasyon w lan pran plis tan.",
-      "idNumber": "Nimewo ID",
       "signature": "Siyati Ou (Obligatwa)",
       "clear": "Efase"
     },
@@ -108,9 +106,8 @@
     "toasts": {
       "success": "Aplikasyon an fèt avèk siksè!",
       "error": "Erè: {error}",
-      "idVerified": "Dokiman {name} verifye kòm yon ID ki valab!",
-      "idFailed": "Echèk pou verifye ID a.",
-      "idError": "Yon erè te rive pandan validation dokiman an."
+      "idVerified": "Foto a ajoute nan fòm ou.",
+      "idFailed": "Nou pa t kapab li foto sa a. Tanpri eseye ankò."
     },
     "errors": {
       "firstName": "Prenon obligatwa",
@@ -122,7 +119,6 @@
       "zipCode": "Kòd postal dwe gen egzakteman 5 chif",
       "address": "Adrès obligatwa",
       "idRequired": "Chaje ID a obligatwa",
-      "idNumber": "Nimewo ID obligatwa",
       "generic": "Obligatwa",
       "signatureRequired": "Siyati obligatwa"
     }
@@ -144,8 +140,5 @@
     "person": "An Pèsòn",
     "personDesc": "Depoze l nan yon bwat depozisyon Philadelphia CAO (louvri 24/24).",
     "backHome": "Tounen nan Akèy"
-  },
-  "SMS": {
-    "ready": "SNAPAL: Siksè! Fòm ou an pare. Ou DWE telechaje l epi voye l bay leta. Nou PA voye l pou ou."
   }
 }

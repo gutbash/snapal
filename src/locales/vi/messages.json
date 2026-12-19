@@ -16,7 +16,7 @@
       },
       "secure": {
         "title": "An toàn & Riêng tư",
-        "description": "Thông tin của bạn được an toàn. Chúng tôi không bán dữ liệu của bạn. Chúng tôi sẽ xóa nó khi bạn hoàn tất."
+        "description": "Thông tin của bạn không bao giờ rời khỏi điện thoại của bạn. Chúng tôi không lưu và không thể xem thông tin đó."
       }
     },
     "disclaimer": {
@@ -37,7 +37,7 @@
       "whereYouLiveDesc": "Cho chúng tôi biết địa chỉ của bạn ở Pennsylvania.",
       "whoLivesWithYouDesc": "Liệt kê tất cả những người sống và ăn cùng bạn.",
       "incomeMoneyDesc": "Cho chúng tôi biết về bất kỳ khoản tiền nào bạn hoặc người trong nhà nhận được.",
-      "idPhotoDesc": "Chụp ảnh ID của bạn. Điều này giúp chúng tôi làm việc nhanh hơn.",
+      "idPhotoDesc": "Chụp ảnh giấy tờ tùy thân của bạn. Ảnh ở lại trên điện thoại của bạn và được thêm vào đơn.",
       "finalDetailsDesc": "Các câu hỏi tùy chọn để hoàn tất đơn của bạn.",
       "signature": "Ký tên vào mẫu của bạn",
       "signatureDesc": "Vui lòng ký tên bên dưới để hoàn tất đơn đăng ký của bạn."
@@ -46,8 +46,8 @@
       "firstName": "Tên (Bắt buộc)",
       "lastName": "Họ (Bắt buộc)",
       "phone": "Số điện thoại (Bắt buộc)",
-      "phoneTooltip": "Chúng tôi dùng số này để nhắn tin cập nhật về đơn đăng ký của bạn.",
-      "phoneDesc": "Chúng tôi sẽ nhắn tin cho bạn sau khi bạn hoàn tất đơn này.",
+      "phoneTooltip": "Tiểu bang dùng số này để liên lạc với bạn về đơn của bạn.",
+      "phoneDesc": "Số này được ghi vào đơn để tiểu bang có thể gọi cho bạn.",
       "dob": "Ngày sinh (Bắt buộc)",
       "ssn": "Số An sinh Xã hội (Tùy chọn)",
       "sex": "Giới tính (Bắt buộc)",
@@ -85,14 +85,12 @@
       "idDesc": "Bằng lái xe hoặc thẻ ID",
       "reading": "Đang đọc...",
       "successTap": "Thành công! Chạm để thay đổi.",
-      "verifyInfo": "Vui lòng xác minh thông tin đã trích xuất",
       "voterReg": "Đăng ký cử tri",
       "voterRegDesc": "Đánh dấu nếu bạn muốn đăng ký bỏ phiếu hoặc cập nhật đăng ký của mình.",
       "criminal": "Tuyên bố tiền án tiền sự",
       "criminalDesc": "Đánh dấu nếu có bất kỳ ai trong hộ gia đình bạn có tiền sử gian lận phúc lợi hoặc lệnh truy nã tội phạm.",
       "whyAsk": "Tại sao chúng tôi hỏi điều này?",
       "whyAskDesc": "Tiểu bang yêu cầu những câu hỏi này để xử lý đơn đăng ký của bạn. Bạn có thể để trống nếu muốn, nhưng điều đó có thể làm chậm quá trình xử lý đơn.",
-      "idNumber": "Số căn cước",
       "signature": "Chữ ký của bạn (Bắt buộc)",
       "clear": "Xóa"
     },
@@ -108,9 +106,8 @@
     "toasts": {
       "success": "Đã tạo đơn đăng ký thành công!",
       "error": "Lỗi: {error}",
-      "idVerified": "Tài liệu {name} được xác minh là ID hợp lệ!",
-      "idFailed": "Không thể xác minh ID.",
-      "idError": "Đã xảy ra lỗi khi xác thực tài liệu."
+      "idVerified": "Đã thêm ảnh vào đơn của bạn.",
+      "idFailed": "Chúng tôi không đọc được ảnh đó. Vui lòng thử lại."
     },
     "errors": {
       "firstName": "Tên là bắt buộc",
@@ -122,7 +119,6 @@
       "zipCode": "Mã ZIP phải có đúng 5 chữ số",
       "address": "Địa chỉ là bắt buộc",
       "idRequired": "Bắt buộc phải tải lên ID",
-      "idNumber": "Số ID là bắt buộc",
       "generic": "Bắt buộc",
       "signatureRequired": "Cần có chữ ký"
     }
@@ -144,8 +140,5 @@
     "person": "Trực tiếp",
     "personDesc": "Gửi tại thùng thư của Philadelphia CAO (mở cửa 24/7).",
     "backHome": "Quay lại Trang chủ"
-  },
-  "SMS": {
-    "ready": "SNAPAL: Thành công! Đơn của bạn đã sẵn sàng. Bạn PHẢI tải xuống và gửi cho tiểu bang. Chúng tôi KHÔNG gửi thay cho bạn."
   }
 }

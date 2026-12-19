@@ -16,7 +16,7 @@
       },
       "secure": {
         "title": "安全隐私",
-        "description": "您的信息是安全的。我们从不出售您的数据，并在您申请后将其删除。"
+        "description": "您的信息不会离开您的手机。我们不保存，也看不到。"
       }
     },
     "disclaimer": {
@@ -37,7 +37,7 @@
       "whereYouLiveDesc": "请提供您在宾夕法尼亚州的地址。",
       "whoLivesWithYouDesc": "列出所有与您居住并共同用餐的人。",
       "incomeMoneyDesc": "请告知您或您的室友获得的任何资金收入。",
-      "idPhotoDesc": "请拍摄您的身份证照片。这能帮助我们加快处理速度。",
+      "idPhotoDesc": "请给您的身份证件拍照。照片只留在您的手机上，并会加到您的表格中。",
       "finalDetailsDesc": "可选问题，以帮助完成您的表格。",
       "signature": "签署您的表格",
       "signatureDesc": "请在下面签名以完成您的申请。"
@@ -46,8 +46,8 @@
       "firstName": "名字（必填）",
       "lastName": "姓氏（必填）",
       "phone": "电话号码（必填）",
-      "phoneTooltip": "我们使用此号码通过短信向您发送申请进度更新。",
-      "phoneDesc": "完成此表单后，我们将给您发送短信。",
+      "phoneTooltip": "州政府会用这个号码就您的申请与您联系。",
+      "phoneDesc": "这个号码会填在表格上，方便州政府给您打电话。",
       "dob": "出生日期（必填）",
       "ssn": "社会安全号码（选填）",
       "sex": "性别（必填）",
@@ -85,14 +85,12 @@
       "idDesc": "驾照或身份证卡",
       "reading": "正在读取...",
       "successTap": "成功！点击以更换。",
-      "verifyInfo": "请核对提取的信息",
       "voterReg": "选民登记",
       "voterRegDesc": "如果您想登记投票或更新您的登记信息，请勾选。",
       "criminal": "刑事纪录声明",
       "criminalDesc": "如果您家庭成员中有福利欺诈或重罪逮捕令记录，请勾选。",
       "whyAsk": "为什么要问这些？",
       "whyAskDesc": "州政府要求提供这些信息以处理您的申请。您可以选择不填，但这可能会减慢您的申请处理速度。",
-      "idNumber": "证件号码",
       "signature": "您的签名（必填）",
       "clear": "清除"
     },
@@ -108,9 +106,8 @@
     "toasts": {
       "success": "申请表生成成功！",
       "error": "错误：{error}",
-      "idVerified": "文件 {name} 已通过验证为有效 ID！",
-      "idFailed": "身份验证失败。",
-      "idError": "验证文件时出错。"
+      "idVerified": "照片已加到您的表格中。",
+      "idFailed": "我们无法读取这张照片。请再试一次。"
     },
     "errors": {
       "firstName": "必须填写名字",
@@ -122,7 +119,6 @@
       "zipCode": "邮政编码必须是5位数字",
       "address": "必须填写地址",
       "idRequired": "必须上传身份证照片",
-      "idNumber": "必须填写身份证号码",
       "generic": "必填",
       "signatureRequired": "必须签名"
     }
@@ -144,8 +140,5 @@
     "person": "亲临提交",
     "personDesc": "将其投入费城 CAO 的投递箱（24/7 开放）。",
     "backHome": "返回首页"
-  },
-  "SMS": {
-    "ready": "SNAPAL：成功！您的表格已准备就绪。您必须下载并提交给州政府。我们没有为您发送。"
   }
 }

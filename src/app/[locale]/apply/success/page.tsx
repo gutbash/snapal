@@ -2,30 +2,32 @@
 
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Download, Printer } from "lucide-react";
-import { Link } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
+import { getGeneratedPdf } from "@/lib/application-store";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 export default function SuccessPage() {
   const t = useTranslations('Success');
-  const [pdfBase64, setPdfBase64] = useState<string | null>(null);
+  const router = useRouter();
+  // The PDF lives in memory only. After a reload it is gone, so start over.
+  const [pdf] = useState<Blob | null>(() => getGeneratedPdf());
 
   useEffect(() => {
-    const storedPdf = sessionStorage.getItem("snapal_pdf");
-    if (storedPdf) {
-      setPdfBase64(storedPdf);
-    }
-  }, []);
+    if (!pdf) router.replace("/apply");
+  }, [pdf, router]);
 
   const handleDownload = () => {
-    if (!pdfBase64) return;
+    if (!pdf) return;
+    const url = URL.createObjectURL(pdf);
     const link = document.createElement("a");
-    link.href = `data:application/pdf;base64,${pdfBase64}`;
+    link.href = url;
     link.download = "SNAP_Application_PA600.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
@@ -53,7 +55,7 @@ export default function SuccessPage() {
           <div className="space-y-3">
             <h4 className="font-bold text-slate-800 text-lg border-b pb-1">{t('step1')}</h4>
             <p className="text-sm text-slate-600">{t('step1Desc')}</p>
-            {pdfBase64 ? (
+            {pdf ? (
               <Button onClick={handleDownload} className="w-full bg-emerald-600 hover:bg-emerald-700">
                 <Download className="mr-2 h-5 w-5" /> {t('downloadButton')}
               </Button>
