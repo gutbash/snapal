@@ -11,12 +11,12 @@
         "description": "用简单的语言回答几个问题。没有令人困惑的政府术语。"
       },
       "scanner": {
-        "title": "文档扫描仪",
-        "description": "只需用手机摄像头拍下您的身份证和工资单。剩下的交给我们。"
+        "title": "扫描证件",
+        "description": "扫描驾照或州身份证的背面，即可自动填写您的信息。只需要手机相机。"
       },
       "secure": {
         "title": "安全隐私",
-        "description": "您的信息是安全的。我们从不出售您的数据，并在您申请后将其删除。"
+        "description": "您的信息不会离开您的手机。我们不保存，也看不到。"
       }
     },
     "disclaimer": {
@@ -31,13 +31,11 @@
       "whereYouLive": "居住地址",
       "whoLivesWithYou": "共同居住者",
       "incomeMoney": "收入与资产",
-      "idPhoto": "身份证照片",
       "finalDetails": "最后细节",
       "aboutYouDesc": "请告诉我们您的姓名以及如何联系您。",
       "whereYouLiveDesc": "请提供您在宾夕法尼亚州的地址。",
       "whoLivesWithYouDesc": "列出所有与您居住并共同用餐的人。",
       "incomeMoneyDesc": "请告知您或您的室友获得的任何资金收入。",
-      "idPhotoDesc": "请拍摄您的身份证照片。这能帮助我们加快处理速度。",
       "finalDetailsDesc": "可选问题，以帮助完成您的表格。",
       "signature": "签署您的表格",
       "signatureDesc": "请在下面签名以完成您的申请。"
@@ -46,8 +44,8 @@
       "firstName": "名字（必填）",
       "lastName": "姓氏（必填）",
       "phone": "电话号码（必填）",
-      "phoneTooltip": "我们使用此号码通过短信向您发送申请进度更新。",
-      "phoneDesc": "完成此表单后，我们将给您发送短信。",
+      "phoneTooltip": "州政府会用这个号码就您的申请与您联系。",
+      "phoneDesc": "这个号码会填在表格上，方便州政府给您打电话。",
       "dob": "出生日期（必填）",
       "ssn": "社会安全号码（选填）",
       "sex": "性别（必填）",
@@ -80,27 +78,21 @@
       "monthlyIncome": "每月总收入（税前）",
       "yes": "是",
       "no": "否",
-      "idPhotoLabel": "身份证照片（必填）",
-      "tapCamera": "点击开启摄像头",
-      "idDesc": "驾照或身份证卡",
       "reading": "正在读取...",
-      "successTap": "成功！点击以更换。",
-      "verifyInfo": "请核对提取的信息",
       "voterReg": "选民登记",
       "voterRegDesc": "如果您想登记投票或更新您的登记信息，请勾选。",
       "criminal": "刑事纪录声明",
       "criminalDesc": "如果您家庭成员中有福利欺诈或重罪逮捕令记录，请勾选。",
       "whyAsk": "为什么要问这些？",
       "whyAskDesc": "州政府要求提供这些信息以处理您的申请。您可以选择不填，但这可能会减慢您的申请处理速度。",
-      "idNumber": "证件号码",
       "signature": "您的签名（必填）",
       "clear": "清除"
     },
     "buttons": {
       "back": "返回",
       "next": "下一步",
-      "submitting": "正在提交...",
-      "submit": "提交申请"
+      "submitting": "正在生成您的表格...",
+      "submit": "生成我的表格"
     },
     "footer": {
       "help": "需要帮助？请拨打 BenePhilly 热线：(844) 848-4376"
@@ -108,9 +100,8 @@
     "toasts": {
       "success": "申请表生成成功！",
       "error": "错误：{error}",
-      "idVerified": "文件 {name} 已通过验证为有效 ID！",
-      "idFailed": "身份验证失败。",
-      "idError": "验证文件时出错。"
+      "scanSuccess": "我们已填好您的信息。请检查。",
+      "scanFailed": "我们无法读取条形码。请在更亮的地方再试一次，或手动填写。"
     },
     "errors": {
       "firstName": "必须填写名字",
@@ -121,10 +112,18 @@
       "sex": "必须选择性别",
       "zipCode": "邮政编码必须是5位数字",
       "address": "必须填写地址",
-      "idRequired": "必须上传身份证照片",
-      "idNumber": "必须填写身份证号码",
       "generic": "必填",
       "signatureRequired": "必须签名"
+    },
+    "scan": {
+      "title": "您有驾照或州身份证吗？",
+      "description": "请把相机对准证件背面的条形码。我们会帮您填好姓名和地址。任何信息都不会离开您的手机。",
+      "button": "扫描证件背面",
+      "hint": "请把证件背面的条形码放在方框内。",
+      "cancel": "取消",
+      "usePhoto": "改为拍照",
+      "cameraError": "我们无法打开相机。您可以改为拍照。",
+      "light": "灯光"
     }
   },
   "Success": {
@@ -143,9 +142,7 @@
     "mailDesc": "将打印好的表格邮寄到您当地的费城 CAO 办公室。",
     "person": "亲临提交",
     "personDesc": "将其投入费城 CAO 的投递箱（24/7 开放）。",
-    "backHome": "返回首页"
-  },
-  "SMS": {
-    "ready": "SNAPAL：成功！您的表格已准备就绪。您必须下载并提交给州政府。我们没有为您发送。"
+    "backHome": "返回首页",
+    "identityNote": "州政府会要求您提供身份证明，例如带照片的证件。最简单的提交方式是使用免费的 myCOMPASS PA 应用。"
   }
 }

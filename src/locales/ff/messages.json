@@ -11,12 +11,12 @@
         "description": "Jaabo naamne weeɓɗe seeɗa. Min kuutortaako kelme tiiɗɗe."
       },
       "scanner": {
-        "title": "Natal ID",
-        "description": "Heɓ natal karte maa walla jantiije njoɓdi maa. Kamera telefon maa ko kañum tan njiɗ-ɗaa."
+        "title": "Eskanu kartal maa dantite",
+        "description": "Eskanu caggal permi maa walla kartal maa dantite laamu ngam winndude humpito maa. Ko kameraa telefoŋ maa tan haani."
       },
       "secure": {
         "title": "Hoolnaare & Sutura",
-        "description": "Kabaaruuji maa ina e kisal. Min njaayataako kabaaruuji maa. Min mboyat ɗum so a hantiima."
+        "description": "Humpito maa yaltataa e telefoŋ maa abada. Min mooftataa ɗum, min mbaawaa yiyde ɗum."
       }
     },
     "disclaimer": {
@@ -31,13 +31,11 @@
       "whereYouLive": "Ɗo njoddi-ɗaa",
       "whoLivesWithYou": "Hol ɓe njoddi-ɗon?",
       "incomeMoney": "Ngalu & Kaalis",
-      "idPhoto": "Natal ID",
       "finalDetails": "Kabaaruuji gadiɗi",
       "aboutYouDesc": "Haalan min innde maa e no min njottorto-ma.",
       "whereYouLiveDesc": "Haalan min ñiiɓirde maa e Pennsylvania.",
       "whoLivesWithYouDesc": "Doggol kala mo njoddi-ɗon kadi nyaamdata-ɗon.",
       "incomeMoneyDesc": "Haalan min baɗte kaalis mo nganndu-ɗaa walla ɓe njoddi-ɗon ina heɓa.",
-      "idPhotoDesc": "Heɓ natal karte maa. Ɗum ina balla min ngam gollorde yaawre.",
       "finalDetailsDesc": "Naamne cuɓaaɗe ngam wallude hantude deftere maa.",
       "signature": "Siinyu mbindu maa",
       "signatureDesc": "Tiiɗno siinyu les ɗoo mbele a timmina ɗaɓɓannde maa."
@@ -46,8 +44,8 @@
       "firstName": "Innde (Ina waajibi)",
       "lastName": "Yettoode (Ina waajibi)",
       "phone": "Limre Telefon (Ina waajibi)",
-      "phoneTooltip": "Min kuutortoo ɗum ko ngam neldude ma kabaaruuji e dow ɗaɓɓannde maa.",
-      "phoneDesc": "Min neldit-te mesaas so a hantiima deftere nde.",
+      "phoneTooltip": "Laamu ngu huutorto ndee tonngoode ngam jokkondirde e maa e dow ɗaɓɓaande maa.",
+      "phoneDesc": "Ɗum winndete e formileer maa ngam laamu ngu waawa noddude ma.",
       "dob": "Ñalnde Jibinannde (Ina waajibi)",
       "ssn": "Limre Sekirite Sosyal (Hene waawi ñakkude)",
       "sex": "Gorko/Debbo (Ina waajibi)",
@@ -80,27 +78,21 @@
       "monthlyIncome": "Kala kaalis lebbi (Lande tagooji nattude)",
       "yes": "Eey",
       "no": "O'o",
-      "idPhotoLabel": "Natal ID (Ina waajibi)",
-      "tapCamera": "Meemu ngam ubdude kamera",
-      "idDesc": "Permi walla karte ID",
       "reading": "Ina janga...",
-      "successTap": "Ina hanti! Meemu ngam waylude.",
-      "verifyInfo": "Tiiɗno nattal kabaaruuji ɗi keɓ-ɗen ɗii",
       "voterReg": "Winnditande woote",
       "voterRegDesc": "Maanto so a njiɗi winnditaade ngam wootude walla waylude winnditande maa.",
       "criminal": "Kabaaruuji jowitiiɗi e sariya",
       "criminalDesc": "Maanto so neɗɗo e galle hee ina jogii kabaaruuji e sàccugol kaalis ballal walla ina ɗaɓɓee e sariya.",
       "whyAsk": "Ko mbadi njaagor-ɗen lii?",
       "whyAskDesc": "Dowla oo ina ɗaɓɓi naamne ɗee ngam dogginde ɗaɓɓannde maa. A hene waawi accude ɗum, kono ɗum ina waawi yaawnude ɗaɓɓannde maa.",
-      "idNumber": "Limoore ID",
       "signature": "Siinyu maa (Ina waajibi)",
       "clear": "Momtu"
     },
     "buttons": {
       "back": "Caggal",
       "next": "Yeeso",
-      "submitting": "Ina nelda...",
-      "submit": "Neldu ɗaɓɓannde ndee"
+      "submitting": "Min ngoni e sosde formileer maa...",
+      "submit": "Sos formileer am"
     },
     "footer": {
       "help": "A njiɗi ballal? Noddu BenePhilly e (844) 848-4376"
@@ -108,9 +100,8 @@
     "toasts": {
       "success": "Ɗaɓɓannde ndee hantiima no moƴƴi!",
       "error": "Juumre: {error}",
-      "idVerified": "Deftere ndee {name} sellaama wonde karte ID!",
-      "idFailed": "Karte ID ndee sellataa.",
-      "idError": "Juumre woodii e sahaa nde deftere ndee sellata."
+      "scanSuccess": "Min mbinndii humpito maa. Tiiɗno ƴeewto ɗum.",
+      "scanFailed": "Min mbaawaani tarde kod-baar oo. Fuɗɗito e nokku ɓurɗo jalbude, walla winndu humpito maa."
     },
     "errors": {
       "firstName": "Innde ndee ina waajibi",
@@ -121,10 +112,18 @@
       "sex": "Gorko/Debbo ina waajibi",
       "zipCode": "Kod postaal oo fawu waɗa siffar 5",
       "address": "Ñiiɓirde ndee ina waajibi",
-      "idRequired": "Neldude karte ID ina waajibi",
-      "idNumber": "Limre karte ID ina waajibi",
       "generic": "Ina waajibi",
       "signatureRequired": "Siinyu ina waajibi"
+    },
+    "scan": {
+      "title": "Aɗa jogii permi walla kartal dantite laamu?",
+      "description": "Tiindin kameraa oo e kod-baar gonɗo caggal kartal ngal. Min mbinndante innde maa e ñiiɓirde maa. Hay huunde yaltataa e telefoŋ maa.",
+      "button": "Eskanu caggal kartal am",
+      "hint": "Jogo kod-baar gonɗo caggal kartal maa nder kaare oo.",
+      "cancel": "Haaytu",
+      "usePhoto": "Ƴettu natal",
+      "cameraError": "Min mbaawaani udditde kameraa oo. Aɗa waawi ƴettude natal.",
+      "light": "Fooyre"
     }
   },
   "Success": {
@@ -143,9 +142,7 @@
     "mailDesc": "Neldu deftere maa nde mbindu-ɗaa ndee e ɓatake e biro Philadelphia CAO ɓurɗo ma ɓadaade.",
     "person": "An e koye maa",
     "personDesc": "Nabbinal ɗum e kase Philadelphia CAO (ina ubti hojom 24/24).",
-    "backHome": "Rutto e Fuɗɗoode"
-  },
-  "SMS": {
-    "ready": "SNAPAL: Ina hanti! Deftere maa ina hanti. Fawu njippinaa ɗum kadi neldaa ɗum e dowla hee. Min neldan-a-ma-ɗum."
+    "backHome": "Rutto e Fuɗɗoode",
+    "identityNote": "Laamu ngu naamnoto ma seedantaagal hollirngal mo ngon-ɗaa, hono kartal dantite jogiingal natal. Laawol ɓurngol weeɓde ngam neldude ɗum ko aplikaasioŋ myCOMPASS PA, mo yoɓetaake."
   }
 }

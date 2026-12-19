@@ -11,12 +11,12 @@
         "description": "Répondez à quelques questions faciles. Nous n'utilisons pas de mots compliqués."
       },
       "scanner": {
-        "title": "Photo d'identité",
-        "description": "Prenez une photo de votre pièce d'identité ou de vos fiches de paie. L'appareil photo de votre téléphone suffit."
+        "title": "Scannez votre pièce d'identité",
+        "description": "Scannez le dos de votre permis ou de votre carte d'identité de l'État pour remplir vos informations. L'appareil photo de votre téléphone suffit."
       },
       "secure": {
         "title": "Sécurisé & Privé",
-        "description": "Vos informations sont en sécurité. Nous ne vendons pas vos données. Nous les supprimons une fois terminé."
+        "description": "Vos informations ne quittent jamais votre téléphone. Nous ne les gardons pas et nous ne pouvons pas les voir."
       }
     },
     "disclaimer": {
@@ -31,13 +31,11 @@
       "whereYouLive": "Où vous habitez",
       "whoLivesWithYou": "Qui vit avec vous ?",
       "incomeMoney": "Revenus & Argent",
-      "idPhoto": "Photo d'identité",
       "finalDetails": "Détails finaux",
       "aboutYouDesc": "Dites-nous votre nom et comment vous joindre.",
       "whereYouLiveDesc": "Dites-nous votre adresse en Pennsylvanie.",
       "whoLivesWithYouDesc": "Listez toutes les personnes qui vivent et mangent avec vous.",
       "incomeMoneyDesc": "Dites-nous tout argent que vous ou vos colocataires recevez.",
-      "idPhotoDesc": "Prenez une photo de votre pièce d'identité. Cela nous aide à travailler plus vite.",
       "finalDetailsDesc": "Questions facultatives pour aider à finaliser votre formulaire.",
       "signature": "Signez votre formulaire",
       "signatureDesc": "Veuillez signer ci-dessous pour terminer votre demande."
@@ -46,8 +44,8 @@
       "firstName": "Prénom (Requis)",
       "lastName": "Nom (Requis)",
       "phone": "Numéro de téléphone (Requis)",
-      "phoneTooltip": "Nous l'utilisons pour vous envoyer des mises à jour par SMS sur votre demande.",
-      "phoneDesc": "Nous vous enverrons un SMS après avoir terminé ce formulaire.",
+      "phoneTooltip": "L'État utilise ce numéro pour vous joindre au sujet de votre demande.",
+      "phoneDesc": "Ce numéro est inscrit sur votre formulaire pour que l'État puisse vous appeler.",
       "dob": "Date de naissance (Requis)",
       "ssn": "Numéro de sécurité sociale (Optionnel)",
       "sex": "Sexe (Requis)",
@@ -80,27 +78,21 @@
       "monthlyIncome": "Revenu mensuel total (Avant impôts)",
       "yes": "Oui",
       "no": "Non",
-      "idPhotoLabel": "Photo d'identité (Requis)",
-      "tapCamera": "Appuyez pour ouvrir l'appareil photo",
-      "idDesc": "Permis de conduire ou carte d'identité",
       "reading": "Lecture...",
-      "successTap": "Succès ! Appuyez pour modifier.",
-      "verifyInfo": "Veuillez vérifier les informations extraites",
       "voterReg": "Inscription électorale",
       "voterRegDesc": "Cochez si vous souhaitez vous inscrire pour voter ou mettre à jour votre inscription.",
       "criminal": "Déclaration d'antécédents criminels",
       "criminalDesc": "Cochez si quelqu'un dans votre foyer a des antécédents de fraude sociale ou des mandats d'arrêt pour crime.",
       "whyAsk": "Pourquoi demandons-nous cela ?",
       "whyAskDesc": "L'État exige ces questions pour traiter votre demande. Vous pouvez les laisser vides si vous préférez, mais cela pourrait ralentir votre demande.",
-      "idNumber": "Numéro d'identité",
       "signature": "Votre signature (Requis)",
       "clear": "Effacer"
     },
     "buttons": {
       "back": "Retour",
       "next": "Suivant",
-      "submitting": "Envoi...",
-      "submit": "Soumettre la demande"
+      "submitting": "Création de votre formulaire...",
+      "submit": "Créer mon formulaire"
     },
     "footer": {
       "help": "Besoin d'aide ? Appelez la hotline BenePhilly au (844) 848-4376"
@@ -108,9 +100,8 @@
     "toasts": {
       "success": "Demande générée avec succès !",
       "error": "Erreur : {error}",
-      "idVerified": "Document {name} vérifié comme pièce d'identité valide !",
-      "idFailed": "Échec de la vérification de l'identité.",
-      "idError": "Une erreur est survenue lors de la validation du document."
+      "scanSuccess": "Nous avons rempli vos informations. Veuillez les vérifier.",
+      "scanFailed": "Nous n'avons pas pu lire le code-barres. Réessayez avec plus de lumière ou saisissez vos informations."
     },
     "errors": {
       "firstName": "Le prénom est requis",
@@ -121,10 +112,18 @@
       "sex": "Le sexe est requis",
       "zipCode": "Le code postal doit comporter exactement 5 chiffres",
       "address": "L'adresse est requise",
-      "idRequired": "Le téléchargement de la pièce d'identité est requis",
-      "idNumber": "Le numéro d'identité est requis",
       "generic": "Requis",
       "signatureRequired": "La signature est requise"
+    },
+    "scan": {
+      "title": "Avez-vous un permis de conduire ou une carte d'identité de l'État ?",
+      "description": "Pointez l'appareil photo vers le code-barres au dos. Nous remplirons votre nom et votre adresse pour vous. Rien ne quitte votre téléphone.",
+      "button": "Scanner le dos de ma pièce d'identité",
+      "hint": "Gardez le code-barres au dos de votre pièce d'identité dans le cadre.",
+      "cancel": "Annuler",
+      "usePhoto": "Prendre une photo",
+      "cameraError": "Nous n'avons pas pu ouvrir l'appareil photo. Vous pouvez prendre une photo.",
+      "light": "Lumière"
     }
   },
   "Success": {
@@ -143,9 +142,7 @@
     "mailDesc": "Envoyez votre formulaire imprimé par courrier à votre bureau CAO local de Philadelphie.",
     "person": "En personne",
     "personDesc": "Déposez-le dans une boîte de dépôt du CAO de Philadelphie (ouverte 24h/24, 7j/7).",
-    "backHome": "Retour à l'accueil"
-  },
-  "SMS": {
-    "ready": "SNAPAL : Succès ! Votre formulaire est prêt. Vous DEVEZ le télécharger et le soumettre à l'État. Nous ne l'avons PAS envoyé pour vous."
+    "backHome": "Retour à l'accueil",
+    "identityNote": "L'État vous demandera une preuve de votre identité, comme une pièce d'identité avec photo. Le plus simple pour l'envoyer est l'application gratuite myCOMPASS PA."
   }
 }

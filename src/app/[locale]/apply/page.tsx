@@ -10,8 +10,14 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/routing";
-import { Camera, FileCheck, HelpCircle, Plus, Trash2, Info } from "lucide-react";
-import { submitApplication, validateIDDocument } from "@/app/actions";
+import { Camera, HelpCircle, Plus, Trash2, Info, ScanLine } from "lucide-react";
+import { generateApplicationPDF } from "@/lib/pdf";
+import { scanIdBarcode } from "@/lib/id-barcode";
+import type { IdBarcodeData } from "@/lib/aamva";
+import { BarcodeScanner } from "@/components/barcode-scanner";
+import { normalizeUSPhone, formatUSPhone } from "@/lib/phone";
+import { checkSnapEligibility } from "@/lib/eligibility";
+import { setGeneratedPdf } from "@/lib/application-store";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import Image from "next/image";
@@ -101,7 +107,7 @@ function SignaturePad({ value, onChange, placeholder, clearLabel }: {
           onTouchMove={draw}
           className="w-full h-48 cursor-crosshair"
         />
-        {!value && (
+        {!value && !isDrawing && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-slate-400 font-medium">
             {placeholder}
           </div>
@@ -114,18 +120,24 @@ function SignaturePad({ value, onChange, placeholder, clearLabel }: {
   );
 }
 
+const pdfLanguageNames: Record<string, string> = {
+  en: 'English', es: 'Spanish', zh: 'Chinese', vi: 'Vietnamese', ht: 'Haitian Creole',
+  ar: 'Arabic', km: 'Khmer', ru: 'Russian', pt: 'Portuguese', fr: 'French', wo: 'Wolof',
+  ff: 'Pulaar', sw: 'Swahili', ne: 'Nepali', my: 'Burmese', uk: 'Ukrainian',
+};
+
 export default function ApplyWizard() {
   const t = useTranslations('Apply');
   const locale = useLocale();
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState(1);
-  const totalSteps = 7;
+  const totalSteps = 6;
 
   const applySchema = useMemo(() => z.object({
     // Step 1: Basics
     firstName: z.string().min(1, t('errors.firstName')),
     lastName: z.string().min(1, t('errors.lastName')),
-    phone: z.string().min(10, t('errors.phone')),
+    phone: z.string().refine((value) => normalizeUSPhone(value) !== null, t('errors.phone')),
     email: z.string().email(t('errors.email')).or(z.literal("")).optional(),
     language: z.string().optional(),
     dob: z.string().min(1, t('errors.dob')),
@@ -161,18 +173,11 @@ export default function ApplyWizard() {
     utilities: z.string().optional(),
     bankBalance: z.string().optional(),
 
-    // Step 6: Additional Questions
+    // Step 5: Additional Questions
     voterRegistration: z.boolean().optional(),
     hasCriminalRecord: z.boolean().optional(),
     
-    // Step 5: Documents - Mandatory
-    document: z.any().refine((val) => val && val.length > 0, t('errors.idRequired')),
-    documentFirstName: z.string().min(1, t('errors.firstName')),
-    documentLastName: z.string().min(1, t('errors.lastName')),
-    documentDob: z.string().min(1, t('errors.dob')),
-    documentIdNumber: z.string().min(1, t('errors.idNumber')),
-
-    // Step 7: Signature
+    // Step 6: Signature
     signature: z.string().min(1, t('errors.signatureRequired')),
   }), [t]);
 
@@ -182,9 +187,10 @@ export default function ApplyWizard() {
     setMounted(true);
   }, []);
 
-  const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [fileName, setFileName] = useState<string | null>(null);
+  const [isScanning, setIsScanning] = useState(false);
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const barcodePhotoInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
   const form = useForm<ApplyFormValues>({
@@ -210,10 +216,6 @@ export default function ApplyWizard() {
       bankBalance: "0",
       voterRegistration: false,
       hasCriminalRecord: false,
-      documentFirstName: "",
-      documentLastName: "",
-      documentDob: "",
-      documentIdNumber: "",
     },
     mode: "onTouched",
   });
@@ -229,9 +231,8 @@ export default function ApplyWizard() {
     if (step === 2) fieldsToValidate = ["zipCode", "address"];
     if (step === 3) fieldsToValidate = ["householdMembers"];
     if (step === 4) fieldsToValidate = ["hasIncome", "monthlyIncome", "rentMortgage", "utilities", "bankBalance"];
-    if (step === 5) fieldsToValidate = ["document", "documentFirstName", "documentLastName", "documentDob", "documentIdNumber"];
-    if (step === 6) fieldsToValidate = ["voterRegistration", "hasCriminalRecord"];
-    if (step === 7) fieldsToValidate = ["signature"];
+    if (step === 5) fieldsToValidate = ["voterRegistration", "hasCriminalRecord"];
+    if (step === 6) fieldsToValidate = ["signature"];
 
     const isStepValid = await form.trigger(fieldsToValidate as any);
     if (isStepValid) {
@@ -261,74 +262,56 @@ export default function ApplyWizard() {
     }
   };
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      const selectedFile = e.target.files[0];
-      setFileName(selectedFile.name);
-      setIsUploading(true);
-      
-      try {
-        const formData = new FormData();
-        formData.append("document", selectedFile);
-        
-        const result = await validateIDDocument(formData);
-        
-        if (result.success && result.isValidId) {
-          toast.success(t('toasts.idVerified', { name: selectedFile.name }));
-          if (result.extractedData) {
-            if (result.extractedData.firstName) form.setValue("documentFirstName", result.extractedData.firstName);
-            if (result.extractedData.lastName) form.setValue("documentLastName", result.extractedData.lastName);
-            if (result.extractedData.dob) form.setValue("documentDob", result.extractedData.dob);
-            if (result.extractedData.idNumber) form.setValue("documentIdNumber", result.extractedData.idNumber);
-          }
-        } else {
-          toast.error(t('toasts.idFailed'));
-          setFileName(null);
-          form.setValue("document", undefined as any);
-          form.setValue("documentFirstName", "");
-          form.setValue("documentLastName", "");
-          form.setValue("documentDob", "");
-          form.setValue("documentIdNumber", "");
-        }
-      } catch (err) {
-        toast.error(t('toasts.idError'));
-        setFileName(null);
-        form.setValue("document", undefined as any);
-        form.setValue("documentFirstName", "");
-        form.setValue("documentLastName", "");
-        form.setValue("documentDob", "");
-        form.setValue("documentIdNumber", "");
-      } finally {
-        setIsUploading(false);
-      }
+  const applyIdData = (id: IdBarcodeData) => {
+    const fill = (name: "firstName" | "lastName" | "dob" | "sex" | "address" | "zipCode", value?: string) => {
+      if (value) form.setValue(name, value, { shouldValidate: true, shouldDirty: true });
+    };
+    fill("firstName", id.firstName);
+    fill("lastName", id.lastName);
+    fill("dob", id.dob);
+    fill("sex", id.sex);
+    fill("address", id.address);
+    fill("zipCode", id.zipCode);
+    toast.success(t('toasts.scanSuccess'));
+  };
+
+  // Fallback when the live camera is unavailable: read a single photo.
+  const handleBarcodePhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const photo = e.target.files?.[0];
+    e.target.value = "";
+    if (!photo) return;
+    setIsScanning(true);
+    try {
+      // Decoded on this device. The photo is not uploaded or kept.
+      const id = await scanIdBarcode(photo);
+      if (id) applyIdData(id);
+      else toast.error(t('toasts.scanFailed'));
+    } catch {
+      toast.error(t('toasts.scanFailed'));
+    } finally {
+      setIsScanning(false);
     }
   };
 
   const onSubmit = async (data: ApplyFormValues) => {
     setIsSubmitting(true);
-    
-    // Remove document from payload as FileList is not serializable for Server Actions
-    // and currently not used in the submitApplication backend logic
-    const { document, ...submitData } = data;
-    
-    const result = await submitApplication({
-      ...submitData,
-      householdSize: data.householdMembers.length.toString()
-    });
-    setIsSubmitting(false);
+    try {
+      const monthlyIncome = data.hasIncome ? parseFloat(data.monthlyIncome || "0") || 0 : 0;
+      const eligibility = checkSnapEligibility(data.householdMembers.length, monthlyIncome);
 
-    if (result.success) {
+      const pdfBytes = await generateApplicationPDF({
+        ...data,
+        language: pdfLanguageNames[data.language || 'en'] || data.language || 'English',
+        monthlyIncome,
+      });
+
+      setGeneratedPdf(new Blob([pdfBytes as BlobPart], { type: "application/pdf" }));
       toast.success(t('toasts.success'));
-      if (result.pdfBase64) {
-        try {
-          sessionStorage.setItem("snapal_pdf", result.pdfBase64);
-        } catch (e) {
-          console.warn("Could not save PDF to session storage", e);
-        }
-      }
-      router.push(`/apply/success?eligible=${result.isLikelyEligible}&limit=${result.limit}`);
-    } else {
-      toast.error(t('toasts.error', { error: result.error || 'Unknown error' }));
+      router.push(`/apply/success?eligible=${eligibility.isLikelyEligible}&limit=${eligibility.limit}`);
+    } catch (err) {
+      toast.error(t('toasts.error', { error: err instanceof Error ? err.message : 'Unknown error' }));
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -359,9 +342,8 @@ export default function ApplyWizard() {
               {step === 2 && t('steps.whereYouLive')}
               {step === 3 && t('steps.whoLivesWithYou')}
               {step === 4 && t('steps.incomeMoney')}
-              {step === 5 && t('steps.idPhoto')}
-              {step === 6 && t('steps.finalDetails')}
-              {step === 7 && t('steps.signature')}
+              {step === 5 && t('steps.finalDetails')}
+              {step === 6 && t('steps.signature')}
             </CardTitle>
             <div className="text-sm font-medium text-slate-400 bg-slate-50 px-3 py-1 rounded-full border">
               {t('steps.step', { step, total: totalSteps })}
@@ -372,9 +354,8 @@ export default function ApplyWizard() {
             {step === 2 && t('steps.whereYouLiveDesc')}
             {step === 3 && t('steps.whoLivesWithYouDesc')}
             {step === 4 && t('steps.incomeMoneyDesc')}
-            {step === 5 && t('steps.idPhotoDesc')}
-            {step === 6 && t('steps.finalDetailsDesc')}
-            {step === 7 && t('steps.signatureDesc')}
+            {step === 5 && t('steps.finalDetailsDesc')}
+            {step === 6 && t('steps.signatureDesc')}
           </CardDescription>
         </CardHeader>
         
@@ -383,6 +364,49 @@ export default function ApplyWizard() {
             <CardContent className="px-6 pb-10 space-y-6">
               {step === 1 && (
                 <div className="space-y-5">
+                  <div className="bg-primary/5 p-4 rounded-xl border border-primary/20 space-y-3">
+                    <div className="flex gap-3">
+                      <ScanLine className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                      <div>
+                        <p className="font-semibold text-primary">{t('scan.title')}</p>
+                        <p className="text-sm text-slate-600 mt-1">{t('scan.description')}</p>
+                      </div>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full h-12 border-primary bg-white text-primary font-semibold hover:bg-primary/5 hover:text-primary"
+                      disabled={isScanning}
+                      onClick={() => setScannerOpen(true)}
+                    >
+                      <Camera className="w-5 h-5 mr-2" aria-hidden="true" />
+                      {isScanning ? t('fields.reading') : t('scan.button')}
+                    </Button>
+                    <input
+                      ref={barcodePhotoInputRef}
+                      id="id-barcode-scan"
+                      type="file"
+                      accept="image/*"
+                      capture="environment"
+                      className="sr-only"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      onChange={handleBarcodePhoto}
+                    />
+                    {scannerOpen && (
+                      <BarcodeScanner
+                        onResult={(id) => {
+                          setScannerOpen(false);
+                          applyIdData(id);
+                        }}
+                        onClose={() => setScannerOpen(false)}
+                        onUsePhoto={() => {
+                          setScannerOpen(false);
+                          barcodePhotoInputRef.current?.click();
+                        }}
+                      />
+                    )}
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
@@ -444,7 +468,11 @@ export default function ApplyWizard() {
                             placeholder="(215) 555-0123" 
                             className="h-12 border-slate-300 focus:ring-primary" 
                             autoComplete="tel"
-                            {...field} 
+                            {...field}
+                            onBlur={() => {
+                              field.onChange(formatUSPhone(field.value));
+                              field.onBlur();
+                            }}
                           />
                         </FormControl>
                         <FormDescription className="text-slate-500">
@@ -475,7 +503,7 @@ export default function ApplyWizard() {
                         <FormItem>
                           <FormLabel className="text-slate-700 font-semibold">{t('fields.ssn')}</FormLabel>
                           <FormControl>
-                            <Input type="password" placeholder="XXX-XX-XXXX" className="h-12 border-slate-300 focus:ring-primary" {...field} />
+                            <Input type="password" autoComplete="off" inputMode="numeric" placeholder="XXX-XX-XXXX" className="h-12 border-slate-300 focus:ring-primary" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -632,7 +660,7 @@ export default function ApplyWizard() {
                             <FormItem>
                               <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.ssn')}</FormLabel>
                               <FormControl>
-                                <Input type="password" placeholder="XXX-XX-XXXX" className="bg-white focus:ring-primary" {...field} />
+                                <Input type="password" autoComplete="off" inputMode="numeric" placeholder="XXX-XX-XXXX" className="bg-white focus:ring-primary" {...field} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -836,128 +864,6 @@ export default function ApplyWizard() {
                 <div className="space-y-6">
                   <FormField
                     control={form.control}
-                    name="document"
-                    render={({ field: { value, onChange, ...field } }) => (
-                      <FormItem>
-                        <FormLabel className="text-slate-700 font-semibold">{t('fields.idPhotoLabel')}</FormLabel>
-                        <FormControl>
-                          <div className="grid w-full items-center gap-1.5">
-                            <label 
-                              htmlFor="doc-upload" 
-                              className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-slate-300 rounded-2xl cursor-pointer bg-slate-50 hover:bg-primary/5 hover:border-primary/30 transition-all group"
-                            >
-                              <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                {fileName ? (
-                                  <>
-                                    <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4">
-                                      <FileCheck className="w-8 h-8 text-emerald-600" aria-hidden="true" />
-                                    </div>
-                                    <p className="mb-1 text-base text-slate-800 font-bold truncate max-w-[250px]">
-                                      {fileName}
-                                    </p>
-                                    <p className="text-sm text-slate-400">{t('fields.successTap')}</p>
-                                  </>
-                                ) : (
-                                  <>
-                                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                      <Camera className="w-8 h-8 text-primary" aria-hidden="true" />
-                                    </div>
-                                    <p className="mb-1 text-lg text-slate-700 font-bold">
-                                      {isUploading ? t('fields.reading') : t('fields.tapCamera')}
-                                    </p>
-                                    <p className="text-sm text-slate-400">{t('fields.idDesc')}</p>
-                                  </>
-                                )}
-                              </div>
-                              <Input 
-                                id="doc-upload" 
-                                type="file" 
-                                accept="image/*" 
-                                capture="environment"
-                                className="hidden" 
-                                onChange={(e) => {
-                                  onChange(e.target.files);
-                                  handleFileChange(e);
-                                }}
-                                {...field}
-                              />
-                            </label>
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  {fileName && !isUploading && (
-                    <div className="bg-primary/5 p-4 rounded-xl border border-primary/20 space-y-4 animate-in fade-in slide-in-from-top-4 duration-300">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Info className="w-5 h-5 text-primary" />
-                        <h4 className="font-semibold text-primary">{t('fields.verifyInfo')}</h4>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <FormField
-                          control={form.control}
-                          name="documentFirstName"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.firstName')}</FormLabel>
-                              <FormControl>
-                                <Input className="bg-white focus:ring-primary" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="documentLastName"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.lastName')}</FormLabel>
-                              <FormControl>
-                                <Input className="bg-white focus:ring-primary" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="documentDob"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.dob')}</FormLabel>
-                              <FormControl>
-                                <Input type="date" className="bg-white focus:ring-primary" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="documentIdNumber"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-xs uppercase tracking-wider text-slate-500 font-bold">{t('fields.idNumber')}</FormLabel>
-                              <FormControl>
-                                <Input className="bg-white focus:ring-primary" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {step === 6 && (
-                <div className="space-y-6">
-                  <FormField
-                    control={form.control}
                     name="voterRegistration"
                     render={({ field }) => (
                       <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm border-slate-200">
@@ -1002,7 +908,7 @@ export default function ApplyWizard() {
                 </div>
               )}
 
-              {step === 7 && (
+              {step === 6 && (
                 <div className="space-y-6">
                   <FormField
                     control={form.control}
@@ -1052,7 +958,7 @@ export default function ApplyWizard() {
                 size="lg" 
                 className="w-full sm:w-auto h-14 bg-primary hover:opacity-90 px-10 text-lg font-bold shadow-md shadow-primary/10" 
                 onClick={triggerValidation}
-                disabled={isUploading || isSubmitting}
+                disabled={isSubmitting}
                 aria-live="polite"
               >
                 {isSubmitting ? t('buttons.submitting') : (step === totalSteps ? t('buttons.submit') : t('buttons.next'))}

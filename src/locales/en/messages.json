@@ -11,12 +11,12 @@
         "description": "Answer a few easy questions. We do not use hard words."
       },
       "scanner": {
-        "title": "ID Photo",
-        "description": "Take a photo of your ID or pay stubs. Your phone's camera is all you need."
+        "title": "Scan Your ID",
+        "description": "Scan the back of your license or state ID to fill in your details. Your phone's camera is all you need."
       },
       "secure": {
         "title": "Secure & Private",
-        "description": "Your information is safe. We do not sell your data. We delete it when you are done."
+        "description": "Your information never leaves your phone. We do not store it and we cannot see it."
       }
     },
     "disclaimer": {
@@ -31,14 +31,12 @@
       "whereYouLive": "Where you live",
       "whoLivesWithYou": "Who lives with you?",
       "incomeMoney": "Income & Money",
-      "idPhoto": "ID Photo",
       "finalDetails": "Final Details",
       "signature": "Sign Your Form",
       "aboutYouDesc": "Tell us your name and how to reach you.",
       "whereYouLiveDesc": "Tell us your address in Pennsylvania.",
       "whoLivesWithYouDesc": "List everyone who lives and eats food with you.",
       "incomeMoneyDesc": "Tell us about any money you or your housemates get.",
-      "idPhotoDesc": "Take a photo of your ID. This helps us work faster.",
       "finalDetailsDesc": "Optional questions to help finish your form.",
       "signatureDesc": "Please sign below to finish your application."
     },
@@ -46,8 +44,8 @@
       "firstName": "First Name (Required)",
       "lastName": "Last Name (Required)",
       "phone": "Phone Number (Required)",
-      "phoneTooltip": "We use this to text you updates about your application.",
-      "phoneDesc": "We will text you after you finish this form.",
+      "phoneTooltip": "The state uses this number to reach you about your application.",
+      "phoneDesc": "This goes on your form so the state can call you.",
       "dob": "Date of Birth (Required)",
       "ssn": "Social Security Number (Optional)",
       "sex": "Sex (Required)",
@@ -80,27 +78,21 @@
       "monthlyIncome": "Total monthly money (Before taxes)",
       "yes": "Yes",
       "no": "No",
-      "idPhotoLabel": "Photo of ID (Required)",
-      "tapCamera": "Tap to open camera",
-      "idDesc": "Drivers license or ID card",
       "reading": "Reading...",
-      "successTap": "Success! Tap to change.",
-      "verifyInfo": "Please verify extracted information",
       "voterReg": "Voter Registration",
       "voterRegDesc": "Check if you want to register to vote or update your registration.",
       "criminal": "Criminal History Statement",
       "criminalDesc": "Check if anyone in your household has a history of welfare fraud or felony warrants.",
       "whyAsk": "Why are we asking this?",
       "whyAskDesc": "The state requires these questions to process your application. You can leave them blank if you prefer, but it might slow down your application.",
-      "idNumber": "ID Number",
       "signature": "Your Signature (Required)",
       "clear": "Clear"
     },
     "buttons": {
       "back": "Back",
       "next": "Next",
-      "submitting": "Submitting...",
-      "submit": "Submit Application"
+      "submitting": "Creating your form...",
+      "submit": "Create My Form"
     },
     "footer": {
       "help": "Need help? Call the BenePhilly hotline at (844) 848-4376"
@@ -108,9 +100,8 @@
     "toasts": {
       "success": "Application generated successfully!",
       "error": "Error: {error}",
-      "idVerified": "Document {name} verified as valid ID!",
-      "idFailed": "Failed to verify ID.",
-      "idError": "An error occurred while validating the document."
+      "scanSuccess": "We filled in your details. Please check them.",
+      "scanFailed": "We could not read the barcode. Try again with more light, or type your details."
     },
     "errors": {
       "firstName": "First name is required",
@@ -121,9 +112,18 @@
       "sex": "Sex is required",
       "zipCode": "ZIP code must be exactly 5 digits",
       "address": "Address is required",
-      "idRequired": "ID upload is required",
-      "idNumber": "ID number is required",
-      "generic": "Required"
+      "generic": "Required",
+      "signatureRequired": "Signature is required"
+    },
+    "scan": {
+      "title": "Have a driver's license or state ID?",
+      "description": "Point your camera at the barcode on the back. We will fill in your name and address for you. Nothing leaves your phone.",
+      "button": "Scan the back of my ID",
+      "hint": "Hold the barcode on the back of your ID inside the box.",
+      "cancel": "Cancel",
+      "usePhoto": "Take a photo instead",
+      "cameraError": "We could not open the camera. You can take a photo instead.",
+      "light": "Light"
     }
   },
   "Success": {
@@ -142,10 +142,7 @@
     "mailDesc": "Mail your printed form to your local Philadelphia CAO office.",
     "person": "In Person",
     "personDesc": "Drop it off at a Philadelphia CAO drop box (open 24/7).",
-    "backHome": "Back to Home"
-  },
-  "SMS": {
-    "ready": "SNAPAL: Success! Your form is ready. You MUST download and submit it to the state. We did NOT send it for you."
+    "backHome": "Back to Home",
+    "identityNote": "The state will ask for proof of who you are, like a photo ID. The easiest way to send it is the free myCOMPASS PA app."
   }
 }
-
