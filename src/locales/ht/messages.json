@@ -107,7 +107,9 @@
       "success": "Aplikasyon an fèt avèk siksè!",
       "error": "Erè: {error}",
       "idVerified": "Foto a ajoute nan fòm ou.",
-      "idFailed": "Nou pa t kapab li foto sa a. Tanpri eseye ankò."
+      "idFailed": "Nou pa t kapab li foto sa a. Tanpri eseye ankò.",
+      "scanSuccess": "Nou ranpli enfòmasyon ou yo. Tanpri verifye yo.",
+      "scanFailed": "Nou pa t kapab li kòd ba a. Eseye ankò ak plis limyè, oswa tape enfòmasyon ou yo."
     },
     "errors": {
       "firstName": "Prenon obligatwa",
@@ -120,6 +122,11 @@
       "address": "Adrès obligatwa",
       "generic": "Obligatwa",
       "signatureRequired": "Siyati obligatwa"
+    },
+    "scan": {
+      "title": "Èske ou gen yon lisans kondwi oswa yon kat idantite eta a?",
+      "description": "Pran yon foto kòd ba ki dèyè kat la. N ap ranpli non ou ak adrès ou pou ou. Foto a rete sou telefòn ou.",
+      "button": "Eskane do kat idantite mwen"
     }
   },
   "Success": {

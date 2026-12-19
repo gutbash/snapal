@@ -107,7 +107,9 @@
       "success": "Maombi yameandaliwa kwa mafanikio!",
       "error": "Hitilafu: {error}",
       "idVerified": "Picha imeongezwa kwenye fomu yako.",
-      "idFailed": "Hatukuweza kusoma picha hiyo. Tafadhali jaribu tena."
+      "idFailed": "Hatukuweza kusoma picha hiyo. Tafadhali jaribu tena.",
+      "scanSuccess": "Tumejaza taarifa zako. Tafadhali zikague.",
+      "scanFailed": "Hatukuweza kusoma msimbo pau. Jaribu tena penye mwanga zaidi, au andika taarifa zako."
     },
     "errors": {
       "firstName": "Jina la kwanza linahitajika",
@@ -120,6 +122,11 @@
       "address": "Anwani inahitajika",
       "generic": "Lazima",
       "signatureRequired": "Sahihi inahitajika"
+    },
+    "scan": {
+      "title": "Je, una leseni ya udereva au kitambulisho cha jimbo?",
+      "description": "Piga picha ya msimbo pau ulio nyuma ya kitambulisho. Tutakujazia jina na anwani yako. Picha inabaki kwenye simu yako.",
+      "button": "Changanua nyuma ya kitambulisho changu"
     }
   },
   "Success": {

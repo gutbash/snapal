@@ -107,7 +107,9 @@
       "success": "Application generated successfully!",
       "error": "Error: {error}",
       "idVerified": "Photo added to your form.",
-      "idFailed": "We could not read that photo. Please try again."
+      "idFailed": "We could not read that photo. Please try again.",
+      "scanSuccess": "We filled in your details. Please check them.",
+      "scanFailed": "We could not read the barcode. Try again with more light, or type your details."
     },
     "errors": {
       "firstName": "First name is required",
@@ -120,6 +122,11 @@
       "address": "Address is required",
       "generic": "Required",
       "signatureRequired": "Signature is required"
+    },
+    "scan": {
+      "title": "Have a driver's license or state ID?",
+      "description": "Take a photo of the barcode on the back. We will fill in your name and address for you. The photo stays on your phone.",
+      "button": "Scan the back of my ID"
     }
   },
   "Success": {

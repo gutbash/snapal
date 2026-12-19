@@ -107,7 +107,9 @@
       "success": "Demande générée avec succès !",
       "error": "Erreur : {error}",
       "idVerified": "Photo ajoutée à votre formulaire.",
-      "idFailed": "Nous n'avons pas pu lire cette photo. Veuillez réessayer."
+      "idFailed": "Nous n'avons pas pu lire cette photo. Veuillez réessayer.",
+      "scanSuccess": "Nous avons rempli vos informations. Veuillez les vérifier.",
+      "scanFailed": "Nous n'avons pas pu lire le code-barres. Réessayez avec plus de lumière ou saisissez vos informations."
     },
     "errors": {
       "firstName": "Le prénom est requis",
@@ -120,6 +122,11 @@
       "address": "L'adresse est requise",
       "generic": "Requis",
       "signatureRequired": "La signature est requise"
+    },
+    "scan": {
+      "title": "Avez-vous un permis de conduire ou une carte d'identité de l'État ?",
+      "description": "Prenez une photo du code-barres au dos. Nous remplirons votre nom et votre adresse pour vous. La photo reste sur votre téléphone.",
+      "button": "Scanner le dos de ma pièce d'identité"
     }
   },
   "Success": {

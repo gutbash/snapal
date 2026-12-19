@@ -107,7 +107,9 @@
       "success": "申请表生成成功！",
       "error": "错误：{error}",
       "idVerified": "照片已加到您的表格中。",
-      "idFailed": "我们无法读取这张照片。请再试一次。"
+      "idFailed": "我们无法读取这张照片。请再试一次。",
+      "scanSuccess": "我们已填好您的信息。请检查。",
+      "scanFailed": "我们无法读取条形码。请在更亮的地方再试一次，或手动填写。"
     },
     "errors": {
       "firstName": "必须填写名字",
@@ -120,6 +122,11 @@
       "address": "必须填写地址",
       "generic": "必填",
       "signatureRequired": "必须签名"
+    },
+    "scan": {
+      "title": "您有驾照或州身份证吗？",
+      "description": "请给证件背面的条形码拍照。我们会帮您填好姓名和地址。照片只留在您的手机上。",
+      "button": "扫描证件背面"
     }
   },
   "Success": {

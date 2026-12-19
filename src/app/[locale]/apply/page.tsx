@@ -10,9 +10,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/routing";
-import { Camera, FileCheck, HelpCircle, Plus, Trash2, Info } from "lucide-react";
+import { Camera, FileCheck, HelpCircle, Plus, Trash2, Info, ScanLine } from "lucide-react";
 import { generateApplicationPDF } from "@/lib/pdf";
 import { prepareIdPhoto } from "@/lib/id-photo";
+import { scanIdBarcode } from "@/lib/id-barcode";
 import { normalizeUSPhone, formatUSPhone } from "@/lib/phone";
 import { checkSnapEligibility } from "@/lib/eligibility";
 import { setGeneratedPdf } from "@/lib/application-store";
@@ -193,6 +194,7 @@ export default function ApplyWizard() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
   const idPhotoRef = useRef<Uint8Array | null>(null);
+  const [isScanning, setIsScanning] = useState(false);
   const router = useRouter();
 
   const form = useForm<ApplyFormValues>({
@@ -285,6 +287,35 @@ export default function ApplyWizard() {
     }
   };
 
+  const handleBarcodeScan = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const photo = e.target.files?.[0];
+    e.target.value = "";
+    if (!photo) return;
+    setIsScanning(true);
+    try {
+      // Decoded on this device. The photo is not uploaded or kept.
+      const id = await scanIdBarcode(photo);
+      if (!id) {
+        toast.error(t('toasts.scanFailed'));
+        return;
+      }
+      const fill = (name: "firstName" | "lastName" | "dob" | "sex" | "address" | "zipCode", value?: string) => {
+        if (value) form.setValue(name, value, { shouldValidate: true, shouldDirty: true });
+      };
+      fill("firstName", id.firstName);
+      fill("lastName", id.lastName);
+      fill("dob", id.dob);
+      fill("sex", id.sex);
+      fill("address", id.address);
+      fill("zipCode", id.zipCode);
+      toast.success(t('toasts.scanSuccess'));
+    } catch {
+      toast.error(t('toasts.scanFailed'));
+    } finally {
+      setIsScanning(false);
+    }
+  };
+
   const onSubmit = async (data: ApplyFormValues) => {
     setIsSubmitting(true);
     try {
@@ -360,6 +391,32 @@ export default function ApplyWizard() {
             <CardContent className="px-6 pb-10 space-y-6">
               {step === 1 && (
                 <div className="space-y-5">
+                  <div className="bg-primary/5 p-4 rounded-xl border border-primary/20 space-y-3">
+                    <div className="flex gap-3">
+                      <ScanLine className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                      <div>
+                        <p className="font-semibold text-primary">{t('scan.title')}</p>
+                        <p className="text-sm text-slate-600 mt-1">{t('scan.description')}</p>
+                      </div>
+                    </div>
+                    <label
+                      htmlFor="id-barcode-scan"
+                      aria-busy={isScanning}
+                      className={`flex items-center justify-center gap-2 w-full h-12 rounded-lg border border-primary bg-white text-primary font-semibold cursor-pointer hover:bg-primary/5 focus-within:ring-2 focus-within:ring-primary ${isScanning ? 'opacity-60 pointer-events-none' : ''}`}
+                    >
+                      <Camera className="w-5 h-5" aria-hidden="true" />
+                      {isScanning ? t('fields.reading') : t('scan.button')}
+                      <input
+                        id="id-barcode-scan"
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        className="sr-only"
+                        disabled={isScanning}
+                        onChange={handleBarcodeScan}
+                      />
+                    </label>
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}

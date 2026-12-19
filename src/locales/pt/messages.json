@@ -107,7 +107,9 @@
       "success": "Solicitação gerada com sucesso!",
       "error": "Erro: {error}",
       "idVerified": "Foto adicionada ao seu formulário.",
-      "idFailed": "Não conseguimos ler essa foto. Tente de novo."
+      "idFailed": "Não conseguimos ler essa foto. Tente de novo.",
+      "scanSuccess": "Preenchemos seus dados. Por favor, confira.",
+      "scanFailed": "Não conseguimos ler o código de barras. Tente de novo com mais luz ou digite seus dados."
     },
     "errors": {
       "firstName": "Nome é obrigatório",
@@ -120,6 +122,11 @@
       "address": "Endereço é obrigatório",
       "generic": "Obrigatório",
       "signatureRequired": "A assinatura é obrigatória"
+    },
+    "scan": {
+      "title": "Tem carteira de motorista ou identidade estadual?",
+      "description": "Tire uma foto do código de barras no verso. Vamos preencher seu nome e endereço para você. A foto fica no seu telefone.",
+      "button": "Escanear o verso do meu documento"
     }
   },
   "Success": {

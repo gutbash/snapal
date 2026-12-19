@@ -107,7 +107,9 @@
       "success": "Ɗaɓɓannde ndee hantiima no moƴƴi!",
       "error": "Juumre: {error}",
       "idVerified": "Natal ngal ɓeydaama e formileer maa.",
-      "idFailed": "Min mbaawaani tarde ngal natal. Tiiɗno fuɗɗito."
+      "idFailed": "Min mbaawaani tarde ngal natal. Tiiɗno fuɗɗito.",
+      "scanSuccess": "Min mbinndii humpito maa. Tiiɗno ƴeewto ɗum.",
+      "scanFailed": "Min mbaawaani tarde kod-baar oo. Fuɗɗito e nokku ɓurɗo jalbude, walla winndu humpito maa."
     },
     "errors": {
       "firstName": "Innde ndee ina waajibi",
@@ -120,6 +122,11 @@
       "address": "Ñiiɓirde ndee ina waajibi",
       "generic": "Ina waajibi",
       "signatureRequired": "Siinyu ina waajibi"
+    },
+    "scan": {
+      "title": "Aɗa jogii permi walla kartal dantite laamu?",
+      "description": "Ƴettu natal kod-baar gonɗo caggal kartal ngal. Min mbinndante innde maa e ñiiɓirde maa. Natal ngal heddoto e telefoŋ maa.",
+      "button": "Eskanu caggal kartal am"
     }
   },
   "Success": {

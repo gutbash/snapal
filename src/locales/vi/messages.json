@@ -107,7 +107,9 @@
       "success": "Đã tạo đơn đăng ký thành công!",
       "error": "Lỗi: {error}",
       "idVerified": "Đã thêm ảnh vào đơn của bạn.",
-      "idFailed": "Chúng tôi không đọc được ảnh đó. Vui lòng thử lại."
+      "idFailed": "Chúng tôi không đọc được ảnh đó. Vui lòng thử lại.",
+      "scanSuccess": "Chúng tôi đã điền thông tin của bạn. Vui lòng kiểm tra lại.",
+      "scanFailed": "Chúng tôi không đọc được mã vạch. Hãy thử lại ở nơi sáng hơn, hoặc tự nhập thông tin."
     },
     "errors": {
       "firstName": "Tên là bắt buộc",
@@ -120,6 +122,11 @@
       "address": "Địa chỉ là bắt buộc",
       "generic": "Bắt buộc",
       "signatureRequired": "Cần có chữ ký"
+    },
+    "scan": {
+      "title": "Bạn có bằng lái xe hoặc thẻ căn cước tiểu bang không?",
+      "description": "Chụp ảnh mã vạch ở mặt sau. Chúng tôi sẽ điền tên và địa chỉ giúp bạn. Ảnh ở lại trên điện thoại của bạn.",
+      "button": "Quét mặt sau giấy tờ của tôi"
     }
   },
   "Success": {

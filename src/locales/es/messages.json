@@ -107,7 +107,9 @@
       "success": "¡Solicitud generada con éxito!",
       "error": "Error: {error}",
       "idVerified": "Foto agregada a su formulario.",
-      "idFailed": "No pudimos leer esa foto. Inténtelo de nuevo."
+      "idFailed": "No pudimos leer esa foto. Inténtelo de nuevo.",
+      "scanSuccess": "Llenamos sus datos. Por favor revíselos.",
+      "scanFailed": "No pudimos leer el código de barras. Inténtelo de nuevo con más luz o escriba sus datos."
     },
     "errors": {
       "firstName": "El nombre es obligatorio",
@@ -120,6 +122,11 @@
       "address": "La dirección es obligatoria",
       "generic": "Obligatorio",
       "signatureRequired": "La firma es obligatoria"
+    },
+    "scan": {
+      "title": "¿Tiene licencia de conducir o identificación estatal?",
+      "description": "Tome una foto del código de barras que está al reverso. Llenaremos su nombre y dirección por usted. La foto se queda en su teléfono.",
+      "button": "Escanear el reverso de mi identificación"
     }
   },
   "Success": {

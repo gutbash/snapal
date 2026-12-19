@@ -107,7 +107,9 @@
       "success": "Sàkku-ndimbal bi mat na!",
       "error": "Njuumte: {error}",
       "idVerified": "Yokk nañu nataal bi ci sa formulaire.",
-      "idFailed": "Mënunu woon jàng nataal boobu. Jéemaatal."
+      "idFailed": "Mënunu woon jàng nataal boobu. Jéemaatal.",
+      "scanSuccess": "Bind nanu sa xibaar. Seetaatal ko.",
+      "scanFailed": "Mënunu woon jàng kod-baar bi. Jéemaatal ci leer gu gën, walla nga bind sa xibaar."
     },
     "errors": {
       "firstName": "Tur bi laaj na ko",
@@ -120,6 +122,11 @@
       "address": "Dëkkuwaay bi laaj na ko",
       "generic": "Laaj na ko",
       "signatureRequired": "Siñatiru dafa war"
+    },
+    "scan": {
+      "title": "Ndax am nga permi walla kàrt dàntite bu nguur gi?",
+      "description": "Jëlal nataalu kod-baar bi nekk ci ginnaaw kàrt bi. Dinanu la bindal sa tur ak sa adrees. Nataal bi dafay des ci sa telefon.",
+      "button": "Eskaneel ginnaaw sama kàrt"
     }
   },
   "Success": {
