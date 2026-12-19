@@ -7,6 +7,40 @@ function base64ToBytes(base64: string) {
   return bytes;
 }
 
+/** Crops the signature pad image down to the ink, so it fills the signature line. */
+async function trimSignature(dataUrl: string): Promise<Uint8Array> {
+  const bytes = base64ToBytes(dataUrl.split(',')[1]);
+  const bitmap = await createImageBitmap(new Blob([bytes as BlobPart], { type: 'image/png' }));
+  const canvas = document.createElement('canvas');
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return bytes;
+  ctx.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  let minX = canvas.width, minY = canvas.height, maxX = -1, maxY = -1;
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+      if (data[(y * canvas.width + x) * 4 + 3] > 0) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return bytes;
+  const pad = 4;
+  minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+  maxX = Math.min(canvas.width - 1, maxX + pad); maxY = Math.min(canvas.height - 1, maxY + pad);
+  const out = document.createElement('canvas');
+  out.width = maxX - minX + 1;
+  out.height = maxY - minY + 1;
+  out.getContext('2d')!.drawImage(canvas, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+  return base64ToBytes(out.toDataURL('image/png').split(',')[1]);
+}
+
 /**
  * Fills the official PA 600 form entirely in the browser.
  * The only network request is for the blank template from this site;
@@ -41,40 +75,6 @@ export async function generateApplicationPDF(data: {
   const pdfDoc = await PDFDocument.load(await res.arrayBuffer());
   const form = pdfDoc.getForm();
 
-  // Signature Embedding
-  if (data.signature) {
-    try {
-      // Data URL format: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...
-      const signatureImage = await pdfDoc.embedPng(base64ToBytes(data.signature.split(',')[1]));
-      
-      const pages = pdfDoc.getPages();
-      const firstPage = pages[0];
-      
-      // PA-600 Signature often on Page 1 (Bottom Right for Quick SNAP) 
-      // and Page 15 (Affidavit). For MVP, we'll place it on Page 1.
-      // Coordinates are approximate and may need tuning based on the specific PA-600 version.
-      firstPage.drawImage(signatureImage, {
-        x: 400,
-        y: 100,
-        width: 150,
-        height: 50,
-      });
-      
-      // If the form is many pages, also place it at the end
-      if (pages.length > 1) {
-        const lastPage = pages[pages.length - 1];
-        lastPage.drawImage(signatureImage, {
-          x: 100,
-          y: 150,
-          width: 200,
-          height: 60,
-        });
-      }
-    } catch (e) {
-      console.error("Error embedding signature:", e);
-    }
-  }
-
   const safeSetText = (name: string, value: string) => {
     try { form.getTextField(name).setText(value); } catch(e) {}
   };
@@ -101,7 +101,8 @@ export async function generateApplicationPDF(data: {
   safeSetText('Phone Number', data.phone);
   safeSelectRadio('Phone Type', 'Cell');
 
-  if (data.email) safeSetText('appendix b Email address:', data.email);
+  // The PA 600 has no applicant email field. ('appendix b Email address:' is the
+  // employer's health-coverage contact, so the applicant's email must not go there.)
   if (data.language) {
     if (data.language === 'English') {
       safeSelectRadio('What language do you prefer? ¿Qué idioma prefiere usted?', 'English/Inglés');
@@ -242,6 +243,29 @@ export async function generateApplicationPDF(data: {
     safeSetText('Person 1 How often paid?', 'Monthly');
   } else {
     safeSelectRadio('Has anyone worked in the last 90 days?', 'No');
+  }
+
+  // Sign and date both signature lines: the Quick SNAP page and the certification page.
+  if (data.signature) {
+    const signatureImage = await pdfDoc.embedPng(await trimSignature(data.signature));
+    const today = new Date();
+    const dateText = `${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}/${today.getFullYear()}`;
+    const pages = pdfDoc.getPages();
+    for (const prefix of ['Page A1', 'Page 15']) {
+      const widget = form.getSignature(`${prefix} Signature`).acroField.getWidgets()[0];
+      const page = pages.find((p) => p.ref === widget.P());
+      if (!page) throw new Error(`Could not find the signature line for ${prefix}`);
+      const box = widget.getRectangle();
+      // Let the signature rise above the line a little, like a pen signature would.
+      const scale = Math.min(box.width / signatureImage.width, (box.height * 2) / signatureImage.height);
+      page.drawImage(signatureImage, {
+        x: box.x + 4,
+        y: box.y + 1,
+        width: signatureImage.width * scale,
+        height: signatureImage.height * scale,
+      });
+      safeSetText(`${prefix} Date of Signature`, dateText);
+    }
   }
 
   form.flatten();
