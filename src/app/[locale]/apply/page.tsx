@@ -13,6 +13,7 @@ import { useRouter } from "@/i18n/routing";
 import { Camera, FileCheck, HelpCircle, Plus, Trash2, Info } from "lucide-react";
 import { generateApplicationPDF } from "@/lib/pdf";
 import { prepareIdPhoto } from "@/lib/id-photo";
+import { normalizeUSPhone, formatUSPhone } from "@/lib/phone";
 import { checkSnapEligibility } from "@/lib/eligibility";
 import { setGeneratedPdf } from "@/lib/application-store";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -134,7 +135,7 @@ export default function ApplyWizard() {
     // Step 1: Basics
     firstName: z.string().min(1, t('errors.firstName')),
     lastName: z.string().min(1, t('errors.lastName')),
-    phone: z.string().min(10, t('errors.phone')),
+    phone: z.string().refine((value) => normalizeUSPhone(value) !== null, t('errors.phone')),
     email: z.string().email(t('errors.email')).or(z.literal("")).optional(),
     language: z.string().optional(),
     dob: z.string().min(1, t('errors.dob')),
@@ -420,7 +421,11 @@ export default function ApplyWizard() {
                             placeholder="(215) 555-0123" 
                             className="h-12 border-slate-300 focus:ring-primary" 
                             autoComplete="tel"
-                            {...field} 
+                            {...field}
+                            onBlur={() => {
+                              field.onChange(formatUSPhone(field.value));
+                              field.onBlur();
+                            }}
                           />
                         </FormControl>
                         <FormDescription className="text-slate-500">

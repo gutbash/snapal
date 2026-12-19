@@ -1,4 +1,5 @@
 import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { formatUSPhone } from './phone';
 
 function base64ToBytes(base64: string) {
   const binary = atob(base64);
@@ -98,7 +99,7 @@ export async function generateApplicationPDF(data: {
   // Basic Info
   safeSetText('Applicant Name', `${finalFirstName} ${finalLastName}`);
   safeSetText('Applicant Home Address', `${data.address}, ${data.zipCode}`);
-  safeSetText('Phone Number', data.phone);
+  safeSetText('Phone Number', formatUSPhone(data.phone));
   safeSelectRadio('Phone Type', 'Cell');
 
   // The PA 600 has no applicant email field. ('appendix b Email address:' is the
